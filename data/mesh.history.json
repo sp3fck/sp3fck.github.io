@@ -4,7 +4,7 @@
    "shortName": "sp3f",
    "longName": "SP3FCK_companion",
    "role": 0,
-   "lastSeen": "2026-11-28T15:37:24Z"
+   "lastSeen": "2026-11-29T14:57:08Z"
   },
   "0e0f16cf": {
    "shortName": "3fro",
@@ -16,10 +16,10 @@
    "shortName": "3fro",
    "longName": "SP3FCK_Base",
    "role": 12,
-   "lastSeen": "2026-11-29T14:21:29Z"
+   "lastSeen": "2026-11-29T14:56:31Z"
   }
  },
- "updated": "2026-11-29T14:41:38Z",
+ "updated": "2026-11-29T15:11:38Z",
  "names": {
   "ba6a7018": {
    "shortName": "FSW4",
@@ -318,6 +318,11 @@
   "f0741ac7": {
    "shortName": "KRET",
    "longName": "MrBuzzinFrog",
+   "role": 0
+  },
+  "849c4908": {
+   "shortName": "NEMN",
+   "longName": "Niemen 🟡🟢🔵",
    "role": 0
   }
  },
@@ -66417,6 +66422,206 @@
    "hops": 0,
    "relay": "39",
    "type": "telemetry"
+  },
+  {
+   "t": "2026-11-29T14:55:57Z",
+   "from": "9254eab8",
+   "gw": "ba6a7018",
+   "id": "492d48c5",
+   "snr": -8,
+   "hops": 0,
+   "relay": "b8",
+   "type": "traceroute"
+  },
+  {
+   "t": "2026-11-29T14:56:29Z",
+   "from": "9254eab8",
+   "gw": "ba6a7018",
+   "id": "16bb6000",
+   "snr": -9.25,
+   "hops": 0,
+   "relay": "b8",
+   "type": "traceroute"
+  },
+  {
+   "t": "2026-11-29T14:56:31Z",
+   "from": "e0a76739",
+   "gw": "ba6a7018",
+   "id": "6ce155f9",
+   "snr": 2,
+   "hops": 0,
+   "relay": "39",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-11-29T14:56:32Z",
+   "from": "9254eab8",
+   "gw": "db528cc4",
+   "id": "16bb6000",
+   "snr": 11,
+   "hops": 2,
+   "relay": "e6",
+   "type": "traceroute"
+  },
+  {
+   "t": "2026-11-29T14:56:32Z",
+   "from": "9254eab8",
+   "gw": "7c5b1420",
+   "id": "16bb6000",
+   "snr": -3.5,
+   "hops": 2,
+   "relay": "e6",
+   "type": "traceroute"
+  },
+  {
+   "t": "2026-11-29T14:56:32Z",
+   "from": "9254eab8",
+   "gw": "7c5cbf28",
+   "id": "16bb6000",
+   "snr": 13,
+   "hops": 3,
+   "relay": "28",
+   "type": "traceroute"
+  },
+  {
+   "t": "2026-11-29T14:56:32Z",
+   "from": "9254eab8",
+   "gw": "169f990b",
+   "id": "16bb6000",
+   "snr": -8.5,
+   "hops": 3,
+   "relay": "63",
+   "type": "traceroute"
+  },
+  {
+   "t": "2026-11-29T14:56:33Z",
+   "from": "9254eab8",
+   "gw": "da5ed84c",
+   "id": "16bb6000",
+   "snr": 10.5,
+   "hops": 2,
+   "relay": "e6",
+   "type": "traceroute"
+  },
+  {
+   "t": "2026-11-29T14:56:33Z",
+   "from": "9254eab8",
+   "gw": "b2a796a8",
+   "id": "16bb6000",
+   "snr": 1.25,
+   "hops": 3,
+   "relay": "20",
+   "type": "traceroute"
+  },
+  {
+   "t": "2026-11-29T14:56:33Z",
+   "from": "9254eab8",
+   "gw": "6c2554d4",
+   "id": "16bb6000",
+   "snr": 12.5,
+   "hops": 3,
+   "relay": "08",
+   "type": "traceroute"
+  },
+  {
+   "t": "2026-11-29T14:56:33Z",
+   "from": "9254eab8",
+   "gw": "0f145928",
+   "id": "16bb6000",
+   "snr": -6,
+   "hops": 3,
+   "relay": "30",
+   "type": "traceroute"
+  },
+  {
+   "t": "2026-11-29T14:56:33Z",
+   "from": "9254eab8",
+   "gw": "a3800080",
+   "id": "16bb6000",
+   "snr": 12.75,
+   "hops": 3,
+   "relay": "f4",
+   "type": "traceroute"
+  },
+  {
+   "t": "2026-11-29T14:56:37Z",
+   "from": "e0a76739",
+   "gw": "0f927e21",
+   "id": "6ce155f9",
+   "snr": -0.75,
+   "hops": 3,
+   "relay": "e6",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-11-29T14:56:37Z",
+   "from": "e0a76739",
+   "gw": "db528cc4",
+   "id": "6ce155f9",
+   "snr": 11.5,
+   "hops": 3,
+   "relay": "e6",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-11-29T14:56:37Z",
+   "from": "e0a76739",
+   "gw": "7c5cbf28",
+   "id": "6ce155f9",
+   "snr": 12.25,
+   "hops": 3,
+   "relay": "e6",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-11-29T14:56:37Z",
+   "from": "e0a76739",
+   "gw": "da5ed84c",
+   "id": "6ce155f9",
+   "snr": 10.75,
+   "hops": 3,
+   "relay": "e6",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-11-29T14:56:37Z",
+   "from": "e0a76739",
+   "gw": "7c5b1420",
+   "id": "6ce155f9",
+   "snr": -2.5,
+   "hops": 3,
+   "relay": "e6",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-11-29T14:57:08Z",
+   "from": "9254eab8",
+   "gw": "ba6a7018",
+   "id": "9a592a62",
+   "snr": -5.75,
+   "hops": 0,
+   "relay": "b8",
+   "type": "traceroute"
+  },
+  {
+   "t": "2026-11-29T14:57:14Z",
+   "from": "9254eab8",
+   "gw": "ba6a7018",
+   "id": "c13206fb",
+   "snr": -7.75,
+   "hops": 0,
+   "relay": null,
+   "type": "5"
+  },
+  {
+   "t": "2026-11-29T14:57:19Z",
+   "from": "9254eab8",
+   "gw": "ba6a7018",
+   "id": "f73302fc",
+   "snr": -6.25,
+   "hops": 0,
+   "relay": null,
+   "type": "5"
   }
  ],
  "routes": [
@@ -68635,6 +68840,96 @@
    "paths": [
     [
      "e0a76739",
+     "ba6a7018"
+    ]
+   ]
+  },
+  {
+   "t": "2026-11-29T14:55:57Z",
+   "from": "9254eab8",
+   "id": "492d48c5",
+   "to": "854338e6",
+   "paths": [
+    [
+     "9254eab8",
+     "ba6a7018"
+    ]
+   ]
+  },
+  {
+   "t": "2026-11-29T14:56:29Z",
+   "from": "9254eab8",
+   "id": "16bb6000",
+   "to": "433aa8b4",
+   "paths": [
+    [
+     "9254eab8",
+     "ba6a7018"
+    ],
+    [
+     "9254eab8",
+     "e0a76739",
+     "854338e6",
+     "db528cc4"
+    ],
+    [
+     "9254eab8",
+     "e0a76739",
+     "854338e6",
+     "da5ed84c"
+    ],
+    [
+     "9254eab8",
+     "e0a76739",
+     "854338e6",
+     "7c5b1420",
+     "b2a796a8"
+    ],
+    [
+     "9254eab8",
+     "e0a76739",
+     "854338e6",
+     "7c5cbf28"
+    ],
+    [
+     "9254eab8",
+     "e0a76739",
+     "854338e6",
+     "799edf63",
+     "169f990b"
+    ],
+    [
+     "9254eab8",
+     "e0a76739",
+     "854338e6",
+     "849c4908",
+     "6c2554d4"
+    ],
+    [
+     "9254eab8",
+     "e0a76739",
+     "854338e6",
+     "6c742630",
+     "0f145928"
+    ],
+    [
+     "9254eab8",
+     "e0a76739",
+     "854338e6",
+     "799edf63",
+     "9716e9f4",
+     "a3800080"
+    ]
+   ]
+  },
+  {
+   "t": "2026-11-29T14:57:08Z",
+   "from": "9254eab8",
+   "id": "9a592a62",
+   "to": "b2a7c360",
+   "paths": [
+    [
+     "9254eab8",
      "ba6a7018"
     ]
    ]
@@ -71298,6 +71593,13 @@
    "bat": 82,
    "ch": 6.94,
    "air": 0.99
+  },
+  {
+   "t": "2026-11-29T14:56:31Z",
+   "from": "e0a76739",
+   "id": "6ce155f9",
+   "temp": -0.2,
+   "pres": 1023
   }
  ]
 }
