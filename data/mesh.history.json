@@ -16,10 +16,10 @@
    "shortName": "3fro",
    "longName": "SP3FCK_Base",
    "role": 12,
-   "lastSeen": "2026-11-29T17:36:44Z"
+   "lastSeen": "2026-11-29T17:52:33Z"
   }
  },
- "updated": "2026-11-29T17:41:39Z",
+ "updated": "2026-11-29T18:11:40Z",
  "names": {
   "ba6a7018": {
    "shortName": "FSW4",
@@ -67777,6 +67777,16 @@
    "hops": 0,
    "relay": "39",
    "type": "telemetry"
+  },
+  {
+   "t": "2026-11-29T17:52:33Z",
+   "from": "e0a76739",
+   "gw": "ba6a7018",
+   "id": "f4e0e601",
+   "snr": -0.25,
+   "hops": 0,
+   "relay": "39",
+   "type": "telemetry"
   }
  ],
  "routes": [
@@ -72799,6 +72809,14 @@
    "id": "061b3200",
    "temp": -1.5,
    "pres": 1023
+  },
+  {
+   "t": "2026-11-29T17:52:33Z",
+   "from": "e0a76739",
+   "id": "f4e0e601",
+   "bat": 82,
+   "ch": 2.47,
+   "air": 0.51
   }
  ]
 }
