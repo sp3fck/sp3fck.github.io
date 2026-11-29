@@ -16,10 +16,10 @@
    "shortName": "3fro",
    "longName": "SP3FCK_Base",
    "role": 12,
-   "lastSeen": "2026-11-29T12:36:25Z"
+   "lastSeen": "2026-11-29T13:09:27Z"
   }
  },
- "updated": "2026-11-29T12:41:46Z",
+ "updated": "2026-11-29T13:11:41Z",
  "names": {
   "ba6a7018": {
    "shortName": "FSW4",
@@ -66187,6 +66187,86 @@
    "hops": 0,
    "relay": "39",
    "type": "telemetry"
+  },
+  {
+   "t": "2026-11-29T13:09:27Z",
+   "from": "e0a76739",
+   "gw": "ba6a7018",
+   "id": "f2973df4",
+   "snr": 0,
+   "hops": 0,
+   "relay": "39",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-11-29T13:09:29Z",
+   "from": "e0a76739",
+   "gw": "db528cc4",
+   "id": "f2973df4",
+   "snr": 10.75,
+   "hops": 2,
+   "relay": "e6",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-11-29T13:09:30Z",
+   "from": "e0a76739",
+   "gw": "0f927e21",
+   "id": "f2973df4",
+   "snr": -3.5,
+   "hops": 2,
+   "relay": "e6",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-11-29T13:09:31Z",
+   "from": "e0a76739",
+   "gw": "7c5cbf28",
+   "id": "f2973df4",
+   "snr": 13.25,
+   "hops": 3,
+   "relay": "28",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-11-29T13:09:31Z",
+   "from": "e0a76739",
+   "gw": "da5ed84c",
+   "id": "f2973df4",
+   "snr": 10.75,
+   "hops": 2,
+   "relay": "e6",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-11-29T13:09:31Z",
+   "from": "e0a76739",
+   "gw": "169f990b",
+   "id": "f2973df4",
+   "snr": -9.25,
+   "hops": 3,
+   "relay": "63",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-11-29T13:09:31Z",
+   "from": "e0a76739",
+   "gw": "6c2554d4",
+   "id": "f2973df4",
+   "snr": 12.5,
+   "hops": 3,
+   "relay": "08",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-11-29T13:09:32Z",
+   "from": "e0a76739",
+   "gw": "b2a796a8",
+   "id": "f2973df4",
+   "snr": 1,
+   "hops": 3,
+   "relay": "20",
+   "type": "telemetry"
   }
  ],
  "routes": [
@@ -71038,6 +71118,13 @@
    "bat": 86,
    "ch": 3.72,
    "air": 0.73
+  },
+  {
+   "t": "2026-11-29T13:09:27Z",
+   "from": "e0a76739",
+   "id": "f2973df4",
+   "temp": 0.4,
+   "pres": 1024
   }
  ]
 }
