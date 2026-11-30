@@ -19,7 +19,7 @@
    "lastSeen": "2026-11-30T17:06:41Z"
   }
  },
- "updated": "2026-11-30T17:41:38Z",
+ "updated": "2026-11-30T18:11:39Z",
  "names": {
   "ba6a7018": {
    "shortName": "FSW4",
@@ -73407,6 +73407,26 @@
    "hops": 4,
    "relay": "d3",
    "type": "position"
+  },
+  {
+   "t": "2026-11-30T17:43:05Z",
+   "from": "e0a76739",
+   "gw": "ba6a7018",
+   "id": "215f3640",
+   "snr": -2.25,
+   "hops": null,
+   "relay": "39",
+   "type": null
+  },
+  {
+   "t": "2026-11-30T17:57:05Z",
+   "from": "e0a76739",
+   "gw": "ba6a7018",
+   "id": "4bfb1641",
+   "snr": -2.75,
+   "hops": null,
+   "relay": "39",
+   "type": null
   }
  ],
  "routes": [
