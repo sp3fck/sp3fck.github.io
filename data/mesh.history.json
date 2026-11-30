@@ -4,7 +4,7 @@
    "shortName": "sp3f",
    "longName": "SP3FCK_companion",
    "role": 0,
-   "lastSeen": "2026-11-30T19:07:25Z"
+   "lastSeen": "2026-11-30T19:19:56Z"
   },
   "0e0f16cf": {
    "shortName": "3fro",
@@ -19,7 +19,7 @@
    "lastSeen": "2026-11-30T17:06:41Z"
   }
  },
- "updated": "2026-11-30T19:11:38Z",
+ "updated": "2026-11-30T19:41:38Z",
  "names": {
   "ba6a7018": {
    "shortName": "FSW4",
@@ -73557,6 +73557,16 @@
    "hops": 4,
    "relay": "90",
    "type": "position"
+  },
+  {
+   "t": "2026-11-30T19:19:56Z",
+   "from": "9254eab8",
+   "gw": "ba6a7018",
+   "id": "1745c2b6",
+   "snr": -10,
+   "hops": 0,
+   "relay": "b8",
+   "type": "nodeinfo"
   }
  ],
  "routes": [
