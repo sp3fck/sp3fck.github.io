@@ -16,10 +16,10 @@
    "shortName": "9836",
    "longName": "Meshtastic-Adam ",
    "role": 0,
-   "lastSeen": "2026-11-30T13:19:45Z"
+   "lastSeen": "2026-11-30T13:35:46Z"
   }
  },
- "updated": "2026-11-30T13:26:35Z",
+ "updated": "2026-11-30T13:41:40Z",
  "names": {
   "ba6a7018": {
    "shortName": "FSW4",
@@ -72507,6 +72507,16 @@
    "hops": 0,
    "relay": "b8",
    "type": "nodeinfo"
+  },
+  {
+   "t": "2026-11-30T13:35:46Z",
+   "from": "e0a76739",
+   "gw": "ba6a7018",
+   "id": "b69c5e35",
+   "snr": 2,
+   "hops": 0,
+   "relay": "39",
+   "type": "telemetry"
   }
  ],
  "routes": [
@@ -77938,6 +77948,14 @@
    "id": "71873634",
    "temp": 4.3,
    "pres": 1023
+  },
+  {
+   "t": "2026-11-30T13:35:46Z",
+   "from": "e0a76739",
+   "id": "b69c5e35",
+   "bat": 81,
+   "ch": 4.14,
+   "air": 0.44
   }
  ]
 }
