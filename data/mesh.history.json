@@ -4,7 +4,7 @@
    "shortName": "sp3f",
    "longName": "SP3FCK_companion",
    "role": 0,
-   "lastSeen": "2026-11-30T22:28:33Z"
+   "lastSeen": "2026-12-01T00:06:32Z"
   },
   "0e0f16cf": {
    "shortName": "3fro",
@@ -19,7 +19,7 @@
    "lastSeen": "2026-11-30T17:06:41Z"
   }
  },
- "updated": "2026-11-30T22:41:41Z",
+ "updated": "2026-12-01T00:11:53Z",
  "names": {
   "ba6a7018": {
    "shortName": "FSW4",
@@ -329,6 +329,11 @@
    "shortName": "MIXT",
    "longName": "MIXTERek W-ch SQ6LD",
    "role": 12
+  },
+  "4a6e5c3b": {
+   "shortName": "Tac3",
+   "longName": "Taczi Mobile Wio Tracker",
+   "role": 1
   }
  },
  "reports": [
@@ -73946,6 +73951,186 @@
    "snr": 3.75,
    "hops": 5,
    "relay": "d3",
+   "type": "position"
+  },
+  {
+   "t": "2026-12-01T00:06:32Z",
+   "from": "9254eab8",
+   "gw": "ba6a7018",
+   "id": "03bffbbb",
+   "snr": -6,
+   "hops": 0,
+   "relay": "b8",
+   "type": "position"
+  },
+  {
+   "t": "2026-12-01T00:06:34Z",
+   "from": "9254eab8",
+   "gw": "7c5b1420",
+   "id": "03bffbbb",
+   "snr": 0.25,
+   "hops": 2,
+   "relay": "e6",
+   "type": "position"
+  },
+  {
+   "t": "2026-12-01T00:06:35Z",
+   "from": "9254eab8",
+   "gw": "7c5cbf28",
+   "id": "03bffbbb",
+   "snr": 13.25,
+   "hops": 3,
+   "relay": "28",
+   "type": "position"
+  },
+  {
+   "t": "2026-12-01T00:06:35Z",
+   "from": "9254eab8",
+   "gw": "da5ed84c",
+   "id": "03bffbbb",
+   "snr": 9.25,
+   "hops": 2,
+   "relay": "e6",
+   "type": "position"
+  },
+  {
+   "t": "2026-12-01T00:06:35Z",
+   "from": "9254eab8",
+   "gw": "169f990b",
+   "id": "03bffbbb",
+   "snr": -7.75,
+   "hops": 2,
+   "relay": "e6",
+   "type": "position"
+  },
+  {
+   "t": "2026-12-01T00:06:35Z",
+   "from": "9254eab8",
+   "gw": "db528cc4",
+   "id": "03bffbbb",
+   "snr": 11.25,
+   "hops": 2,
+   "relay": "e6",
+   "type": "position"
+  },
+  {
+   "t": "2026-12-01T00:06:35Z",
+   "from": "9254eab8",
+   "gw": "6984d3bc",
+   "id": "03bffbbb",
+   "snr": -10.75,
+   "hops": 3,
+   "relay": "63",
+   "type": "position"
+  },
+  {
+   "t": "2026-12-01T00:06:35Z",
+   "from": "9254eab8",
+   "gw": "c1fc8334",
+   "id": "03bffbbb",
+   "snr": 2,
+   "hops": 3,
+   "relay": "63",
+   "type": "position"
+  },
+  {
+   "t": "2026-12-01T00:06:35Z",
+   "from": "9254eab8",
+   "gw": "929ed593",
+   "id": "03bffbbb",
+   "snr": 12.5,
+   "hops": 4,
+   "relay": "f0",
+   "type": "position"
+  },
+  {
+   "t": "2026-12-01T00:06:35Z",
+   "from": "9254eab8",
+   "gw": "a3800080",
+   "id": "03bffbbb",
+   "snr": 3,
+   "hops": 4,
+   "relay": "f6",
+   "type": "position"
+  },
+  {
+   "t": "2026-12-01T00:06:36Z",
+   "from": "9254eab8",
+   "gw": "f115c8b0",
+   "id": "03bffbbb",
+   "snr": 11,
+   "hops": 3,
+   "relay": "90",
+   "type": "position"
+  },
+  {
+   "t": "2026-12-01T00:06:36Z",
+   "from": "9254eab8",
+   "gw": "9d8dccb8",
+   "id": "03bffbbb",
+   "snr": 0,
+   "hops": 4,
+   "relay": "f6",
+   "type": "position"
+  },
+  {
+   "t": "2026-12-01T00:06:36Z",
+   "from": "9254eab8",
+   "gw": "61e11cc0",
+   "id": "03bffbbb",
+   "snr": -1,
+   "hops": 4,
+   "relay": "f0",
+   "type": "position"
+  },
+  {
+   "t": "2026-12-01T00:06:37Z",
+   "from": "9254eab8",
+   "gw": "4000722a",
+   "id": "03bffbbb",
+   "snr": 0,
+   "hops": 4,
+   "relay": "f0",
+   "type": "position"
+  },
+  {
+   "t": "2026-12-01T00:06:37Z",
+   "from": "9254eab8",
+   "gw": "4a6e5c3b",
+   "id": "03bffbbb",
+   "snr": 7.25,
+   "hops": 5,
+   "relay": "d6",
+   "type": "position"
+  },
+  {
+   "t": "2026-12-01T00:06:37Z",
+   "from": "9254eab8",
+   "gw": "435784c4",
+   "id": "03bffbbb",
+   "snr": 5.5,
+   "hops": 5,
+   "relay": "d6",
+   "type": "position"
+  },
+  {
+   "t": "2026-12-01T00:06:39Z",
+   "from": "9254eab8",
+   "gw": "95a6f007",
+   "id": "03bffbbb",
+   "snr": -0.5,
+   "hops": 5,
+   "relay": "d6",
+   "type": "position"
+  },
+  {
+   "t": "2026-12-01T00:06:39Z",
+   "from": "9254eab8",
+   "gw": "0f145928",
+   "id": "03bffbbb",
+   "snr": -4.75,
+   "hops": 5,
+   "relay": "30",
    "type": "position"
   }
  ],
