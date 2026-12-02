@@ -11,6 +11,11 @@ const API = process.env.MESH_API || "https://lorastats.pl/API/Zach%C3%B3d";
 // Moje nody, w kolejności wyświetlania na stronie (companion, baza).
 const NODE_IDS = (process.env.MESH_NODE_IDS || process.env.MESH_NODE_ID || "9254eab8,ae75d195")
   .split(",").map(s => s.trim().toLowerCase()).filter(Boolean);
+// Próg czasowy dla noda ("id=czas UTC", po przecinku): starsze dane tego noda znikają z historii
+// i nie wracają z API (oddaje ono 24 h). Do czyszczenia historii po zmianie konfiguracji noda.
+const SINCE = Object.fromEntries((process.env.MESH_NODE_SINCE ?? "ae75d195=2026-12-02T08:40:00Z")
+  .split(",").map(s => s.trim().split("=")).filter(([id, t]) => id && t)
+  .map(([id, t]) => [id.toLowerCase(), new Date(t).toISOString().replace(/\.\d+Z$/, "Z")]));
 const AGENT = process.env.MESH_AGENT || "static-site-mesh-sync/1.0";
 const LATEST_DAYS = 30;
 
@@ -204,6 +209,10 @@ async function main() {
   history.reports.sort((a, b) => a.t.localeCompare(b.t));
   history.telemetry.sort((a, b) => a.t.localeCompare(b.t));
   history.routes = [...routes.values()].sort((a, b) => a.t.localeCompare(b.t));
+  const keep = r => !(SINCE[r.from] && r.t < SINCE[r.from]);
+  history.reports = history.reports.filter(keep);
+  history.routes = history.routes.filter(keep);
+  history.telemetry = history.telemetry.filter(keep);
 
   // Nazwy bramek i przekaźników pobieramy raz — tylko dla tych, których jeszcze nie znamy.
   // Moich nodów tu nie ma: ich nazwy są w "nodes".

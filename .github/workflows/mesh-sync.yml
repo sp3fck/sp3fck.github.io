@@ -33,6 +33,8 @@ jobs:
         env:
           # Moje nody, w kolejności na stronie: companion (Heltec V4), baza (Client Base).
           MESH_NODE_IDS: 9254eab8,ae75d195
+          # Dane noda sprzed tego czasu (UTC) są usuwane z historii i nie wracają z API. Baza: czysty start po zmianie konfiguracji.
+          MESH_NODE_SINCE: ae75d195=2026-12-02T08:40:00Z
           # lorastats.pl prosi o nazwę narzędzia i kontakt w User-Agent — uzupełnij, jeśli chcesz się przedstawić.
           MESH_AGENT: static-site-mesh-sync/1.0
         run: node scripts/mesh-sync.mjs
