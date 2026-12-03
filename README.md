@@ -53,7 +53,8 @@ pobiera log z QRZ Logbook API, zapisuje `data/qso.latest.json`, `data/qso.latest
 
 ## Meshtastic
 
-`meshtastic.html` (w menu: **LoRa → Meshtastic**) pokazuje moje nody: companion `9254eab8` (SP3FCK_companion) i bazę `ae75d195` (SP3FCK_Base, lorastats.pl `/Node/436111`; wcześniej miała ID `0e0f16cf` i `e0a76739`, ich historia zostaje w `mesh.history.json`).
+`meshtastic.html` (w menu: **LoRa → Meshtastic**) pokazuje moje nody: companion `9254eab8` (SP3FCK_companion), bazę `ae75d195` (SP3FCK_Base, lorastats.pl `/Node/436111`; wcześniej miała ID `0e0f16cf` i `e0a76739`, ich historia zostaje w `mesh.history.json`)
+i solarny node `c9fbdd4d` (SP3FCK_Ranch, lorastats.pl `/Node/437159`, od 3 grudnia 2026).
 Przełącznik na górze strony wybiera node, a status, telemetria (ostatnie odczyty i wykresy baterii, temperatury i ciśnienia – tylko gdy node ją wysyła, dziś baza), bramki, graf ścieżek w meshu, wykres SNR i ostatnie pakiety pokazują dane tylko dla niego
 (wybór trafia do adresu jako `?node=<id>`). Na dole jest krótki opis sprzętu (zdjęcie w `assets/img/mesh/`).
 Listę nodów ustawia `MESH_NODE_IDS` w workflow. `MESH_NODE_SINCE` (`id=czas UTC`, po przecinku) czyści historię noda: raporty, ścieżki i telemetria sprzed tego czasu znikają z `mesh.history.json` i nie wracają z API. Baza `ae75d195` zbiera dane od nowa od 2 grudnia 2026, 09:40 czasu polskiego.

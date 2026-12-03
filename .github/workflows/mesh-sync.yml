@@ -31,8 +31,8 @@ jobs:
 
       - name: Fetch node status and reception reports
         env:
-          # Moje nody, w kolejności na stronie: companion (Heltec V4), baza (Client Base).
-          MESH_NODE_IDS: 9254eab8,ae75d195
+          # Moje nody, w kolejności na stronie: companion (Heltec V4), baza (Client Base), Ranch (lorastats.pl /Node/437159).
+          MESH_NODE_IDS: 9254eab8,ae75d195,c9fbdd4d
           # Dane noda sprzed tego czasu (UTC) są usuwane z historii i nie wracają z API. Baza: czysty start po zmianie konfiguracji.
           MESH_NODE_SINCE: ae75d195=2026-12-02T08:40:00Z
           # lorastats.pl prosi o nazwę narzędzia i kontakt w User-Agent — uzupełnij, jeśli chcesz się przedstawić.
