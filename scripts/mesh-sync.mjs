@@ -8,8 +8,8 @@ import fs from "node:fs/promises";
 import path from "node:path";
 
 const API = process.env.MESH_API || "https://lorastats.pl/API/Zach%C3%B3d";
-// Moje nody, w kolejności wyświetlania na stronie (companion, baza).
-const NODE_IDS = (process.env.MESH_NODE_IDS || process.env.MESH_NODE_ID || "9254eab8,ae75d195")
+// Moje nody, w kolejności wyświetlania na stronie (companion, baza, Ranch).
+const NODE_IDS = (process.env.MESH_NODE_IDS || process.env.MESH_NODE_ID || "9254eab8,ae75d195,c9fbdd4d")
   .split(",").map(s => s.trim().toLowerCase()).filter(Boolean);
 // Próg czasowy dla noda ("id=czas UTC", po przecinku): starsze dane tego noda znikają z historii
 // i nie wracają z API (oddaje ono 24 h). Do czyszczenia historii po zmianie konfiguracji noda.
