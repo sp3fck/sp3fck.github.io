@@ -1,4 +1,5 @@
-/* Strona Meshtastic: przełącznik nodów, kafelek statusu, telemetria, lista bramek, graf ścieżek, wykres SNR i tabela pakietów.
+/* Strona Meshtastic: przełącznik nodów, kafelek statusu, telemetria, lista bramek, graf ścieżek, wykresy SNR i RSSI, tabela pakietów
+   i porównanie wybranych nodów (sekcja z własnym wyborem nodów i okresu).
    Dane: window.MESH_DATA z data/mesh.latest.js (workflow mesh-sync.yml, co ok. 30 min, źródło: lorastats.pl).
    Czas w danych jest w UTC; na stronie pokazujemy czas lokalny przeglądarki.
    Przełącznik na górze strony wybiera node — wszystkie sekcje poniżej pokazują dane tylko dla niego. */
@@ -31,6 +32,7 @@
     return t(sign + s, sign + s.replace('.', ','));
   };
   const snr = v => v == null ? '—' : `${num(v, 2)} dB`;
+  const rssi = v => v == null ? '—' : `${num(v, 0)} dBm`;
   const hops = h => h == null ? '—' : h === 0 ? t('direct', 'bezpośrednio') : String(h);
   const TYPES = { position: ['position', 'pozycja'], nodeinfo: ['node info', 'dane noda'], text: ['message', 'wiadomość'], telemetry: ['telemetry', 'telemetria'], traceroute: ['traceroute', 'traceroute'] };
   const type = k => TYPES[k] ? t(...TYPES[k]) : esc(k || '—');
@@ -54,27 +56,56 @@
   };
   const isActive = ms => !!ms && Date.now() - ms < ACTIVE_MS;
 
-  // Bieżący node i jego dane
-  let cur, node, reports = [], routes = [];
+  // Bieżący node i jego dane; view: 'node' (sekcje jednego noda) albo 'compare' (porównanie nodów)
+  let cur, node, reports = [], routes = [], view = 'node';
+  const COMPARE = 'compare';
+  const canCompare = NODES.length > 1 && !!$('mesh-compare');
 
-  // ---- przełącznik nodów
+  // ---- zwijane sekcje: przycisk w nagłówku chowa treść; wybór zapamiętujemy, domyślnie otwarte są te z data-open
+  const FOLD_KEY = 'sp3fck-mesh-folds';
+  const folds = (() => { try { return JSON.parse(localStorage.getItem(FOLD_KEY)) || {}; } catch (e) { return {}; } })();
+  document.querySelectorAll('[data-fold]').forEach(btn => {
+    const key = btn.dataset.fold, body = $(btn.getAttribute('aria-controls'));
+    const host = btn.closest('.mesh-fold') || btn.closest('section');
+    const set = open => {
+      btn.setAttribute('aria-expanded', String(open));
+      body.hidden = !open;
+      host.classList.toggle('is-folded', !open);
+    };
+    set(typeof folds[key] === 'boolean' ? folds[key] : btn.hasAttribute('data-open'));
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      set(open);
+      folds[key] = open;
+      try { localStorage.setItem(FOLD_KEY, JSON.stringify(folds)); } catch (e) {}
+    });
+  });
+
+  // ---- przełącznik nodów (+ przycisk porównania na końcu)
   const sw = $('mesh-switch');
   function buildSwitch() {
     if (!sw) return;
     sw.hidden = NODES.length < 2;
     sw.innerHTML = NODES.map(n => `<button type="button" data-node="${esc(n.id)}" aria-pressed="false">` +
       `<span class="mesh-dot" aria-hidden="true"></span><b>${esc(n.longName || n.id)}</b>` +
-      `<small>${ROLES[n.role] ? `${esc(ROLES[n.role])} · ` : ''}<span class="mesh-sw-state"></span></small></button>`).join('');
+      `<small>${ROLES[n.role] ? `${esc(ROLES[n.role])} · ` : ''}<span class="mesh-sw-state"></span></small></button>`).join('') +
+      (canCompare ? `<button type="button" class="mesh-sw-cmp" data-node="${COMPARE}" aria-pressed="false">` +
+        `<span class="mesh-sw-ico" aria-hidden="true"></span><b>${t('Compare', 'Porównanie')}</b>` +
+        `<small>${t(`${NODES.length} nodes side by side`, `${NODES.length} ${NODES.length % 10 >= 2 && NODES.length % 10 <= 4 && (NODES.length % 100 < 10 || NODES.length % 100 >= 20) ? 'nody' : 'nodów'} obok siebie`)}</small></button>` : '');
     sw.addEventListener('click', e => {
       const b = e.target.closest('[data-node]');
-      if (b && b.dataset.node !== cur) select(b.dataset.node, true);
+      if (!b) return;
+      const id = b.dataset.node;
+      if (id === COMPARE ? view !== COMPARE : view === COMPARE || id !== cur) select(id, true);
     });
   }
   function refreshSwitch() {
     if (!sw) return;
     sw.querySelectorAll('[data-node]').forEach(b => {
-      const on = isActive(seenOf(b.dataset.node));
-      b.setAttribute('aria-pressed', String(b.dataset.node === cur));
+      const id = b.dataset.node;
+      b.setAttribute('aria-pressed', String(view === COMPARE ? id === COMPARE : id === cur));
+      if (id === COMPARE) return;
+      const on = isActive(seenOf(id));
       b.querySelector('.mesh-dot').classList.toggle('is-on', on);
       b.querySelector('.mesh-sw-state').innerHTML = on ? t('active', 'aktywny') : t('quiet', 'cisza');
     });
@@ -95,30 +126,40 @@
   function renderNode() {
     const last = reports[reports.length - 1];
     $('mesh-name').textContent = node.longName || node.id;
+    // opis sprzętu: tylko karta wybranego noda (node bez karty — cały blok znika)
+    const about = $('mesh-about');
+    if (about) {
+      let any = false;
+      about.querySelectorAll('[data-about]').forEach(a => { a.hidden = a.dataset.about !== cur; any = any || !a.hidden; });
+      about.hidden = !any;
+    }
     const src = $('mesh-src-link');
     if (src) src.href = `https://lorastats.pl/Node/${encodeURIComponent(cur)}`;
     renderStatus();
     $('mesh-gw').innerHTML = last ? gwName(last.gw) : '—';
-    $('mesh-snr').innerHTML = last ? snr(last.snr) : '—';
+    // SNR i RSSI ostatniego odbioru w jednym kafelku (RSSI mają tylko raporty od grudnia 2026)
+    $('mesh-snr').innerHTML = !last ? '—' : last.rssi != null ? `${snr(last.snr)} · ${rssi(last.rssi)}` : snr(last.snr);
     $('mesh-count').textContent = reports.filter(r => r.ms > Date.now() - DAY).length;
 
     const byGw = new Map();
     for (const r of reports) {
-      const g = byGw.get(r.gw) || { n: 0, sum: 0, k: 0, best: -Infinity, hops: new Set(), last: 0 };
+      const g = byGw.get(r.gw) || { n: 0, sum: 0, k: 0, best: -Infinity, rsum: 0, rk: 0, hops: new Set(), last: 0 };
       g.n++;
       if (r.snr != null) { g.sum += r.snr; g.k++; g.best = Math.max(g.best, r.snr); }
+      if (r.rssi != null) { g.rsum += r.rssi; g.rk++; }
       if (r.hops != null) g.hops.add(r.hops);
       g.last = Math.max(g.last, r.ms);
       byGw.set(r.gw, g);
     }
     $('mesh-gateways').innerHTML = [...byGw].sort((a, b) => b[1].n - a[1].n).map(([id, g]) => `
       <tr><td>${gwName(id)}</td><td>${g.n}</td><td>${g.k ? snr(g.sum / g.k) : '—'}</td><td>${g.k ? snr(g.best) : '—'}</td>
+      <td>${g.rk ? rssi(g.rsum / g.rk) : '—'}</td>
       <td>${g.hops.size ? [...g.hops].sort().map(hops).join(', ') : '—'}</td><td>${ago(g.last)}</td></tr>`).join('')
-      || `<tr><td colspan="6">${t('No gateway has reported this node yet.', 'Żadna bramka nie zgłosiła jeszcze tego noda.')}</td></tr>`;
+      || `<tr><td colspan="7">${t('No gateway has reported this node yet.', 'Żadna bramka nie zgłosiła jeszcze tego noda.')}</td></tr>`;
 
-    // tabela ostatnich pakietów (widok tabelaryczny wykresu SNR)
+    // tabela ostatnich pakietów (widok tabelaryczny wykresów SNR i RSSI)
     $('mesh-packets').innerHTML = reports.slice(-20).reverse().map(r =>
-      `<tr><td>${stamp(r.ms)}</td><td>${gwName(r.gw)}</td><td>${snr(r.snr)}</td><td>${hops(r.hops)}</td><td>${type(r.type)}</td></tr>`).join('');
+      `<tr><td>${stamp(r.ms)}</td><td>${gwName(r.gw)}</td><td>${snr(r.snr)}</td><td>${rssi(r.rssi)}</td><td>${hops(r.hops)}</td><td>${type(r.type)}</td></tr>`).join('');
   }
 
   // ---- graf ścieżek: którędy pakiety wybranego noda docierają do bramek
@@ -289,7 +330,8 @@
     }
     function render(force) {
       const W = Math.round(box.clientWidth);
-      if (!E.length || !W || (W === lastW && !force)) return;
+      if (!W) { lastW = 0; return; } // sekcja zwinięta: narysujemy po rozwinięciu (ResizeObserver)
+      if (!E.length || (W === lastW && !force)) return;
       lastW = W;
       vert = W < 640;
       const most = Math.max(...cols.map(c => c.length));
@@ -384,52 +426,71 @@
     };
   })();
 
-  // ---- wykres SNR
-  const chart = $('mesh-chart'), tip = $('mesh-tip');
-  let pts = [];
-  function snrChart() {
-    pts = reports.filter(r => r.snr != null);
-    tip.hidden = true;
-    const fig = chart.closest('figure');
-    fig.hidden = pts.length < 2;
-    if (fig.hidden) { chart.innerHTML = ''; return; }
-    const W = 760, H = 260, L = 46, R = 14, T = 14, B = 34;
-    const x0 = pts[0].ms, x1 = Math.max(pts[pts.length - 1].ms, x0 + 3600e3);
-    const lo = Math.floor(Math.min(...pts.map(p => p.snr)) / 5) * 5;
-    const hi = Math.max(lo + 5, Math.ceil(Math.max(...pts.map(p => p.snr)) / 5) * 5);
-    const X = ms => L + (ms - x0) / (x1 - x0) * (W - L - R);
-    const Y = v => T + (hi - v) / (hi - lo) * (H - T - B);
-    const step = (hi - lo) / 5 <= 2 ? 2.5 : 5;
-    let s = '';
-    for (let v = lo; v <= hi + 1e-9; v += step) {
-      s += `<line class="mc-grid" x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/>` +
-        `<text class="mc-axis" x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">${String(v).replace('-', '−')}</text>`;
+  // ---- wykresy SNR i RSSI: punkt = jeden odbiór pakietu przez bramkę
+  // Opcje: key, fmt, scale, more (druga wartość w dymku); dla porównania nodów także points (własny zbiór punktów),
+  // range (stały przedział czasu), cls (kolor serii), head (nazwa noda w dymku) i onEmpty (komunikat zamiast chowania wykresu).
+  // Opcje czytamy przy każdym rysowaniu, więc wywołujący może je zmieniać (np. SNR ↔ RSSI).
+  const SNR_SCALE = (min, max) => {
+    const lo = Math.floor(min / 5) * 5, hi = Math.max(lo + 5, Math.ceil(max / 5) * 5);
+    return { lo, hi, step: (hi - lo) / 5 <= 2 ? 2.5 : 5 };
+  };
+  const RSSI_SCALE = (min, max) => {
+    const step = max - min <= 20 ? 5 : max - min <= 50 ? 10 : 20;
+    const lo = Math.floor(min / step) * step;
+    return { lo, hi: Math.max(lo + step, Math.ceil(max / step) * step), step };
+  };
+  function scatter(chart, tip, o) {
+    let pts = [];
+    function draw() {
+      pts = o.points ? o.points() : reports.filter(r => r[o.key] != null);
+      tip.hidden = true;
+      const few = pts.length < (o.points ? 1 : 2);
+      if (o.onEmpty) { chart.hidden = few; o.onEmpty(few); } else chart.closest('figure').hidden = few;
+      if (few) { chart.innerHTML = ''; return; }
+      const W = 760, H = 260, L = 46, R = 14, T = 14, B = 34;
+      const [x0, x1] = o.range ? o.range() : [pts[0].ms, Math.max(pts[pts.length - 1].ms, pts[0].ms + 3600e3)];
+      const { lo, hi, step } = o.scale(Math.min(...pts.map(p => p[o.key])), Math.max(...pts.map(p => p[o.key])));
+      const X = ms => L + (ms - x0) / (x1 - x0) * (W - L - R);
+      const Y = v => T + (hi - v) / (hi - lo) * (H - T - B);
+      let s = '';
+      for (let v = lo; v <= hi + 1e-9; v += step) {
+        s += `<line class="mc-grid" x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/>` +
+          `<text class="mc-axis" x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">${String(v).replace('-', '−')}</text>`;
+      }
+      [0, .5, 1].forEach((f, i) => {
+        const ms = x0 + f * (x1 - x0), d = new Date(ms), od = { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' };
+        const a = ['start', 'middle', 'end'][i];
+        s += `<text class="mc-axis" lang="en" x="${X(ms)}" y="${H - 10}" text-anchor="${a}">${d.toLocaleString('en-GB', od)}</text>` +
+          `<text class="mc-axis" lang="pl" x="${X(ms)}" y="${H - 10}" text-anchor="${a}">${d.toLocaleString('pl-PL', od)}</text>`;
+      });
+      s += pts.map((p, i) => `<circle class="mc-dot${o.cls ? ` ${o.cls(p)}` : ''}" cx="${X(p.ms)}" cy="${Y(p[o.key])}" r="4.5"/>` +
+        `<circle class="mc-hit" data-i="${i}" cx="${X(p.ms)}" cy="${Y(p[o.key])}" r="13" tabindex="0"/>`).join('');
+      chart.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      chart.innerHTML = s;
     }
-    [0, .5, 1].forEach((f, i) => {
-      const ms = x0 + f * (x1 - x0), d = new Date(ms), o = { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' };
-      const a = ['start', 'middle', 'end'][i];
-      s += `<text class="mc-axis" lang="en" x="${X(ms)}" y="${H - 10}" text-anchor="${a}">${d.toLocaleString('en-GB', o)}</text>` +
-        `<text class="mc-axis" lang="pl" x="${X(ms)}" y="${H - 10}" text-anchor="${a}">${d.toLocaleString('pl-PL', o)}</text>`;
-    });
-    s += pts.map((p, i) => `<circle class="mc-dot" cx="${X(p.ms)}" cy="${Y(p.snr)}" r="4.5"/>` +
-      `<circle class="mc-hit" data-i="${i}" cx="${X(p.ms)}" cy="${Y(p.snr)}" r="13" tabindex="0"/>`).join('');
-    chart.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    chart.innerHTML = s;
+    function showPoint(el) {
+      const p = pts[el.dataset.i], box = chart.parentElement.getBoundingClientRect(), c = el.getBoundingClientRect();
+      tip.innerHTML = `<b>${o.fmt(p[o.key])}</b>${o.head ? o.head(p) : ''}${o.more(p)}<span>${stamp(p.ms)}</span><span>${gwName(p.gw)} · ${hops(p.hops)}</span>`;
+      tip.hidden = false;
+      const x = c.left + c.width / 2 - box.left, half = tip.offsetWidth / 2;
+      tip.style.left = `${Math.min(Math.max(x, half + 4), box.width - half - 4)}px`;
+      tip.style.top = `${c.top - box.top - 4}px`;
+    }
+    const hide = () => { tip.hidden = true; };
+    chart.addEventListener('pointerover', e => { if (e.target.dataset.i) showPoint(e.target); });
+    chart.addEventListener('pointerout', hide);
+    chart.addEventListener('focusin', e => { if (e.target.dataset.i) showPoint(e.target); });
+    chart.addEventListener('focusout', hide);
+    window.addEventListener('resize', hide);
+    return { draw };
   }
-  function showPoint(el) {
-    const p = pts[el.dataset.i], box = chart.parentElement.getBoundingClientRect(), c = el.getBoundingClientRect();
-    tip.innerHTML = `<b>${snr(p.snr)}</b><span>${stamp(p.ms)}</span><span>${gwName(p.gw)} · ${hops(p.hops)}</span>`;
-    tip.hidden = false;
-    const x = c.left + c.width / 2 - box.left, half = tip.offsetWidth / 2;
-    tip.style.left = `${Math.min(Math.max(x, half + 4), box.width - half - 4)}px`;
-    tip.style.top = `${c.top - box.top - 4}px`;
-  }
-  const hide = () => { tip.hidden = true; };
-  chart.addEventListener('pointerover', e => { if (e.target.dataset.i) showPoint(e.target); });
-  chart.addEventListener('pointerout', hide);
-  chart.addEventListener('focusin', e => { if (e.target.dataset.i) showPoint(e.target); });
-  chart.addEventListener('focusout', hide);
-  window.addEventListener('resize', hide);
+  const SIGNAL = {
+    snr: { key: 'snr', fmt: snr, scale: SNR_SCALE, more: p => p.rssi != null ? `<span>RSSI ${rssi(p.rssi)}</span>` : '' },
+    rssi: { key: 'rssi', fmt: rssi, scale: RSSI_SCALE, more: p => p.snr != null ? `<span>SNR ${snr(p.snr)}</span>` : '' }
+  };
+  const snrChart = scatter($('mesh-chart'), $('mesh-tip'), { ...SIGNAL.snr });
+  const rssiFig = $('mesh-chart-rssi');
+  const rssiChart = rssiFig ? scatter(rssiFig, $('mesh-tip-rssi'), { ...SIGNAL.rssi }) : { draw() {} };
 
   // ---- telemetria: kafelki z ostatnimi odczytami, wykresy z 30 dni i tabela pomiarów
   // Jeden rekord = jeden pakiet: środowisko (temp, pres), urządzenie (bat, ch, air) albo zasilanie (v, ma).
@@ -570,32 +631,213 @@
     if (teleCharts.pres) teleCharts.pres.draw(series('pres'), { minSpan: 5, fmt: v => fmt('pres', v) });
   }
 
+  // ---- porównanie nodów: własny wybór nodów i okresu, niezależny od przełącznika na górze strony
+  // Sygnał (SNR, RSSI) liczymy tylko z odbiorów bezpośrednich (hops = 0) — przy pakiecie podanym dalej
+  // opisuje on ostatni odcinek, od przekaźnika do bramki, a nie mój node.
+  // Kolor idzie za nodem (kolejność w NODES), nie za wyborem. Paleta: 3 kolory sprawdzone walidatorem
+  // (daltonizm, kontrast z tłem karty) dla wykresu punktowego; czwarty nod wymagałby innego rozwiązania (np. kształtów).
+  const cmp = (function () {
+    if (!canCompare) return { update() {}, tick() {} };
+    const slot = id => NODES.findIndex(n => n.id === id) + 1;
+    const nameOf = id => esc((MINE.get(id) || {}).longName || id);
+    const sw = id => `<span class="sw cmp-sw s${slot(id)}" aria-hidden="true"></span>`;
+    const RANGES = [1, 7, 30];
+    const KEY = 'sp3fck-mesh-compare';
+    let st = { nodes: NODES.map(n => n.id), days: 7, metric: 'snr' };
+    try {
+      const s = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (s) {
+        const nodes = (s.nodes || []).filter(id => MINE.has(id));
+        st = { nodes: nodes.length ? nodes : st.nodes, days: RANGES.includes(s.days) ? s.days : st.days, metric: s.metric in SIGNAL ? s.metric : st.metric };
+      }
+    } catch (e) {}
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+    const selected = () => NODES.map(n => n.id).filter(id => st.nodes.includes(id)); // zawsze w kolejności NODES
+    let since = 0, now = 0;
+
+    // ---- przyciski
+    const nodeBox = $('cmp-nodes');
+    nodeBox.innerHTML = NODES.map(n => `<button type="button" class="cmp-chip" data-node="${esc(n.id)}" aria-pressed="false">` +
+      `${sw(n.id)}${esc(n.longName || n.id)}</button>`).join('');
+    nodeBox.addEventListener('click', e => {
+      const b = e.target.closest('[data-node]');
+      if (!b) return;
+      const id = b.dataset.node, on = st.nodes.includes(id);
+      if (on && st.nodes.length === 1) return; // co najmniej jeden node zostaje wybrany
+      st.nodes = on ? st.nodes.filter(x => x !== id) : [...st.nodes, id];
+      save();
+      update();
+    });
+    $('cmp-range').addEventListener('click', e => {
+      const b = e.target.closest('[data-range]');
+      if (!b) return;
+      st.days = Number(b.dataset.range);
+      save();
+      update();
+    });
+    $('cmp-metric').addEventListener('click', e => {
+      const b = e.target.closest('[data-metric]');
+      if (!b) return;
+      st.metric = b.dataset.metric;
+      save();
+      drawChart();
+      pressed();
+    });
+    function pressed() {
+      nodeBox.querySelectorAll('[data-node]').forEach(b => b.setAttribute('aria-pressed', String(st.nodes.includes(b.dataset.node))));
+      $('cmp-range').querySelectorAll('[data-range]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.range) === st.days)));
+      $('cmp-metric').querySelectorAll('[data-metric]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.metric === st.metric)));
+    }
+
+    // ---- statystyki jednego noda w wybranym okresie
+    const median = a => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+    const pct = (a, q) => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y); return s[Math.min(s.length - 1, Math.floor(q * s.length))]; };
+    const pkt = r => r.id || r.t; // starsze dane bez ID pakietu: każdy raport osobno
+    function stats(id) {
+      const rs = ALL.filter(r => r.from === id && r.ms >= since);
+      const direct = rs.filter(r => r.hops === 0);
+      const packets = new Set(rs.map(pkt)).size;
+      const sn = direct.map(r => r.snr).filter(v => v != null), rv = direct.map(r => r.rssi).filter(v => v != null);
+      const first = rs.length ? Math.min(...rs.map(r => r.ms)) : now;
+      let bat = null;
+      for (const r of TELE) if (r.from === id && r.bat != null && (!bat || r.ms > bat.ms)) bat = { v: r.bat, ms: r.ms };
+      return {
+        seen: seenOf(id), packets, perHour: packets / Math.max(1, (now - first) / 3600e3),
+        directPackets: new Set(direct.map(pkt)).size,
+        directPct: packets ? 100 * new Set(direct.map(pkt)).size / packets : null,
+        snrMed: median(sn), snrLo: pct(sn, .1), snrHi: pct(sn, .9), snrN: sn.length,
+        rssiMed: median(rv), rssiLo: pct(rv, .1), rssiHi: pct(rv, .9), rssiN: rv.length,
+        gwPerPacket: packets ? rs.length / packets : null,
+        gateways: new Set(rs.map(r => r.gw)).size, directGateways: new Set(direct.map(r => r.gw)).size,
+        bat
+      };
+    }
+    const span = (lo, hi, d, u) => lo == null ? '—' : `${num(lo, d)} … ${num(hi, d)} ${u}`;
+    const ROWS = [
+      { label: ['Last heard', 'Ostatnio słyszany'], val: s => s.seen ? ago(s.seen) : '—' },
+      { label: ['Packets', 'Pakiety'], val: s => s.packets ? `${s.packets} <small>(${num(s.perHour, 1)}/h)</small>` : '0' },
+      { label: ['Heard directly', 'Odebrane bezpośrednio'], v: s => s.directPct, best: true,
+        val: s => s.packets ? `${Math.round(s.directPct)}% <small>(${s.directPackets} ${t('of', 'z')} ${s.packets})</small>` : '—' },
+      { label: ['SNR direct · median', 'SNR bezpośrednio · mediana'], v: s => s.snrMed, best: true, val: s => snr(s.snrMed) },
+      { label: ['SNR direct · range', 'SNR bezpośrednio · zakres'], val: s => span(s.snrLo, s.snrHi, 2, 'dB') },
+      // RSSI zapisujemy od grudnia 2026 — gdy odczytów jest mniej niż SNR, pokazujemy z ilu jest mediana
+      { label: ['RSSI direct · median', 'RSSI bezpośrednio · mediana'], v: s => s.rssiMed, best: true,
+        val: s => s.rssiMed != null && s.rssiN < s.snrN ? `${rssi(s.rssiMed)} <small>${t(`(only ${s.rssiN} of ${s.snrN})`, `(tylko ${s.rssiN} z ${s.snrN})`)}</small>` : rssi(s.rssiMed) },
+      { label: ['RSSI direct · range', 'RSSI bezpośrednio · zakres'], val: s => span(s.rssiLo, s.rssiHi, 0, 'dBm') },
+      { label: ['Gateways per packet', 'Bramki na pakiet'], val: s => s.gwPerPacket == null ? '—' : num(s.gwPerPacket, 1) },
+      { label: ['Gateways (of them direct)', 'Bramki (w tym bezpośrednio)'], val: s => `${s.gateways} <small>(${s.directGateways})</small>` },
+      { label: ['Battery', 'Bateria'], val: s => s.bat ? `${fmt('bat', s.bat.v)} <small>${ago(s.bat.ms)}</small>` : '—' }
+    ];
+    const BEST = `<span class="cmp-best" aria-hidden="true">◆</span>`;
+    function renderTable() {
+      const ids = selected(), all = ids.map(stats);
+      $('cmp-head').innerHTML = `<tr><th>${t('Parameter', 'Parametr')}</th>${ids.map(id => `<th>${sw(id)}${nameOf(id)}</th>`).join('')}</tr>`;
+      $('cmp-rows').innerHTML = ROWS.map(row => {
+        // najlepsza wartość: największa, o ile co najmniej dwa nody mają odczyt i nie wszystkie są równe
+        const vals = row.best ? all.map(row.v).filter(v => v != null) : [];
+        const top = vals.length > 1 && Math.max(...vals) !== Math.min(...vals) ? Math.max(...vals) : null;
+        return `<tr><th scope="row">${t(...row.label)}</th>${all.map(s => top != null && row.v(s) === top
+          ? `<td class="is-best">${BEST}${row.val(s)}<span class="sr-only">${t(' (best)', ' (najlepszy)')}</span></td>`
+          : `<td>${row.val(s)}</td>`).join('')}</tr>`;
+      }).join('');
+    }
+    function renderGateways() {
+      const ids = selected(), byGw = new Map();
+      for (const r of ALL) {
+        if (r.hops !== 0 || r.ms < since || !ids.includes(r.from)) continue;
+        const g = byGw.get(r.gw) || { n: 0, by: new Map() };
+        const c = g.by.get(r.from) || { n: 0, snr: [], rssi: [] };
+        c.n++; g.n++;
+        if (r.snr != null) c.snr.push(r.snr);
+        if (r.rssi != null) c.rssi.push(r.rssi);
+        g.by.set(r.from, c);
+        byGw.set(r.gw, g);
+      }
+      $('cmp-gw-head').innerHTML = `<tr><th>${t('Gateway', 'Bramka')}</th>${ids.map(id => `<th>${sw(id)}${nameOf(id)}</th>`).join('')}</tr>`;
+      $('cmp-gw-rows').innerHTML = [...byGw].sort((a, b) => b[1].by.size - a[1].by.size || b[1].n - a[1].n).map(([gw, g]) =>
+        `<tr><td>${gwName(gw)}</td>${ids.map(id => {
+          const c = g.by.get(id);
+          if (!c) return '<td>—</td>';
+          const r = median(c.rssi);
+          return `<td>${snr(median(c.snr))}${r != null ? ` · ${rssi(r)}` : ''} <small>${c.n}×</small></td>`;
+        }).join('')}</tr>`).join('')
+        || `<tr><td colspan="${ids.length + 1}">${t('No gateway heard the selected nodes directly in this period.', 'W tym okresie żadna bramka nie słyszała wybranych nodów bezpośrednio.')}</td></tr>`;
+    }
+
+    // ---- wykres: punkty z odbioru bezpośredniego, kolor = node
+    const opts = {
+      points() {
+        const ids = selected(), k = st.metric;
+        const ps = ALL.filter(r => r.hops === 0 && r.ms >= since && r[k] != null && ids.includes(r.from));
+        const n = {};
+        ps.forEach(p => { n[p.from] = (n[p.from] || 0) + 1; });
+        return ps.sort((a, b) => n[b.from] - n[a.from] || a.ms - b.ms); // rzadsze serie na wierzchu
+      },
+      range: () => [since, now],
+      cls: p => `s${slot(p.from)}`,
+      head: p => `<span>${sw(p.from)}${nameOf(p.from)}</span>`,
+      onEmpty(empty) {
+        $('cmp-empty').hidden = !empty;
+        $('cmp-legend').hidden = empty;
+      }
+    };
+    const chart = scatter($('cmp-chart'), $('cmp-tip'), opts);
+    function drawChart() {
+      Object.assign(opts, SIGNAL[st.metric]);
+      chart.draw();
+      $('cmp-unit').textContent = st.metric === 'snr' ? 'SNR (dB)' : 'RSSI (dBm)';
+      const ids = selected(), k = st.metric;
+      $('cmp-legend').innerHTML = ids.map(id => {
+        const n = ALL.filter(r => r.from === id && r.hops === 0 && r.ms >= since && r[k] != null).length;
+        return `<li>${sw(id)}${nameOf(id)} <small>(${n})</small></li>`;
+      }).join('');
+    }
+
+    function update() {
+      now = Date.now();
+      since = now - st.days * DAY;
+      pressed();
+      renderTable();
+      renderGateways();
+      drawChart();
+    }
+    return { update, tick: renderTable };
+  })();
+
   // czas ostatniego zapisu danych przez synchronizację (wspólny dla wszystkich nodów)
   if ($('mesh-updated') && Date.parse(D.updated)) {
     $('mesh-updated').innerHTML = ` (${t('last update', 'ostatnia aktualizacja')}: ${stamp(Date.parse(D.updated))})`;
   }
 
-  // ---- wybór noda: ?node=<id> w adresie, potem ostatni wybór, potem pierwszy node
+  // ---- wybór noda albo porównania: ?node=<id|compare> w adresie, potem ostatni wybór, potem pierwszy node
+  // Sekcje z data-view="node" pokazujemy dla noda, z data-view="compare" dla porównania; reszta (O nodach) zostaje zawsze.
   function select(id, byUser) {
-    cur = MINE.has(id) ? id : NODES[0].id;
-    node = MINE.get(cur);
-    reports = ALL.filter(r => r.from === cur);
-    routes = ALL_ROUTES.filter(r => r.from === cur);
+    view = id === COMPARE && canCompare ? COMPARE : 'node';
+    document.querySelectorAll('[data-view]').forEach(s => { s.hidden = s.dataset.view !== view; });
+    if (view === 'node' || !cur) {
+      cur = MINE.has(id) ? id : cur || NODES[0].id;
+      node = MINE.get(cur);
+      reports = ALL.filter(r => r.from === cur);
+      routes = ALL_ROUTES.filter(r => r.from === cur);
+    }
     if (byUser) {
-      store.set(cur);
+      const v = view === COMPARE ? COMPARE : cur;
+      store.set(v);
       try {
         const u = new URL(location.href);
-        u.searchParams.set('node', cur);
+        u.searchParams.set('node', v);
         history.replaceState(null, '', u);
       } catch (e) {}
     }
     refreshSwitch();
+    if (view === COMPARE) { cmp.update(); return; }
     renderNode();
     renderTelemetry();
-    graph.update();
-    snrChart();
+    graph.update(); // może schować sekcję ścieżek, gdy node nie ma żadnej
+    snrChart.draw();
+    rssiChart.draw();
   }
   buildSwitch();
   select(new URLSearchParams(location.search).get('node') || store.get(), false);
-  setInterval(() => { renderStatus(); refreshSwitch(); renderTeleTiles(); }, 60e3);
+  setInterval(() => { renderStatus(); refreshSwitch(); renderTeleTiles(); if (view === COMPARE) cmp.tick(); }, 60e3);
 })();

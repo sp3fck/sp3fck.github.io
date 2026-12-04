@@ -55,8 +55,15 @@ pobiera log z QRZ Logbook API, zapisuje `data/qso.latest.json`, `data/qso.latest
 
 `meshtastic.html` (w menu: **LoRa → Meshtastic**) pokazuje moje nody: companion `9254eab8` (SP3FCK_companion), bazę `ae75d195` (SP3FCK_Base, lorastats.pl `/Node/436111`; wcześniej miała ID `0e0f16cf` i `e0a76739`, ich historia zostaje w `mesh.history.json`)
 i solarny node `c9fbdd4d` (SP3FCK_Ranch, lorastats.pl `/Node/437159`, od 3 grudnia 2026).
-Przełącznik na górze strony wybiera node, a status, telemetria (ostatnie odczyty i wykresy baterii, temperatury i ciśnienia – tylko gdy node ją wysyła, dziś baza), bramki, graf ścieżek w meshu, wykres SNR i ostatnie pakiety pokazują dane tylko dla niego
-(wybór trafia do adresu jako `?node=<id>`). Na dole jest krótki opis sprzętu (zdjęcie w `assets/img/mesh/`).
+Przełącznik na górze strony wybiera node, a status, telemetria (ostatnie odczyty i wykresy baterii, temperatury i ciśnienia – tylko gdy node ją wysyła, dziś baza), bramki, graf ścieżek w meshu, wykresy SNR i RSSI oraz ostatnie pakiety pokazują dane tylko dla niego
+(wybór trafia do adresu jako `?node=<id>`). Na początku sekcji Status jest opis sprzętu wybranego noda (karta z `data-about="<id>"`, zdjęcie w `assets/img/mesh/`);
+nowy node dostaje swoją kartę w `meshtastic.html`, a bez niej blok opisu po prostu się nie pokazuje.
+Sekcje (status, telemetria, kto mnie słyszy, ścieżki) są zwijane; domyślnie rozwinięty jest tylko status,
+a to, co ktoś rozwinął lub zwinął, przeglądarka pamięta w `localStorage` (`sp3fck-mesh-folds`).
+Czwarty przycisk przełącznika, **Porównanie** (`?node=compare`), pokazuje zamiast sekcji noda porównanie wybranych nodów
+w okresie 24 h / 7 dni / 30 dni: tabelę parametrów obok siebie (◆ = najlepsza wartość), wykres SNR albo RSSI i tabelę bramek, które słyszą je bezpośrednio.
+Sygnał porównujemy tylko z odbioru bezpośredniego (`hops` = 0). Wybór nodów, okresu i parametru też trafia do `localStorage` (`sp3fck-mesh-compare`).
+Kolory nodów (niebieski, pomarańczowy, morski) przeszły walidator palety (daltonizm, kontrast z tłem); dla czwartego noda trzeba by dobrać inne rozróżnienie, np. kształt punktów.
 Listę nodów ustawia `MESH_NODE_IDS` w workflow. `MESH_NODE_SINCE` (`id=czas UTC`, po przecinku) czyści historię noda: raporty, ścieżki i telemetria sprzed tego czasu znikają z `mesh.history.json` i nie wracają z API. Baza `ae75d195` zbiera dane od nowa od 2 grudnia 2026, 09:40 czasu polskiego.
 
 Graf ścieżek składa się z dwóch źródeł: pełnych ścieżek z pakietów traceroute (`routes`) i raportów odbioru – liczby skoków
@@ -72,6 +79,10 @@ czas tego zapisu (`updated`) strona pokazuje jako „ostatnia aktualizacja”.
 - API nie wysyła nagłówków CORS, dlatego strona nie pyta go bezpośrednio z przeglądarki.
 - Pozycji nodów ani treści wiadomości nie zapisujemy – na stronie jest tylko lokator. Ze ścieżek traceroute zapisujemy same ID nodów,
   a z pakietów telemetrii same liczby (lorastats podaje je jako tekst, np. `3.6 °C, 1007 hPa`; bateria powyżej 100% oznacza w Meshtastic zasilanie zewnętrzne).
+- Każdy raport odbioru ma SNR (dB) i RSSI (`rssi`, w dBm). API podaje RSSI jako bajt bez znaku (np. `159` = −97 dBm), więc zapisujemy wartość − 256.
+  Bramki, które nie mierzą sygnału, podają RSSI `0` i SNR `0` – zapisujemy wtedy oba jako `null`, a nie 0 dB.
+  Pole `rssi` doszło w grudniu 2026: pierwszy przebieg po tej zmianie uzupełnił raporty z ostatnich 24 h (tyle oddaje API), starsze go nie mają.
+  Przy pakiecie podanym dalej (`hops` > 0) SNR i RSSI opisują ostatni odcinek, od przekaźnika do bramki, a nie łącze mojego noda.
 - Link lorastats.pl w postaci `/Node/<liczba>` to wewnętrzny numer serwisu; API przyjmuje go w `Nodes/JSON?node=` i zwraca właściwe ID noda (8 znaków hex), które wpisujemy do `MESH_NODE_IDS`.
 - Nazwy bramek i przekaźników (`names`) są pobierane raz, przy pierwszym pojawieniu się noda.
 - lorastats.pl prosi o nazwę narzędzia i kontakt w nagłówku `User-Agent` (`MESH_AGENT` w workflow) oraz zabrania scrapowania stron HTML – korzystamy wyłącznie z API.

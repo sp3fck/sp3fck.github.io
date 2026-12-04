@@ -325,6 +325,53 @@ figcaption { font-size: .85rem; color: var(--ink-soft); margin-top: 8px; }
 .mesh-dot { grid-row: span 2; width: 10px; height: 10px; border-radius: 50%; background: var(--ink-soft); opacity: .6; }
 .mesh-dot.is-on { background: #6fcf8f; opacity: 1; box-shadow: 0 0 8px #6fcf8f; }
 @media (max-width: 560px) { .mesh-switch button { flex: 1 1 100%; } }
+.mesh-plot svg[hidden] { display: none; }
+/* porównanie nodów — kolory serii sprawdzone walidatorem palety (daltonizm i kontrast z tłem karty #172127);
+   kolor idzie za nodem (kolejność na stronie). Pełny krążek = node wybrany, pusty = wyłączony. */
+#mesh-compare, .mesh-switch { --s1: #338ced; --s2: #e76624; --s3: #00a888; }
+#mesh-compare[hidden], .cmp-legend[hidden] { display: none; }
+#mesh-compare .s1 { --c: var(--s1); }
+#mesh-compare .s2 { --c: var(--s2); }
+#mesh-compare .s3 { --c: var(--s3); }
+#mesh-compare .mc-dot { fill: var(--c, var(--accent)); }
+/* czwarty przycisk przełącznika: porównanie (ikonka z kolorów serii) */
+.mesh-sw-ico { grid-row: span 2; width: 12px; height: 12px; border-radius: 50%; background: conic-gradient(var(--s1) 0 120deg, var(--s2) 0 240deg, var(--s3) 0); }
+/* zwijane sekcje strony Meshtastic: przycisk w nagłówku, strzałka w dół = rozwinięte, w prawo = zwinięte */
+.fold-btn { display: inline-flex; align-items: center; gap: .45em; background: none; border: 0; padding: 0; margin: 0; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
+.fold-btn:hover { color: var(--accent); }
+.fold-btn:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; border-radius: 4px; }
+.fold-ico { flex: none; width: .42em; height: .42em; margin: 0 .2em; border-right: .12em solid currentColor; border-bottom: .12em solid currentColor; transform: translateY(-.12em) rotate(45deg); opacity: .65; transition: transform .15s; }
+.fold-btn[aria-expanded="false"] .fold-ico { transform: rotate(-45deg); }
+/* opis sprzętu wybranego noda nad statusem: mniejsze zdjęcie niż w zwykłej karcie projektu */
+.mesh-about { margin-bottom: 22px; }
+.mesh-about[hidden], .mesh-about .project[hidden] { display: none; }
+.mesh-about .project + .project { margin-top: 0; }
+.mesh-about .project { gap: 0; }
+.mesh-about .project-top { grid-template-columns: minmax(0, 190px) minmax(0, 1fr); }
+.mesh-about .project-body h3 { font-size: clamp(1.15rem, 2vw, 1.35rem); }
+@media (max-width: 560px) {
+  .mesh-about .project-top { grid-template-columns: minmax(0, 1fr); }
+  .mesh-about .project-photos { grid-template-columns: minmax(0, 220px); }
+}
+.section.is-folded { padding-block: clamp(24px, 3.5vw, 34px); }
+.section.is-folded .section-head { margin-bottom: 0; }
+.mesh-tele.is-folded h3 { margin-bottom: 0; }
+@media (prefers-reduced-motion: reduce) { .fold-ico { transition: none; } }
+.cmp-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin: 22px 0 18px; }
+.cmp-nodes, .cmp-seg { display: flex; flex-wrap: wrap; gap: 8px; }
+.cmp-chip, .cmp-seg button { display: inline-flex; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; color: var(--ink-soft); font: 600 .8rem/1.2 var(--mono); cursor: pointer; }
+.cmp-chip:hover, .cmp-seg button:hover { border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); }
+.cmp-chip[aria-pressed="true"], .cmp-seg button[aria-pressed="true"] { color: var(--ink); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.cmp-chip:focus-visible, .cmp-seg button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.cmp-sw { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; background: var(--c); vertical-align: 0; }
+.cmp-chip[aria-pressed="false"] .cmp-sw { background: transparent; box-shadow: inset 0 0 0 2px var(--c); }
+.cmp-scroll { position: relative; } /* ukryty tekst .sr-only (position: absolute) nie poszerza strony na telefonie */
+.cmp-table tbody th { background: transparent; color: var(--ink-soft); text-transform: none; letter-spacing: 0; font-size: .84rem; }
+.cmp-table td small { color: var(--ink-soft); font-size: .78rem; }
+.cmp-table td.is-best { font-weight: 700; }
+.cmp-best { color: var(--accent); margin-right: 6px; font-size: .8em; }
+.cmp-sub { margin: 34px 0 12px; font-size: 1.05rem; }
+.cmp-legend li { gap: 0; }
 /* graf ścieżek mesh — viewBox w pikselach kontenera, więc tekst ma zawsze 12 px */
 .mesh-lead { color: var(--ink-soft); max-width: 72ch; margin: 0 0 4px; }
 .mesh-graph { position: relative; }
