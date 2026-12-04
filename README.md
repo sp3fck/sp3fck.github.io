@@ -58,7 +58,8 @@ i solarny node `c9fbdd4d` (SP3FCK_Ranch, lorastats.pl `/Node/437159`, od 3 grudn
 Przełącznik na górze strony wybiera node, a status, telemetria (ostatnie odczyty i wykresy baterii, temperatury i ciśnienia – tylko gdy node ją wysyła, dziś baza), bramki, graf ścieżek w meshu, wykresy SNR i RSSI oraz ostatnie pakiety pokazują dane tylko dla niego
 (wybór trafia do adresu jako `?node=<id>`). Na początku sekcji Status jest opis sprzętu wybranego noda (karta z `data-about="<id>"`, zdjęcie w `assets/img/mesh/`);
 nowy node dostaje swoją kartę w `meshtastic.html`, a bez niej blok opisu po prostu się nie pokazuje.
-Sekcje (status, telemetria, kto mnie słyszy, ścieżki) są zwijane; domyślnie rozwinięty jest tylko status,
+Ostatnie odczyty telemetrii są w statusie zawsze, a jej wykresy i tabela pomiarów – pod przyciskiem „Wykresy telemetrii”.
+Sekcje (status, wykresy telemetrii, kto mnie słyszy, ścieżki) są zwijane; domyślnie rozwinięty jest tylko status,
 a to, co ktoś rozwinął lub zwinął, przeglądarka pamięta w `localStorage` (`sp3fck-mesh-folds`).
 Czwarty przycisk przełącznika, **Porównanie** (`?node=compare`), pokazuje zamiast sekcji noda porównanie wybranych nodów
 w okresie 24 h / 7 dni / 30 dni: tabelę parametrów obok siebie (◆ = najlepsza wartość), wykres SNR albo RSSI i tabelę bramek, które słyszą je bezpośrednio.
