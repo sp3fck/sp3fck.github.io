@@ -176,8 +176,8 @@
 
         <!-- TELEMETRIA (tylko nody, które ją wysyłają) -->
         <div class="mesh-tele mesh-fold" id="mesh-tele" hidden>
-          <h3><button type="button" class="fold-btn" data-fold="tele" aria-expanded="false" aria-controls="fold-tele"><span lang="en">Telemetry</span><span lang="pl">Telemetria</span><span class="fold-ico" aria-hidden="true"></span></button></h3>
-          <div class="fold-body" id="fold-tele" hidden>
+          <h3><span lang="en">Telemetry</span><span lang="pl">Telemetria</span></h3>
+          <!-- ostatnie odczyty widać zawsze w statusie; wykresy i tabela pomiarów są pod przyciskiem -->
           <dl class="station station-strip tele-strip">
             <div><dt><span lang="en">Battery</span><span lang="pl">Bateria</span></dt><dd id="tele-bat">—</dd></div>
             <div><dt><span lang="en">Voltage</span><span lang="pl">Napięcie</span></dt><dd id="tele-v">—</dd></div>
@@ -186,6 +186,8 @@
             <div><dt>ChUtil</dt><dd id="tele-ch">—</dd></div>
             <div><dt>AirUtilTx</dt><dd id="tele-air">—</dd></div>
           </dl>
+          <p class="tele-more"><button type="button" class="fold-btn" data-fold="tele" aria-expanded="false" aria-controls="fold-tele"><span lang="en">Telemetry charts</span><span lang="pl">Wykresy telemetrii</span><span class="fold-ico" aria-hidden="true"></span></button></p>
+          <div class="fold-body" id="fold-tele" hidden>
 
           <figure class="mesh-chart">
             <figcaption><span lang="en">Battery · last 30 days (%)</span><span lang="pl">Bateria · ostatnie 30 dni (%)</span></figcaption>

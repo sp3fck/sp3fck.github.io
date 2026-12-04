@@ -355,7 +355,9 @@ figcaption { font-size: .85rem; color: var(--ink-soft); margin-top: 8px; }
 }
 .section.is-folded { padding-block: clamp(24px, 3.5vw, 34px); }
 .section.is-folded .section-head { margin-bottom: 0; }
-.mesh-tele.is-folded h3 { margin-bottom: 0; }
+.tele-more { margin: 16px 0 0; }
+.tele-more .fold-btn { color: var(--link); font-weight: 600; }
+.tele-more .fold-btn:hover { color: var(--link-hover); }
 @media (prefers-reduced-motion: reduce) { .fold-ico { transition: none; } }
 .cmp-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin: 22px 0 18px; }
 .cmp-nodes, .cmp-seg { display: flex; flex-wrap: wrap; gap: 8px; }
