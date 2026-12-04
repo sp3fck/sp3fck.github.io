@@ -22,7 +22,7 @@
    "shortName": "3fck",
    "longName": "SP3FCK_Base",
    "role": 12,
-   "lastSeen": "2026-12-04T17:19:20Z"
+   "lastSeen": "2026-12-04T17:58:25Z"
   },
   "c9fbdd4d": {
    "shortName": "Fck3",
@@ -31,7 +31,7 @@
    "lastSeen": "2026-12-04T17:35:10Z"
   }
  },
- "updated": "2026-12-04T17:41:40Z",
+ "updated": "2026-12-04T18:11:40Z",
  "names": {
   "ba6a7018": {
    "shortName": "FSW4",
@@ -102941,6 +102941,28 @@
    "hops": 3,
    "relay": "90",
    "type": "telemetry"
+  },
+  {
+   "t": "2026-12-04T17:45:22Z",
+   "from": "ae75d195",
+   "gw": "ba6a7018",
+   "id": "8e51d440",
+   "snr": -3.75,
+   "rssi": -113,
+   "hops": 0,
+   "relay": "95",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-04T17:58:25Z",
+   "from": "ae75d195",
+   "gw": "ba6a7018",
+   "id": "78f71c41",
+   "snr": -4,
+   "rssi": -113,
+   "hops": 0,
+   "relay": "95",
+   "type": "telemetry"
   }
  ],
  "routes": [
@@ -110171,6 +110193,21 @@
    "id": "31431101",
    "temp": 0.4,
    "pres": 1026
+  },
+  {
+   "t": "2026-12-04T17:45:22Z",
+   "from": "ae75d195",
+   "id": "8e51d440",
+   "temp": 2.6,
+   "pres": 1032
+  },
+  {
+   "t": "2026-12-04T17:58:25Z",
+   "from": "ae75d195",
+   "id": "78f71c41",
+   "bat": 73,
+   "ch": 1.59,
+   "air": 0.17
   }
  ]
 }
