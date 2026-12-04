@@ -31,7 +31,7 @@
    "lastSeen": "2026-12-04T19:10:12Z"
   }
  },
- "updated": "2026-12-04T19:26:33Z",
+ "updated": "2026-12-04T19:41:39Z",
  "names": {
   "ba6a7018": {
    "shortName": "FSW4",
@@ -103743,6 +103743,17 @@
    "rssi": -69,
    "hops": 5,
    "relay": "09",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-04T19:26:30Z",
+   "from": "ae75d195",
+   "gw": "b2a796a8",
+   "id": "aba21c44",
+   "snr": -1.25,
+   "rssi": -61,
+   "hops": 3,
+   "relay": "a8",
    "type": "telemetry"
   }
  ],
