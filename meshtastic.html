@@ -26,12 +26,134 @@
       </div>
     </section>
 
-    <!-- STATUS -->
-    <section class="section" id="mesh">
+    <!-- PORÓWNANIE NODÓW: osobny widok (czwarty przycisk przełącznika), z własnym wyborem nodów i okresu -->
+    <section class="section" id="mesh-compare" data-view="compare" hidden>
       <div class="wrap">
         <div class="section-head">
-          <div><span class="eyebrow">Status</span><h2 id="mesh-name">MeshtasticSP3FCK</h2></div>
+          <div><span class="eyebrow"><span lang="en">Comparison</span><span lang="pl">Porównanie</span></span><h2><span lang="en">Compare nodes</span><span lang="pl">Porównanie nodów</span></h2></div>
+        </div>
+        <p class="mesh-lead" lang="en">Pick the nodes and the period. Signal (SNR, RSSI) is compared only for packets that a gateway heard directly: for a relayed packet it describes the relay, not my node.</p>
+        <p class="mesh-lead" lang="pl">Wybierz nody i okres. Sygnał (SNR, RSSI) porównujemy tylko dla pakietów, które bramka odebrała bezpośrednio: przy pakiecie podanym dalej opisuje on przekaźnik, a nie mój node.</p>
+
+        <div class="cmp-controls">
+          <div class="cmp-nodes" id="cmp-nodes" role="group" aria-label="Nodes to compare" data-pl-aria-label="Nody do porównania"></div>
+          <div class="cmp-seg" id="cmp-range" role="group" aria-label="Period" data-pl-aria-label="Okres">
+            <button type="button" data-range="1">24 h</button>
+            <button type="button" data-range="7"><span lang="en">7 days</span><span lang="pl">7 dni</span></button>
+            <button type="button" data-range="30"><span lang="en">30 days</span><span lang="pl">30 dni</span></button>
+          </div>
+          <div class="cmp-seg" id="cmp-metric" role="group" aria-label="Chart measure" data-pl-aria-label="Parametr na wykresie">
+            <button type="button" data-metric="snr">SNR</button>
+            <button type="button" data-metric="rssi">RSSI</button>
+          </div>
+        </div>
+
+        <div class="mesh-scroll cmp-scroll">
+          <table class="pins cmp-table">
+            <thead id="cmp-head"></thead>
+            <tbody id="cmp-rows"></tbody>
+          </table>
+        </div>
+        <p class="mesh-src"><span lang="en">◆ – the best value in the row. Median = the middle reading; range = 10th–90th percentile, so a single odd packet does not stretch it.</span><span lang="pl">◆ – najlepsza wartość w wierszu. Mediana = środkowy odczyt; zakres = od 10. do 90. percentyla, więc pojedynczy nietypowy pakiet go nie rozciąga.</span></p>
+
+        <figure class="mesh-chart">
+          <figcaption><span lang="en">Directly received packets over time</span><span lang="pl">Pakiety odebrane bezpośrednio w czasie</span> · <span id="cmp-unit">SNR (dB)</span></figcaption>
+          <ul class="mg-legend cmp-legend" id="cmp-legend"></ul>
+          <div class="mesh-plot">
+            <svg id="cmp-chart" role="img" aria-label="Signal of directly received packets over time, by node" data-pl-aria-label="Sygnał pakietów odebranych bezpośrednio w czasie, według noda"></svg>
+            <div class="mesh-tip" id="cmp-tip" hidden></div>
+          </div>
+          <p class="mesh-src" id="cmp-empty" hidden><span lang="en">No directly received packets from the selected nodes in this period.</span><span lang="pl">W tym okresie żadna bramka nie odebrała bezpośrednio pakietu wybranych nodów.</span></p>
+        </figure>
+
+        <h3 class="cmp-sub"><span lang="en">Gateways that hear them directly</span><span lang="pl">Bramki, które słyszą je bezpośrednio</span></h3>
+        <div class="mesh-scroll">
+          <table class="pins cmp-table">
+            <thead id="cmp-gw-head"></thead>
+            <tbody id="cmp-gw-rows"></tbody>
+          </table>
+        </div>
+        <p class="mesh-src"><span lang="en">Median SNR · median RSSI, and the number of packets. A gateway that hears several nodes is the fairest yardstick between them.</span><span lang="pl">Mediana SNR · mediana RSSI oraz liczba pakietów. Bramka, która słyszy kilka nodów, to najuczciwsza miara między nimi.</span></p>
+      </div>
+    </section>
+
+    <!-- STATUS -->
+    <section class="section" id="mesh" data-view="node">
+      <div class="wrap">
+        <div class="section-head">
+          <div><span class="eyebrow">Status</span><h2><button type="button" class="fold-btn" data-fold="status" data-open aria-expanded="true" aria-controls="fold-status"><span id="mesh-name">MeshtasticSP3FCK</span><span class="fold-ico" aria-hidden="true"></span></button></h2></div>
           <a id="mesh-src-link" href="https://lorastats.pl/Node/9254eab8" target="_blank" rel="noopener"><span lang="en">Source: lorastats.pl →</span><span lang="pl">Źródło: lorastats.pl →</span></a>
+        </div>
+        <div class="fold-body" id="fold-status">
+
+        <!-- OPIS SPRZĘTU: widać tylko kartę wybranego noda -->
+        <div class="mesh-about" id="mesh-about">
+          <article class="project" data-about="9254eab8" hidden>
+            <div class="project-top">
+              <div class="project-photos tall" data-lightbox>
+                <a href="assets/img/mesh/heltec-v4.jpg">
+                  <img src="assets/img/mesh/heltec-v4.jpg" width="900" height="1200" loading="lazy" alt="Heltec V4 Meshtastic node in a green 3D-printed case with a whip antenna, held in a hand" data-pl-alt="Node Meshtastic Heltec V4 w zielonej obudowie z druku 3D z anteną prętową, trzymany w dłoni">
+                  <span class="cap" hidden><span lang="en">Heltec V4 in a 3D-printed case</span><span lang="pl">Heltec V4 w obudowie z druku 3D</span></span>
+                </a>
+              </div>
+              <div class="project-body">
+                <span class="tag">Heltec V4 · LoRa · Meshtastic</span>
+                <h3><span lang="en">Heltec V4 – companion</span><span lang="pl">Heltec V4 – companion</span></h3>
+                <p lang="en">A pocket companion node: a Heltec V4 board powered by a single 18650 cell, in a 3D-printed case.</p>
+                <p lang="pl">Kieszonkowy node companion: płytka Heltec V4 zasilana jednym ogniwem 18650, w obudowie z druku 3D.</p>
+                <dl class="station">
+                  <div><dt><span lang="en">Board</span><span lang="pl">Płytka</span></dt><dd>Heltec V4</dd></div>
+                  <div><dt><span lang="en">Role</span><span lang="pl">Rola</span></dt><dd>Companion</dd></div>
+                  <div><dt><span lang="en">Power</span><span lang="pl">Zasilanie</span></dt><dd><span lang="en">single 18650 cell</span><span lang="pl">pojedyncze ogniwo 18650</span></dd></div>
+                  <div><dt><span lang="en">Case</span><span lang="pl">Obudowa</span></dt><dd><span lang="en">3D print</span><span lang="pl">druk 3D</span></dd></div>
+                </dl>
+              </div>
+            </div>
+          </article>
+          <article class="project" data-about="ae75d195" hidden>
+            <div class="project-top">
+              <div class="project-photos tall" data-lightbox>
+                <a href="assets/img/mesh/base-xiao-nrf52840.jpg">
+                  <img src="assets/img/mesh/base-xiao-nrf52840.jpg" width="900" height="1200" loading="lazy" alt="Meshtastic base node: a grey IP65 box with a small solar panel on top and a whip antenna, on a desk" data-pl-alt="Bazowy node Meshtastic: szara skrzynka IP65 z małym panelem słonecznym na górze i anteną prętową, na biurku">
+                  <span class="cap" hidden><span lang="en">XIAO nRF52840 base in an IP65 box with a solar panel</span><span lang="pl">Baza na XIAO nRF52840 w skrzynce IP65 z panelem słonecznym</span></span>
+                </a>
+              </div>
+              <div class="project-body">
+                <span class="tag">XIAO nRF52840 · Wio-SX1262 · Meshtastic</span>
+                <h3><span lang="en">XIAO nRF52840 – base</span><span lang="pl">XIAO nRF52840 – baza</span></h3>
+                <p lang="en">A solar-powered base node: a Seeed Studio XIAO nRF52840 with a Wio-SX1262 LoRa module, charged by a small solar panel through an HW-373 module into a single 18650 cell, all in an IP65 enclosure.</p>
+                <p lang="pl">Node bazowy zasilany słońcem: Seeed Studio XIAO nRF52840 z modułem LoRa Wio-SX1262, ładowany małym panelem fotowoltaicznym przez moduł HW-373 do jednego ogniwa 18650, całość w obudowie IP65.</p>
+                <dl class="station">
+                  <div><dt><span lang="en">Board</span><span lang="pl">Płytka</span></dt><dd>Seeed Studio XIAO nRF52840 + Wio-SX1262</dd></div>
+                  <div><dt><span lang="en">Role</span><span lang="pl">Rola</span></dt><dd>Client Base</dd></div>
+                  <div><dt><span lang="en">Power</span><span lang="pl">Zasilanie</span></dt><dd><span lang="en">solar panel → HW-373 → 18650 cell</span><span lang="pl">panel fotowoltaiczny → HW-373 → ogniwo 18650</span></dd></div>
+                  <div><dt><span lang="en">Case</span><span lang="pl">Obudowa</span></dt><dd><span lang="en">IP65 enclosure</span><span lang="pl">obudowa IP65</span></dd></div>
+                </dl>
+              </div>
+            </div>
+          </article>
+          <article class="project" data-about="c9fbdd4d" hidden>
+            <div class="project-top">
+              <div class="project-photos tall" data-lightbox>
+                <a href="assets/img/mesh/ranch-xiao-nrf52840.jpg">
+                  <img src="assets/img/mesh/ranch-xiao-nrf52840.jpg" width="900" height="1200" loading="lazy" alt="SP3FCK_Ranch node on a desk: a grey enclosure with a whip antenna, a solar panel leaning against it and a 3D-printed radiation shield for the BMP280 sensor on a side arm" data-pl-alt="Node SP3FCK_Ranch na biurku: szara obudowa z anteną prętową, oparty o nią panel słoneczny i osłona radiacyjna z druku 3D na czujnik BMP280 na bocznym ramieniu">
+                  <span class="cap" hidden><span lang="en">SP3FCK_Ranch with its solar panel and sensor shield</span><span lang="pl">SP3FCK_Ranch z panelem słonecznym i osłoną czujnika</span></span>
+                </a>
+              </div>
+              <div class="project-body">
+                <span class="tag">XIAO nRF52840 · Wio-SX1262 · BMP280 · Meshtastic</span>
+                <h3><span lang="en">XIAO nRF52840 – Ranch</span><span lang="pl">XIAO nRF52840 – Ranch</span></h3>
+                <p lang="en">A solar-powered node with a weather sensor: a Seeed Studio XIAO nRF52840 with a Wio-SX1262 LoRa module, charged by a 5 W URAQT solar panel through an HW-373 module into a pack of two 18650 cells in parallel (1S2P). A BMP280 sensor in a 3D-printed radiation shield measures temperature and pressure.</p>
+                <p lang="pl">Node zasilany słońcem, z czujnikiem pogody: Seeed Studio XIAO nRF52840 z modułem LoRa Wio-SX1262, ładowany panelem fotowoltaicznym URAQT 5 W przez moduł HW-373 do pakietu dwóch ogniw 18650 połączonych równolegle (1S2P). Czujnik BMP280 w osłonie radiacyjnej z druku 3D mierzy temperaturę i ciśnienie.</p>
+                <dl class="station">
+                  <div><dt><span lang="en">Board</span><span lang="pl">Płytka</span></dt><dd>Seeed Studio XIAO nRF52840 + Wio-SX1262</dd></div>
+                  <div><dt><span lang="en">Role</span><span lang="pl">Rola</span></dt><dd>Client</dd></div>
+                  <div><dt><span lang="en">Power</span><span lang="pl">Zasilanie</span></dt><dd><span lang="en">URAQT 5 V 5 W panel → HW-373 → 2 × 18650 (1S2P)</span><span lang="pl">panel URAQT 5 V 5 W → HW-373 → 2 × 18650 (1S2P)</span></dd></div>
+                  <div><dt><span lang="en">Sensor</span><span lang="pl">Czujnik</span></dt><dd><span lang="en">BMP280 in a 3D-printed radiation shield</span><span lang="pl">BMP280 w osłonie radiacyjnej z druku 3D</span></dd></div>
+                </dl>
+              </div>
+            </div>
+          </article>
         </div>
 
         <div class="mesh-status" role="status">
@@ -44,7 +166,7 @@
         </div>
         <dl class="station station-strip mesh-strip">
           <div><dt><span lang="en">Last gateway</span><span lang="pl">Ostatnia bramka</span></dt><dd id="mesh-gw">—</dd></div>
-          <div><dt>SNR</dt><dd id="mesh-snr">—</dd></div>
+          <div><dt>SNR · RSSI</dt><dd id="mesh-snr">—</dd></div>
           <div><dt><span lang="en">Packets · 24 h</span><span lang="pl">Pakiety · 24 h</span></dt><dd id="mesh-count">—</dd></div>
           <div><dt><span lang="en">Locator</span><span lang="pl">Lokator</span></dt><dd>JO72SG</dd></div>
         </dl>
@@ -53,8 +175,9 @@
         </p>
 
         <!-- TELEMETRIA (tylko nody, które ją wysyłają) -->
-        <div class="mesh-tele" id="mesh-tele" hidden>
-          <h3><span lang="en">Telemetry</span><span lang="pl">Telemetria</span></h3>
+        <div class="mesh-tele mesh-fold" id="mesh-tele" hidden>
+          <h3><button type="button" class="fold-btn" data-fold="tele" aria-expanded="false" aria-controls="fold-tele"><span lang="en">Telemetry</span><span lang="pl">Telemetria</span><span class="fold-ico" aria-hidden="true"></span></button></h3>
+          <div class="fold-body" id="fold-tele" hidden>
           <dl class="station station-strip tele-strip">
             <div><dt><span lang="en">Battery</span><span lang="pl">Bateria</span></dt><dd id="tele-bat">—</dd></div>
             <div><dt><span lang="en">Voltage</span><span lang="pl">Napięcie</span></dt><dd id="tele-v">—</dd></div>
@@ -100,16 +223,19 @@
               </table>
             </div>
           </details>
+          </div>
+        </div>
         </div>
       </div>
     </section>
 
     <!-- KTO MNIE SŁYSZY -->
-    <section class="section alt">
+    <section class="section alt" data-view="node">
       <div class="wrap">
         <div class="section-head">
-          <div><span class="eyebrow"><span lang="en">Reception</span><span lang="pl">Odbiór</span></span><h2><span lang="en">Who hears me</span><span lang="pl">Kto mnie słyszy</span></h2></div>
+          <div><span class="eyebrow"><span lang="en">Reception</span><span lang="pl">Odbiór</span></span><h2><button type="button" class="fold-btn" data-fold="reception" aria-expanded="false" aria-controls="fold-reception"><span lang="en">Who hears me</span><span lang="pl">Kto mnie słyszy</span><span class="fold-ico" aria-hidden="true"></span></button></h2></div>
         </div>
+        <div class="fold-body" id="fold-reception" hidden>
         <div class="mesh-scroll">
           <table class="pins">
             <thead>
@@ -118,6 +244,7 @@
                 <th><span lang="en">Packets</span><span lang="pl">Pakiety</span></th>
                 <th><span lang="en">Avg SNR</span><span lang="pl">Średni SNR</span></th>
                 <th><span lang="en">Best SNR</span><span lang="pl">Najlepszy SNR</span></th>
+                <th><span lang="en">Avg RSSI</span><span lang="pl">Średni RSSI</span></th>
                 <th><span lang="en">Hops</span><span lang="pl">Skoki</span></th>
                 <th><span lang="en">Last</span><span lang="pl">Ostatnio</span></th>
               </tr>
@@ -134,6 +261,18 @@
           </div>
         </figure>
 
+        <figure class="mesh-chart">
+          <figcaption><span lang="en">RSSI of received packets over time (dBm)</span><span lang="pl">RSSI odebranych pakietów w czasie (dBm)</span></figcaption>
+          <div class="mesh-plot">
+            <svg id="mesh-chart-rssi" role="img" aria-label="RSSI of received packets over time" data-pl-aria-label="RSSI odebranych pakietów w czasie"></svg>
+            <div class="mesh-tip" id="mesh-tip-rssi" hidden></div>
+          </div>
+        </figure>
+        <p class="mesh-src">
+          <span lang="en">SNR – how far the signal is above (+) or below (−) the noise; LoRa still decodes packets some way below it. RSSI – signal power at the gateway's receiver. For a relayed packet both describe only the last hop, from the relay to the gateway.</span>
+          <span lang="pl">SNR – o ile sygnał jest ponad (+) albo pod (−) szumem; LoRa odbiera pakiety także sporo poniżej szumu. RSSI – moc sygnału na wejściu odbiornika bramki. Przy pakiecie podanym dalej oba opisują tylko ostatni odcinek, od przekaźnika do bramki.</span>
+        </p>
+
         <details class="mesh-details">
           <summary><span lang="en">Recent packets</span><span lang="pl">Ostatnie pakiety</span></summary>
           <div class="mesh-scroll">
@@ -143,6 +282,7 @@
                   <th><span lang="en">Time</span><span lang="pl">Czas</span></th>
                   <th><span lang="en">Gateway</span><span lang="pl">Bramka</span></th>
                   <th>SNR</th>
+                  <th>RSSI</th>
                   <th><span lang="en">Hops</span><span lang="pl">Skoki</span></th>
                   <th><span lang="en">Type</span><span lang="pl">Typ</span></th>
                 </tr>
@@ -151,15 +291,17 @@
             </table>
           </div>
         </details>
+        </div>
       </div>
     </section>
 
     <!-- ŚCIEŻKI W MESHU -->
-    <section class="section" id="mesh-paths-section">
+    <section class="section" id="mesh-paths-section" data-view="node">
       <div class="wrap">
         <div class="section-head">
-          <div><span class="eyebrow">Mesh</span><h2><span lang="en">Paths through the mesh</span><span lang="pl">Ścieżki w meshu</span></h2></div>
+          <div><span class="eyebrow">Mesh</span><h2><button type="button" class="fold-btn" data-fold="paths" aria-expanded="false" aria-controls="fold-paths"><span lang="en">Paths through the mesh</span><span lang="pl">Ścieżki w meshu</span><span class="fold-ico" aria-hidden="true"></span></button></h2></div>
         </div>
+        <div class="fold-body" id="fold-paths" hidden>
         <p class="mesh-lead" lang="en">How packets from the selected node reach the gateways that upload them to lorastats.pl: who hears it directly and which nodes pass it on. Hover or tap a node to highlight the paths that go through it.</p>
         <p class="mesh-lead" lang="pl">Jak pakiety wybranego noda docierają do bramek, które wysyłają je do lorastats.pl: kto słyszy go bezpośrednio, a kto podaje dalej. Najedź na node albo go stuknij, żeby podświetlić ścieżki, które przez niego biegną.</p>
 
@@ -194,83 +336,7 @@
           </div>
           <p class="mesh-src"><span lang="en">? – a hop the network did not report.</span><span lang="pl">? – skok, którego sieć nie zgłosiła.</span></p>
         </details>
-      </div>
-    </section>
-
-    <!-- O NODACH -->
-    <section class="section alt">
-      <div class="wrap">
-        <div class="section-head">
-          <div><span class="eyebrow"><span lang="en">Hardware</span><span lang="pl">Sprzęt</span></span><h2><span lang="en">About the nodes</span><span lang="pl">O nodach</span></h2></div>
         </div>
-        <article class="project">
-          <div class="project-top">
-            <div class="project-photos tall" data-lightbox>
-              <a href="assets/img/mesh/heltec-v4.jpg">
-                <img src="assets/img/mesh/heltec-v4.jpg" width="900" height="1200" loading="lazy" alt="Heltec V4 Meshtastic node in a green 3D-printed case with a whip antenna, held in a hand" data-pl-alt="Node Meshtastic Heltec V4 w zielonej obudowie z druku 3D z anteną prętową, trzymany w dłoni">
-                <span class="cap" hidden><span lang="en">Heltec V4 in a 3D-printed case</span><span lang="pl">Heltec V4 w obudowie z druku 3D</span></span>
-              </a>
-            </div>
-            <div class="project-body">
-              <span class="tag">Heltec V4 · LoRa · Meshtastic</span>
-              <h3><span lang="en">Heltec V4 – companion</span><span lang="pl">Heltec V4 – companion</span></h3>
-              <p lang="en">A pocket companion node: a Heltec V4 board powered by a single 18650 cell, in a 3D-printed case.</p>
-              <p lang="pl">Kieszonkowy node companion: płytka Heltec V4 zasilana jednym ogniwem 18650, w obudowie z druku 3D.</p>
-              <dl class="station">
-                <div><dt><span lang="en">Board</span><span lang="pl">Płytka</span></dt><dd>Heltec V4</dd></div>
-                <div><dt><span lang="en">Role</span><span lang="pl">Rola</span></dt><dd>Companion</dd></div>
-                <div><dt><span lang="en">Power</span><span lang="pl">Zasilanie</span></dt><dd><span lang="en">single 18650 cell</span><span lang="pl">pojedyncze ogniwo 18650</span></dd></div>
-                <div><dt><span lang="en">Case</span><span lang="pl">Obudowa</span></dt><dd><span lang="en">3D print</span><span lang="pl">druk 3D</span></dd></div>
-              </dl>
-            </div>
-          </div>
-        </article>
-
-        <article class="project">
-          <div class="project-top">
-            <div class="project-photos tall" data-lightbox>
-              <a href="assets/img/mesh/base-xiao-nrf52840.jpg">
-                <img src="assets/img/mesh/base-xiao-nrf52840.jpg" width="900" height="1200" loading="lazy" alt="Meshtastic base node: a grey IP65 box with a small solar panel on top and a whip antenna, on a desk" data-pl-alt="Bazowy node Meshtastic: szara skrzynka IP65 z małym panelem słonecznym na górze i anteną prętową, na biurku">
-                <span class="cap" hidden><span lang="en">XIAO nRF52840 base in an IP65 box with a solar panel</span><span lang="pl">Baza na XIAO nRF52840 w skrzynce IP65 z panelem słonecznym</span></span>
-              </a>
-            </div>
-            <div class="project-body">
-              <span class="tag">XIAO nRF52840 · Wio-SX1262 · Meshtastic</span>
-              <h3><span lang="en">XIAO nRF52840 – base</span><span lang="pl">XIAO nRF52840 – baza</span></h3>
-              <p lang="en">A solar-powered base node: a Seeed Studio XIAO nRF52840 with a Wio-SX1262 LoRa module, charged by a small solar panel through an HW-373 module into a single 18650 cell, all in an IP65 enclosure.</p>
-              <p lang="pl">Node bazowy zasilany słońcem: Seeed Studio XIAO nRF52840 z modułem LoRa Wio-SX1262, ładowany małym panelem fotowoltaicznym przez moduł HW-373 do jednego ogniwa 18650, całość w obudowie IP65.</p>
-              <dl class="station">
-                <div><dt><span lang="en">Board</span><span lang="pl">Płytka</span></dt><dd>Seeed Studio XIAO nRF52840 + Wio-SX1262</dd></div>
-                <div><dt><span lang="en">Role</span><span lang="pl">Rola</span></dt><dd>Client Base</dd></div>
-                <div><dt><span lang="en">Power</span><span lang="pl">Zasilanie</span></dt><dd><span lang="en">solar panel → HW-373 → 18650 cell</span><span lang="pl">panel fotowoltaiczny → HW-373 → ogniwo 18650</span></dd></div>
-                <div><dt><span lang="en">Case</span><span lang="pl">Obudowa</span></dt><dd><span lang="en">IP65 enclosure</span><span lang="pl">obudowa IP65</span></dd></div>
-              </dl>
-            </div>
-          </div>
-        </article>
-
-        <article class="project">
-          <div class="project-top">
-            <div class="project-photos tall" data-lightbox>
-              <a href="assets/img/mesh/ranch-xiao-nrf52840.jpg">
-                <img src="assets/img/mesh/ranch-xiao-nrf52840.jpg" width="900" height="1200" loading="lazy" alt="SP3FCK_Ranch node on a desk: a grey enclosure with a whip antenna, a solar panel leaning against it and a 3D-printed radiation shield for the BMP280 sensor on a side arm" data-pl-alt="Node SP3FCK_Ranch na biurku: szara obudowa z anteną prętową, oparty o nią panel słoneczny i osłona radiacyjna z druku 3D na czujnik BMP280 na bocznym ramieniu">
-                <span class="cap" hidden><span lang="en">SP3FCK_Ranch with its solar panel and sensor shield</span><span lang="pl">SP3FCK_Ranch z panelem słonecznym i osłoną czujnika</span></span>
-              </a>
-            </div>
-            <div class="project-body">
-              <span class="tag">XIAO nRF52840 · Wio-SX1262 · BMP280 · Meshtastic</span>
-              <h3><span lang="en">XIAO nRF52840 – Ranch</span><span lang="pl">XIAO nRF52840 – Ranch</span></h3>
-              <p lang="en">A solar-powered node with a weather sensor: a Seeed Studio XIAO nRF52840 with a Wio-SX1262 LoRa module, charged by a 5 W URAQT solar panel through an HW-373 module into a pack of two 18650 cells in parallel (1S2P). A BMP280 sensor in a 3D-printed radiation shield measures temperature and pressure.</p>
-              <p lang="pl">Node zasilany słońcem, z czujnikiem pogody: Seeed Studio XIAO nRF52840 z modułem LoRa Wio-SX1262, ładowany panelem fotowoltaicznym URAQT 5 W przez moduł HW-373 do pakietu dwóch ogniw 18650 połączonych równolegle (1S2P). Czujnik BMP280 w osłonie radiacyjnej z druku 3D mierzy temperaturę i ciśnienie.</p>
-              <dl class="station">
-                <div><dt><span lang="en">Board</span><span lang="pl">Płytka</span></dt><dd>Seeed Studio XIAO nRF52840 + Wio-SX1262</dd></div>
-                <div><dt><span lang="en">Role</span><span lang="pl">Rola</span></dt><dd>Client</dd></div>
-                <div><dt><span lang="en">Power</span><span lang="pl">Zasilanie</span></dt><dd><span lang="en">URAQT 5 V 5 W panel → HW-373 → 2 × 18650 (1S2P)</span><span lang="pl">panel URAQT 5 V 5 W → HW-373 → 2 × 18650 (1S2P)</span></dd></div>
-                <div><dt><span lang="en">Sensor</span><span lang="pl">Czujnik</span></dt><dd><span lang="en">BMP280 in a 3D-printed radiation shield</span><span lang="pl">BMP280 w osłonie radiacyjnej z druku 3D</span></dd></div>
-              </dl>
-            </div>
-          </div>
-        </article>
       </div>
     </section>
   </main>

@@ -1,7 +1,7 @@
 // Meshtastic: status moich nodów i raporty odbioru z API lorastats.pl -> data/mesh.history.json + data/mesh.latest.js.
 // API oddaje tylko ostatnie 24 h, więc każdy przebieg dopisuje nowe raporty do historii (bez duplikatów).
 // Pliki są zapisywane tylko wtedy, gdy coś się zmieniło — dzięki temu workflow nie commituje co pół godziny.
-// Do grafu ścieżek zapisujemy też bajt przekaźnika z raportu (ostatni bajt ID noda, który podał pakiet bramce)
+// Z raportu bierzemy SNR i RSSI (w dBm). Do grafu ścieżek zapisujemy też bajt przekaźnika z raportu (ostatni bajt ID noda, który podał pakiet bramce)
 // i ścieżki z pakietów traceroute (same ID nodów). Z pakietów telemetrii zapisujemy same liczby (temperatura, bateria itd.).
 // Pozycji nodów ani treści wiadomości celowo nie zapisujemy.
 import fs from "node:fs/promises";
@@ -65,6 +65,15 @@ export function warsawToUtc(local) {
 export function relayByte(v) {
   const n = Number(v);
   return Number.isInteger(n) && n > 0 && n < 256 ? n.toString(16).padStart(2, "0") : null;
+}
+
+// RSSI przychodzi z API jako bajt bez znaku (np. 159 = −97 dBm), zapisujemy dBm. 0 = bramka nie podała pomiaru.
+// Gdyby API zaczęło podawać dBm wprost (liczbę ujemną), bierzemy ją bez zmian.
+export function rssiDbm(v) {
+  const n = Number(v);
+  if (!Number.isFinite(n) || n === 0) return null;
+  if (n < 0) return n;
+  return n < 256 ? n - 256 : null;
 }
 
 // Payload traceroute: ścieżki do kolejnych bramek, "a,b,c|a,b,d". Bierzemy tylko te, które zaczynają się od nadawcy.
@@ -150,10 +159,18 @@ async function syncNode(history, nodeId, known, routes, tele) {
     if (!t || !r.Gateway || !r.PacketId) continue;
     const key = `${nodeId}|${r.PacketId}|${r.Gateway}`;
     const relay = relayByte(r.RelayNode);
+    const rssi = rssiDbm(r.RSSI);
+    // Bramka, która nie mierzy sygnału, podaje RSSI 0 i SNR 0: to brak odczytu, a nie 0 dB.
+    const noSignal = r.RSSI === 0 && r.SNR === 0;
+    const snr = !noSignal && Number.isFinite(r.SNR) ? r.SNR : null;
     const old = known.get(key);
     if (old) {
-      // Raporty sprzed zapisu przekaźników uzupełniamy, póki API jeszcze je oddaje (24 h).
+      // Raporty sprzed zapisu przekaźników i RSSI uzupełniamy, póki API jeszcze je oddaje (24 h).
       if (!("relay" in old)) old.relay = relay;
+      if (!("rssi" in old)) {
+        old.rssi = rssi;
+        old.snr = snr;
+      }
       continue;
     }
     const p = packetInfo.get(r.PacketId);
@@ -163,7 +180,8 @@ async function syncNode(history, nodeId, known, routes, tele) {
       from: nodeId,
       gw: r.Gateway,
       id: r.PacketId,
-      snr: Number.isFinite(r.SNR) ? r.SNR : null,
+      snr,
+      rssi,
       hops,
       relay,
       type: p ? PACKET_TYPES[p.PortNum] || String(p.PortNum) : null
