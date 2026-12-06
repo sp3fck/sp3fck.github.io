@@ -4,7 +4,7 @@
    "shortName": "sp3f",
    "longName": "SP3FCK_companion",
    "role": 0,
-   "lastSeen": "2026-12-06T20:02:17Z"
+   "lastSeen": "2026-12-06T21:31:59Z"
   },
   "0e0f16cf": {
    "shortName": "3fro",
@@ -28,10 +28,10 @@
    "shortName": "Fck3",
    "longName": "SP3FCK_Ranch",
    "role": 0,
-   "lastSeen": "2026-12-06T20:30:37Z"
+   "lastSeen": "2026-12-06T21:31:49Z"
   }
  },
- "updated": "2026-12-06T21:11:37Z",
+ "updated": "2026-12-06T21:41:39Z",
  "names": {
   "ba6a7018": {
    "shortName": "FSW4",
@@ -120007,6 +120007,50 @@
    "hops": 0,
    "relay": "95",
    "type": "telemetry"
+  },
+  {
+   "t": "2026-12-06T21:12:34Z",
+   "from": "c9fbdd4d",
+   "gw": "ba6a7018",
+   "id": "950b9607",
+   "snr": 0.5,
+   "rssi": -108,
+   "hops": 0,
+   "relay": "4d",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-06T21:16:45Z",
+   "from": "c9fbdd4d",
+   "gw": "ba6a7018",
+   "id": "2c186a08",
+   "snr": 0.75,
+   "rssi": -108,
+   "hops": 0,
+   "relay": "4d",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-06T21:31:49Z",
+   "from": "c9fbdd4d",
+   "gw": "ba6a7018",
+   "id": "da984209",
+   "snr": 0.5,
+   "rssi": -109,
+   "hops": 0,
+   "relay": "4d",
+   "type": "position"
+  },
+  {
+   "t": "2026-12-06T21:31:59Z",
+   "from": "9254eab8",
+   "gw": "ba6a7018",
+   "id": "0ccfec62",
+   "snr": -1,
+   "rssi": -110,
+   "hops": 0,
+   "relay": "b8",
+   "type": "nodeinfo"
   }
  ],
  "routes": [
@@ -128956,6 +129000,21 @@
    "id": "fca9e0bc",
    "temp": 0.3,
    "pres": 1031
+  },
+  {
+   "t": "2026-12-06T21:12:34Z",
+   "from": "c9fbdd4d",
+   "id": "950b9607",
+   "bat": 82,
+   "ch": 1.2,
+   "air": 0.51
+  },
+  {
+   "t": "2026-12-06T21:16:45Z",
+   "from": "c9fbdd4d",
+   "id": "2c186a08",
+   "temp": -1.5,
+   "pres": 1026
   }
  ]
 }
