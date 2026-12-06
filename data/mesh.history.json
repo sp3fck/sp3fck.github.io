@@ -4,7 +4,7 @@
    "shortName": "sp3f",
    "longName": "SP3FCK_companion",
    "role": 0,
-   "lastSeen": "2026-12-06T11:32:20Z"
+   "lastSeen": "2026-12-06T12:31:14Z"
   },
   "0e0f16cf": {
    "shortName": "3fro",
@@ -28,10 +28,10 @@
    "shortName": "Fck3",
    "longName": "SP3FCK_Ranch",
    "role": 0,
-   "lastSeen": "2026-12-06T11:30:12Z"
+   "lastSeen": "2026-12-06T12:21:09Z"
   }
  },
- "updated": "2026-12-06T12:11:40Z",
+ "updated": "2026-12-06T12:41:39Z",
  "names": {
   "ba6a7018": {
    "shortName": "FSW4",
@@ -119336,6 +119336,61 @@
    "hops": 0,
    "relay": "95",
    "type": "position"
+  },
+  {
+   "t": "2026-12-06T12:16:08Z",
+   "from": "c9fbdd4d",
+   "gw": "ba6a7018",
+   "id": "19dd6ded",
+   "snr": 1.5,
+   "rssi": -109,
+   "hops": 0,
+   "relay": "4d",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-06T12:21:09Z",
+   "from": "c9fbdd4d",
+   "gw": "ba6a7018",
+   "id": "d41d8dee",
+   "snr": 0.25,
+   "rssi": -109,
+   "hops": 0,
+   "relay": "4d",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-06T12:22:27Z",
+   "from": "9254eab8",
+   "gw": "ba6a7018",
+   "id": "1e55df16",
+   "snr": -6,
+   "rssi": -117,
+   "hops": 0,
+   "relay": "b8",
+   "type": "position"
+  },
+  {
+   "t": "2026-12-06T12:31:14Z",
+   "from": "9254eab8",
+   "gw": "ba6a7018",
+   "id": "6457ef23",
+   "snr": -6,
+   "rssi": -117,
+   "hops": 0,
+   "relay": "b8",
+   "type": "position"
+  },
+  {
+   "t": "2026-12-06T12:31:58Z",
+   "from": "9254eab8",
+   "gw": "ba6a7018",
+   "id": "15d09b28",
+   "snr": -5.25,
+   "rssi": -116,
+   "hops": 0,
+   "relay": "b8",
+   "type": "nodeinfo"
   }
  ],
  "routes": [
@@ -127993,6 +128048,21 @@
    "t": "2026-12-06T11:30:12Z",
    "from": "c9fbdd4d",
    "id": "b2a6a5eb",
+   "temp": -1.7,
+   "pres": 1025
+  },
+  {
+   "t": "2026-12-06T12:16:08Z",
+   "from": "c9fbdd4d",
+   "id": "19dd6ded",
+   "bat": 86,
+   "ch": 1.07,
+   "air": 0.27
+  },
+  {
+   "t": "2026-12-06T12:21:09Z",
+   "from": "c9fbdd4d",
+   "id": "d41d8dee",
    "temp": -1.7,
    "pres": 1025
   }
