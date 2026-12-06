@@ -22,7 +22,7 @@
    "shortName": "3fck",
    "longName": "SP3FCK_Base",
    "role": 12,
-   "lastSeen": "2026-12-06T11:29:11Z"
+   "lastSeen": "2026-12-06T12:01:22Z"
   },
   "c9fbdd4d": {
    "shortName": "Fck3",
@@ -31,7 +31,7 @@
    "lastSeen": "2026-12-06T11:30:12Z"
   }
  },
- "updated": "2026-12-06T11:41:38Z",
+ "updated": "2026-12-06T12:11:40Z",
  "names": {
   "ba6a7018": {
    "shortName": "FSW4",
@@ -119324,6 +119324,17 @@
    "rssi": -98,
    "hops": 5,
    "relay": "f0",
+   "type": "position"
+  },
+  {
+   "t": "2026-12-06T12:01:22Z",
+   "from": "ae75d195",
+   "gw": "ba6a7018",
+   "id": "e9fd64a5",
+   "snr": 0.5,
+   "rssi": -110,
+   "hops": 0,
+   "relay": "95",
    "type": "position"
   }
  ],
