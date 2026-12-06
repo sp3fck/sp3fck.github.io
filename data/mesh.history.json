@@ -4,7 +4,7 @@
    "shortName": "sp3f",
    "longName": "SP3FCK_companion",
    "role": 0,
-   "lastSeen": "2026-12-06T03:51:17Z"
+   "lastSeen": "2026-12-06T06:31:57Z"
   },
   "0e0f16cf": {
    "shortName": "3fro",
@@ -22,16 +22,16 @@
    "shortName": "3fck",
    "longName": "SP3FCK_Base",
    "role": 12,
-   "lastSeen": "2026-12-06T05:55:36Z"
+   "lastSeen": "2026-12-06T06:17:46Z"
   },
   "c9fbdd4d": {
    "shortName": "Fck3",
    "longName": "SP3FCK_Ranch",
    "role": 0,
-   "lastSeen": "2026-12-06T06:09:17Z"
+   "lastSeen": "2026-12-06T06:15:16Z"
   }
  },
- "updated": "2026-12-06T06:11:47Z",
+ "updated": "2026-12-06T06:41:42Z",
  "names": {
   "ba6a7018": {
    "shortName": "FSW4",
@@ -118159,6 +118159,50 @@
    "hops": 0,
    "relay": "4d",
    "type": "telemetry"
+  },
+  {
+   "t": "2026-12-06T06:15:16Z",
+   "from": "c9fbdd4d",
+   "gw": "ba6a7018",
+   "id": "e3ff89dd",
+   "snr": 4,
+   "rssi": -107,
+   "hops": 0,
+   "relay": "4d",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-06T06:16:17Z",
+   "from": "ae75d195",
+   "gw": "ba6a7018",
+   "id": "e81c9097",
+   "snr": -5.5,
+   "rssi": -115,
+   "hops": 0,
+   "relay": "95",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-06T06:17:46Z",
+   "from": "ae75d195",
+   "gw": "ba6a7018",
+   "id": "b5af3898",
+   "snr": -4.75,
+   "rssi": -115,
+   "hops": 0,
+   "relay": "95",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-06T06:31:57Z",
+   "from": "9254eab8",
+   "gw": "ba6a7018",
+   "id": "20d4fdaf",
+   "snr": -7.5,
+   "rssi": -118,
+   "hops": 0,
+   "relay": "b8",
+   "type": "nodeinfo"
   }
  ],
  "routes": [
@@ -126640,6 +126684,28 @@
    "bat": 84,
    "ch": 2.39,
    "air": 0.55
+  },
+  {
+   "t": "2026-12-06T06:15:16Z",
+   "from": "c9fbdd4d",
+   "id": "e3ff89dd",
+   "temp": -3,
+   "pres": 1025
+  },
+  {
+   "t": "2026-12-06T06:16:17Z",
+   "from": "ae75d195",
+   "id": "e81c9097",
+   "temp": -0.7,
+   "pres": 1030
+  },
+  {
+   "t": "2026-12-06T06:17:46Z",
+   "from": "ae75d195",
+   "id": "b5af3898",
+   "bat": 63,
+   "ch": 1.64,
+   "air": 0.09
   }
  ]
 }
