@@ -22,16 +22,16 @@
    "shortName": "3fck",
    "longName": "SP3FCK_Base",
    "role": 12,
-   "lastSeen": "2026-12-07T14:20:05Z"
+   "lastSeen": "2026-12-07T15:11:06Z"
   },
   "c9fbdd4d": {
    "shortName": "Fck3",
    "longName": "SP3FCK_Ranch",
    "role": 0,
-   "lastSeen": "2026-12-07T14:30:41Z"
+   "lastSeen": "2026-12-07T14:55:25Z"
   }
  },
- "updated": "2026-12-07T14:41:40Z",
+ "updated": "2026-12-07T15:11:41Z",
  "names": {
   "ba6a7018": {
    "shortName": "FSW4",
@@ -125506,6 +125506,171 @@
    "hops": 3,
    "relay": "5c",
    "type": "nodeinfo"
+  },
+  {
+   "t": "2026-12-07T14:50:24Z",
+   "from": "c9fbdd4d",
+   "gw": "ba6a7018",
+   "id": "3da16647",
+   "snr": -3,
+   "rssi": -111,
+   "hops": 0,
+   "relay": "4d",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-07T14:55:25Z",
+   "from": "c9fbdd4d",
+   "gw": "ba6a7018",
+   "id": "f6084e48",
+   "snr": -0.75,
+   "rssi": -111,
+   "hops": 0,
+   "relay": "4d",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-07T15:11:00Z",
+   "from": "ae75d195",
+   "gw": "b2a794f8",
+   "id": "f2e820ec",
+   "snr": -8.75,
+   "rssi": -84,
+   "hops": 3,
+   "relay": "1c",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-07T15:11:06Z",
+   "from": "ae75d195",
+   "gw": "ba6a7018",
+   "id": "f2e820ec",
+   "snr": 1,
+   "rssi": -108,
+   "hops": 0,
+   "relay": "95",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-07T15:11:06Z",
+   "from": "ae75d195",
+   "gw": "4357eb1c",
+   "id": "f2e820ec",
+   "snr": null,
+   "rssi": null,
+   "hops": 3,
+   "relay": "1c",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-07T15:11:06Z",
+   "from": "ae75d195",
+   "gw": "7c5cbf28",
+   "id": "f2e820ec",
+   "snr": 13.25,
+   "rssi": -85,
+   "hops": 3,
+   "relay": "28",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-07T15:11:06Z",
+   "from": "ae75d195",
+   "gw": "169f990b",
+   "id": "f2e820ec",
+   "snr": -10.25,
+   "rssi": -100,
+   "hops": 2,
+   "relay": "e6",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-07T15:11:06Z",
+   "from": "ae75d195",
+   "gw": "6984d3bc",
+   "id": "f2e820ec",
+   "snr": -7.75,
+   "rssi": -96,
+   "hops": 3,
+   "relay": "63",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-07T15:11:07Z",
+   "from": "ae75d195",
+   "gw": "b2a7033c",
+   "id": "f2e820ec",
+   "snr": -2.5,
+   "rssi": -100,
+   "hops": 3,
+   "relay": "3c",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-07T15:11:07Z",
+   "from": "ae75d195",
+   "gw": "da5ed84c",
+   "id": "f2e820ec",
+   "snr": 9.25,
+   "rssi": -89,
+   "hops": 2,
+   "relay": "e6",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-07T15:11:07Z",
+   "from": "ae75d195",
+   "gw": "db528cc4",
+   "id": "f2e820ec",
+   "snr": 10,
+   "rssi": -96,
+   "hops": 2,
+   "relay": "e6",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-07T15:11:07Z",
+   "from": "ae75d195",
+   "gw": "a3800080",
+   "id": "f2e820ec",
+   "snr": 12.75,
+   "rssi": -36,
+   "hops": 3,
+   "relay": "1c",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-07T15:11:07Z",
+   "from": "ae75d195",
+   "gw": "9d8dccb8",
+   "id": "f2e820ec",
+   "snr": null,
+   "rssi": null,
+   "hops": 4,
+   "relay": "f6",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-07T15:11:08Z",
+   "from": "ae75d195",
+   "gw": "b2a796a8",
+   "id": "f2e820ec",
+   "snr": -0.5,
+   "rssi": -61,
+   "hops": 5,
+   "relay": "a8",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-07T15:11:08Z",
+   "from": "ae75d195",
+   "gw": "f115c8b0",
+   "id": "f2e820ec",
+   "snr": 11.75,
+   "rssi": -71,
+   "hops": 3,
+   "relay": "90",
+   "type": "telemetry"
   }
  ],
  "routes": [
@@ -135229,6 +135394,28 @@
    "id": "64b484eb",
    "temp": 2.8,
    "pres": 1029
+  },
+  {
+   "t": "2026-12-07T14:50:24Z",
+   "from": "c9fbdd4d",
+   "id": "3da16647",
+   "bat": 80,
+   "ch": 0.78,
+   "air": 0.27
+  },
+  {
+   "t": "2026-12-07T14:55:25Z",
+   "from": "c9fbdd4d",
+   "id": "f6084e48",
+   "temp": 0.4,
+   "pres": 1023
+  },
+  {
+   "t": "2026-12-07T15:11:06Z",
+   "from": "ae75d195",
+   "id": "f2e820ec",
+   "temp": 2.7,
+   "pres": 1028
   }
  ]
 }
