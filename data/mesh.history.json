@@ -4,7 +4,7 @@
    "shortName": "sp3f",
    "longName": "SP3FCK_companion",
    "role": 0,
-   "lastSeen": "2026-12-07T07:40:48Z"
+   "lastSeen": "2026-12-07T09:32:02Z"
   },
   "0e0f16cf": {
    "shortName": "3fro",
@@ -22,16 +22,16 @@
    "shortName": "3fck",
    "longName": "SP3FCK_Base",
    "role": 12,
-   "lastSeen": "2026-12-07T08:41:57Z"
+   "lastSeen": "2026-12-07T09:27:58Z"
   },
   "c9fbdd4d": {
    "shortName": "Fck3",
    "longName": "SP3FCK_Ranch",
    "role": 0,
-   "lastSeen": "2026-12-07T08:50:15Z"
+   "lastSeen": "2026-12-07T09:38:17Z"
   }
  },
- "updated": "2026-12-07T09:11:39Z",
+ "updated": "2026-12-07T09:41:41Z",
  "names": {
   "ba6a7018": {
    "shortName": "FSW4",
@@ -122097,6 +122097,50 @@
    "hops": 3,
    "relay": "63",
    "type": "telemetry"
+  },
+  {
+   "t": "2026-12-07T09:12:23Z",
+   "from": "ae75d195",
+   "gw": "ba6a7018",
+   "id": "042ae8db",
+   "snr": -1,
+   "rssi": -111,
+   "hops": 0,
+   "relay": "95",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-07T09:27:58Z",
+   "from": "ae75d195",
+   "gw": "ba6a7018",
+   "id": "8bc02cdc",
+   "snr": 0.75,
+   "rssi": -110,
+   "hops": 0,
+   "relay": "95",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-07T09:32:02Z",
+   "from": "9254eab8",
+   "gw": "ba6a7018",
+   "id": "4779175c",
+   "snr": -6.75,
+   "rssi": -118,
+   "hops": 0,
+   "relay": "b8",
+   "type": "nodeinfo"
+  },
+  {
+   "t": "2026-12-07T09:38:17Z",
+   "from": "c9fbdd4d",
+   "gw": "ba6a7018",
+   "id": "b404f22a",
+   "snr": 3.75,
+   "rssi": -107,
+   "hops": 0,
+   "relay": "4d",
+   "type": "telemetry"
   }
  ],
  "routes": [
@@ -131410,6 +131454,29 @@
    "id": "e92fe629",
    "temp": -1,
    "pres": 1026
+  },
+  {
+   "t": "2026-12-07T09:12:23Z",
+   "from": "ae75d195",
+   "id": "042ae8db",
+   "bat": 57,
+   "ch": 2.57,
+   "air": 0.17
+  },
+  {
+   "t": "2026-12-07T09:27:58Z",
+   "from": "ae75d195",
+   "id": "8bc02cdc",
+   "temp": 1.6,
+   "pres": 1030
+  },
+  {
+   "t": "2026-12-07T09:38:17Z",
+   "from": "c9fbdd4d",
+   "id": "b404f22a",
+   "bat": 79,
+   "ch": 1.15,
+   "air": 0.39
   }
  ]
 }
