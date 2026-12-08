@@ -55,7 +55,7 @@ pobiera log z QRZ Logbook API, zapisuje `data/qso.latest.json`, `data/qso.latest
 
 `meshtastic.html` (w menu: **LoRa → Meshtastic**) pokazuje moje nody: companion `9254eab8` (SP3FCK_companion)
 i solarny node `c9fbdd4d` (SP3FCK_Ranch, lorastats.pl `/Node/437159`, od 3 grudnia 2026).
-Dawna baza SP3FCK_Base (`ae75d195`, wcześniej `0e0f16cf` i `e0a76739`) od 8 grudnia 2026 działa w MeshCore jako SP3FCK_meshcore. Jej historia zostaje w `mesh.history.json`,
+Dawna baza SP3FCK_Base (`ae75d195`, wcześniej `0e0f16cf` i `e0a76739`) od 8 grudnia 2026 działa w MeshCore, dziś jako repeater RPT_SP3FCK_FSW. Jej historia zostaje w `mesh.history.json`,
 a nazwa trafia do `names` w `mesh.latest.js` przez 30 dni od ostatniej aktywności, bo baza przekazywała pakiety pozostałych nodów (graf ścieżek).
 Przełącznik na górze strony wybiera node, a status, telemetria (ostatnie odczyty i wykresy baterii, temperatury i ciśnienia – tylko gdy node ją wysyła, dziś Ranch), bramki, graf ścieżek w meshu, wykresy SNR i RSSI oraz ostatnie pakiety pokazują dane tylko dla niego
 (wybór trafia do adresu jako `?node=<id>`). Na początku sekcji Status jest opis sprzętu wybranego noda (karta z `data-about="<id>"`, zdjęcie w `assets/img/mesh/`);
@@ -113,23 +113,27 @@ Po wygaśnięciu tokenu wystarczy wygenerować nowy i powtórzyć krok 4.
 
 ## MeshCore
 
-`meshcore.html` (w menu: **LoRa → MeshCore**) pokazuje status moich nodów MeshCore: kiedy advert ostatnio trafił na mapę, typ noda i parametry radia,
-z linkiem do noda na [mapie MeshCore Polska](https://mapa.meshcorepolska.org) (`?node=<klucz publiczny>`).
-Dziś jest to SP3FCK_meshcore (`ac6db2f4…0c1e`), dawna baza Meshtastic. Opis sprzętu to blok `.mesh-about` z `data-about="<klucz>"` w `meshcore.html`.
+`meshcore.html` (w menu: **LoRa → MeshCore**) pokazuje moje nody MeshCore: repeater RPT_SP3FCK_FSW (`ac6db2f4…0c1e`, dawna baza Meshtastic) i SP3FCK_companion (`fa4d070f…25ad`).
+Każdy ma status, typ i parametry radia, statystyki advertów, pełny klucz z kodem QR kontaktu i link do [mapy MeshCore Polska](https://mapa.meshcorepolska.org).
+Opis sprzętu to blok `.mesh-about` z `data-about="<klucz>"` w `meshcore.html`.
 
-Ten sam workflow `mesh-sync.yml` uruchamia `scripts/meshcore-sync.mjs`: pobiera każdy node z `https://map.meshcore.io/api/v1/nodes/<klucz>`
-i zapisuje `data/meshcore.latest.js` (tylko gdy coś się zmieniło). Listę nodów ustawia `MESHCORE_NODE_KEYS` – pełne klucze publiczne (64 znaki hex).
-Błąd tego kroku nie blokuje zapisu danych Meshtastic.
+Ten sam workflow `mesh-sync.yml` uruchamia `scripts/meshcore-sync.mjs`, który zapisuje `data/meshcore.latest.js` (tylko gdy coś się zmieniło). Listę nodów ustawia `MESHCORE_NODE_KEYS` – pełne klucze publiczne (64 znaki hex).
+Błąd tego kroku nie blokuje zapisu danych Meshtastic, a awaria jednego źródła – danych z drugiego.
 
-- Mapa zna node tylko wtedy, gdy ktoś go tam wyśle: companion – ręcznie z aplikacji („wyślij na mapę”), repeatery – także automatycznie przez obserwatorów.
-  Nie ma tu raportów odbioru jak w lorastats.pl.
-- Noda, którego mapa jeszcze nie zna (404), strona pokazuje z wpisu w `data/meshcore.latest.js` (sama nazwa, reszta `null`); sync zostawia ten wpis, dopóki mapa nie poda danych.
-- Pod statusem jest pełny klucz i kod QR kontaktu: `meshcore://contact/add?name=…&public_key=…&type=…` ([format](https://github.com/meshcore-dev/MeshCore/blob/main/docs/qr_codes.md)).
-  Kod powstaje w przeglądarce z `data/meshcore.latest.js` (biblioteka `qrcode-generator` z jsDelivr), więc po zmianie typu noda, np. na repeater, aktualizuje się sam.
-- Czas aktywności to `updated_date` (zegar serwera mapy). `last_advert` bywa przesunięty o strefę czasową, więc go nie używamy.
-- Pozycji noda ani linku `meshcore://` (zawiera advert z pozycją) nie zapisujemy.
-- API mapy wysyła CORS tylko dla map.meshcore.dev, dlatego strona nie pyta go bezpośrednio z przeglądarki.
-- Lokalnie: `node scripts/meshcore-sync.mjs` (bez zależności, Node 22+).
+- **[analyzer.marwoj.net](https://analyzer.marwoj.net)** ([CoreScope](https://github.com/Kpa-clawbot/CoreScope), `MESHCORE_ANALYZER`): `/api/nodes/<klucz>` oddaje 20 ostatnich advertów z odbiorami obserwatorów (SNR, RSSI, ścieżka).
+  Zbieramy je przez 30 dni, po jednym odbiorze na obserwatora (najkrótszą drogą). To prywatny serwer: jedno zapytanie na node, a o nazwy przekaźników (`/api/resolve-hops`) pytamy tylko po nowym adwercie.
+  Zapasowo to samo API ma `https://mapa.routemeshcore.com`. Analizator meshcore-analyzer.eu zabrania automatom dostępu do `/api/`, więc go nie używamy.
+- **map.meshcore.io** (`/api/v1/nodes/<klucz>`): parametry radia i czas ostatniego advertu na mapie. Node trafia tam z aplikacji („wyślij na mapę”), a repeater także przez obserwatorów.
+  Czas to `updated_date` (zegar serwera mapy); `last_advert` bywa przesunięty o strefę czasową, więc go nie używamy.
+- Nazwa i typ noda pochodzą z nowszego źródła. Po ich zmianie można poprawić wpis w `data/meshcore.latest.js` ręcznie: zostanie, dopóki nie przyjdzie nowszy advert.
+- Statystyki obejmują tylko adverty, bo tylko one mają pełny klucz nadawcy. SNR i RSSI opisują ostatni odcinek, od ostatniego przekaźnika do obserwatora.
+- Pierwszy przekaźnik ścieżki (`first`) to repeater, który usłyszał node bezpośrednio. Ścieżka zawiera tylko początki kluczy: 1 bajt pasuje zwykle do kilkunastu nodów, więc nazwy pokazujemy tylko przy jednoznacznym trafieniu.
+  Dlatego warto ustawić na repeaterze ścieżki 2-bajtowe: `set path.hash.mode 1` (firmware 1.14+; starsze repeatery takich advertów nie przekażą).
+- „Aktywny” znaczy advert w ciągu 24 h, a dla repeatera advert lub przekazany pakiet w ciągu 50 h (domyślnie wysyła advert co 47 h).
+- Kod QR kontaktu: `meshcore://contact/add?name=…&public_key=…&type=…` ([format](https://github.com/meshcore-dev/MeshCore/blob/main/docs/qr_codes.md)).
+  Powstaje w przeglądarce z `data/meshcore.latest.js` (biblioteka `qrcode-generator` z jsDelivr), więc po zmianie typu noda aktualizuje się sam.
+- Pozycji nodów ani linku `meshcore://` z advertu (zawiera pozycję) nie zapisujemy.
+- Lokalnie: `node scripts/meshcore-sync.mjs` z ustawionym `MESHCORE_NODE_KEYS` (bez zależności, Node 22+).
 
 ## Lokalny podgląd
 

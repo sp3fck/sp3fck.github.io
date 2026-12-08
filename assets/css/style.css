@@ -289,6 +289,12 @@ figcaption { font-size: .85rem; color: var(--ink-soft); margin-top: 8px; }
 .mc-qr { flex: none; width: 220px; background: #fff; border-radius: 8px; overflow: hidden; }
 .mc-qr[hidden], .mc-contact p[hidden] { display: none; }
 .mc-qr svg { display: block; width: 100%; height: auto; }
+.station.station-strip.mc-stats { margin-top: 22px; }
+.mc-bar { fill: var(--accent); }
+.mc-direct .mesh-scroll .pins { min-width: 0; }
+.mc-tree { display: block; width: 100%; height: auto; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); }
+.mc-tree .mg-node { cursor: default; }
+.mc-node .mesh-details small { color: var(--ink-soft); }
 .mc-key { display: block; margin-bottom: 14px; font: .9rem/1.5 var(--mono); color: var(--ink); overflow-wrap: anywhere; }
 .station.mesh-strip { border-radius: 0 0 var(--r) var(--r); }
 .mesh-src { margin: 12px 0 0; color: var(--ink-soft); font-size: .85rem; }
