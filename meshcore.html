@@ -5,9 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MeshCore — SP3FCK</title>
   <meta name="title-pl" content="MeshCore — SP3FCK">
-  <meta name="description" content="My MeshCore nodes: when their advert last reached the MeshCore map, node type and radio settings.">
-  <!-- Strona ukryta (poza menu), dopóki nie mam noda MeshCore — przy wznowieniu usuń noindex. -->
-  <meta name="robots" content="noindex">
+  <meta name="description" content="My MeshCore nodes: when their advert last reached the MeshCore map, node type and radio settings, plus a few words about the hardware.">
   <meta name="theme-color" content="#0e1418">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/style.css">
@@ -38,9 +36,33 @@
             </div>
           </div>
         </div>
+        <!-- OPIS SPRZĘTU: meshcore.js wstawia kartę do bloku noda o tym samym kluczu publicznym -->
+        <div class="mesh-about" data-about="ac6db2f412f16ef4d84c922e682abdb5a58fa155d46acd7eb642d567264c0c1e" hidden>
+          <article class="project">
+            <div class="project-top">
+              <div class="project-photos tall" data-lightbox>
+                <a href="assets/img/mesh/base-xiao-nrf52840.jpg">
+                  <img src="assets/img/mesh/base-xiao-nrf52840.jpg" width="900" height="1200" loading="lazy" alt="SP3FCK_meshcore node: a grey IP65 box with a small solar panel on top and a whip antenna, on a desk" data-pl-alt="Node SP3FCK_meshcore: szara skrzynka IP65 z małym panelem słonecznym na górze i anteną prętową, na biurku">
+                  <span class="cap" hidden><span lang="en">SP3FCK_meshcore in an IP65 box with a solar panel</span><span lang="pl">SP3FCK_meshcore w skrzynce IP65 z panelem słonecznym</span></span>
+                </a>
+              </div>
+              <div class="project-body">
+                <span class="tag">XIAO nRF52840 · Wio-SX1262 · MeshCore</span>
+                <h3>XIAO nRF52840 + Wio-SX1262</h3>
+                <p lang="en">A solar-powered node: a Seeed Studio XIAO nRF52840 with a Wio-SX1262 LoRa module, charged by a small solar panel through an HW-373 module into a single 18650 cell, all in an IP65 enclosure. Until December 2026 it ran Meshtastic as SP3FCK_Base.</p>
+                <p lang="pl">Node zasilany słońcem: Seeed Studio XIAO nRF52840 z modułem LoRa Wio-SX1262, ładowany małym panelem fotowoltaicznym przez moduł HW-373 do jednego ogniwa 18650, całość w obudowie IP65. Do grudnia 2026 działał w Meshtastic jako SP3FCK_Base.</p>
+                <dl class="station">
+                  <div><dt><span lang="en">Board</span><span lang="pl">Płytka</span></dt><dd>Seeed Studio XIAO nRF52840 + Wio-SX1262</dd></div>
+                  <div><dt><span lang="en">Power</span><span lang="pl">Zasilanie</span></dt><dd><span lang="en">solar panel → HW-373 → 18650 cell</span><span lang="pl">panel fotowoltaiczny → HW-373 → ogniwo 18650</span></dd></div>
+                  <div><dt><span lang="en">Case</span><span lang="pl">Obudowa</span></dt><dd><span lang="en">IP65 enclosure</span><span lang="pl">obudowa IP65</span></dd></div>
+                </dl>
+              </div>
+            </div>
+          </article>
+        </div>
         <p class="mesh-src">
-          <span lang="en">Data from the official MeshCore map (map.meshcore.io), refreshed about every 30 minutes. A companion shows up on the map when I send its advert from the app, so “quiet” does not mean it is switched off.</span>
-          <span lang="pl">Dane z oficjalnej mapy MeshCore (map.meshcore.io), odświeżane co ok. 30 minut. Companion pojawia się na mapie, gdy wyślę jego advert z aplikacji, więc „cisza” nie znaczy, że jest wyłączony.</span>
+          <span lang="en">Data from the official MeshCore map (map.meshcore.io), refreshed about every 30 minutes. A node shows up there only when its advert reaches the map, so “quiet” does not mean it is switched off.</span>
+          <span lang="pl">Dane z oficjalnej mapy MeshCore (map.meshcore.io), odświeżane co ok. 30 minut. Node pojawia się tam dopiero, gdy jego advert trafi na mapę, więc „cisza” nie znaczy, że jest wyłączony.</span>
         </p>
       </div>
     </section>

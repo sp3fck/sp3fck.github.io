@@ -14,7 +14,7 @@
     return;
   }
 
-  const ACTIVE_MS = 24 * 3600e3; // companion trafia na mapę tylko po wysłaniu advertu z aplikacji
+  const ACTIVE_MS = 24 * 3600e3; // advert trafia na mapę rzadko: z aplikacji (ręcznie) albo przez obserwatora
   const TYPES = { 1: 'Companion', 2: 'Repeater', 3: ['Room server', 'Room serwer'], 4: ['Sensor', 'Sensor'] };
   const type = v => { const x = TYPES[v]; return !x ? '—' : Array.isArray(x) ? t(...x) : x; };
   function radio(r) {
@@ -59,12 +59,20 @@
       </dl>
     </div>`).join('');
 
+  // Opis sprzętu (karta z data-about="<klucz>" w meshcore.html) trafia nad status swojego noda.
+  for (const n of NODES) {
+    const about = document.querySelector(`.mesh-about[data-about="${n.key}"]`);
+    if (!about) continue;
+    box.querySelector(`[data-key="${n.key}"] .section-head`).after(about);
+    about.hidden = false;
+  }
+
   function renderStatus() {
     for (const n of NODES) {
       const el = box.querySelector(`[data-key="${n.key}"]`);
       const seen = Date.parse(n.lastSeen) || 0, active = !!seen && Date.now() - seen < ACTIVE_MS;
       el.classList.toggle('is-active', active);
-      el.querySelector('.mc-state').innerHTML = active ? t('Active', 'Aktywny') : t('Quiet', 'Cisza');
+      el.querySelector('.mc-state').innerHTML = active ? t('Active', 'Aktywny') : seen ? t('Quiet', 'Cisza') : t('No data yet', 'Brak danych');
       el.querySelector('.mc-seen').innerHTML = seen ? `${t('Last advert on the map', 'Ostatni advert na mapie')} ${ago(seen)}` : t('Not on the map yet', 'Jeszcze nie ma na mapie');
       el.querySelector('.mc-seen-at').innerHTML = seen ? stamp(seen) : '';
     }

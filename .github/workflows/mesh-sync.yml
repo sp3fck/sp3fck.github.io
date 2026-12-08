@@ -31,10 +31,10 @@ jobs:
 
       - name: Fetch node status and reception reports
         env:
-          # Moje nody, w kolejności na stronie: companion (Heltec V4), baza (Client Base), Ranch (lorastats.pl /Node/437159).
-          MESH_NODE_IDS: 9254eab8,ae75d195,c9fbdd4d
-          # Dane noda sprzed tego czasu (UTC) są usuwane z historii i nie wracają z API. Baza: czysty start po zmianie konfiguracji.
-          MESH_NODE_SINCE: ae75d195=2026-12-02T08:40:00Z
+          # Moje nody, w kolejności na stronie: companion (Heltec V4), Ranch (lorastats.pl /Node/437159).
+          MESH_NODE_IDS: 9254eab8,c9fbdd4d
+          # "id=czas UTC", po przecinku: dane noda sprzed tego czasu są usuwane z historii i nie wracają z API.
+          MESH_NODE_SINCE: ""
           # lorastats.pl prosi o nazwę narzędzia i kontakt w User-Agent — uzupełnij, jeśli chcesz się przedstawić.
           MESH_AGENT: static-site-mesh-sync/1.0
         run: node scripts/mesh-sync.mjs
@@ -44,8 +44,8 @@ jobs:
         continue-on-error: true
         env:
           # Pełne klucze publiczne nodów MeshCore (64 znaki hex), po przecinku.
-          # Na razie pusto: companion wrócił do Meshtastic, strona MeshCore jest ukryta. Wpisz klucz nowego noda (np. repeatera), żeby wznowić sync.
-          MESHCORE_NODE_KEYS: ""
+          # SP3FCK_meshcore: dawna baza Meshtastic (SP3FCK_Base), od 8 grudnia 2026 w MeshCore.
+          MESHCORE_NODE_KEYS: ac6db2f412f16ef4d84c922e682abdb5a58fa155d46acd7eb642d567264c0c1e
           MESH_AGENT: static-site-mesh-sync/1.0
         run: node scripts/meshcore-sync.mjs
 

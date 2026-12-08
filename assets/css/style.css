@@ -334,7 +334,7 @@ figcaption { font-size: .85rem; color: var(--ink-soft); margin-top: 8px; }
 #mesh-compare .s2 { --c: var(--s2); }
 #mesh-compare .s3 { --c: var(--s3); }
 #mesh-compare .mc-dot { fill: var(--c, var(--accent)); }
-/* czwarty przycisk przełącznika: porównanie (ikonka z kolorów serii) */
+/* ostatni przycisk przełącznika: porównanie (ikonka z kolorów serii) */
 .mesh-sw-ico { grid-row: span 2; width: 12px; height: 12px; border-radius: 50%; background: conic-gradient(var(--s1) 0 120deg, var(--s2) 0 240deg, var(--s3) 0); }
 /* zwijane sekcje strony Meshtastic: przycisk w nagłówku, strzałka w dół = rozwinięte, w prawo = zwinięte */
 .fold-btn { display: inline-flex; align-items: center; gap: .45em; background: none; border: 0; padding: 0; margin: 0; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
