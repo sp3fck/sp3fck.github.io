@@ -281,6 +281,15 @@ figcaption { font-size: .85rem; color: var(--ink-soft); margin-top: 8px; }
 #mesh.is-active .mesh-led, .mc-node.is-active .mesh-led { background: #6fcf8f; opacity: 1; box-shadow: 0 0 12px #6fcf8f; }
 #mesh.is-active .mesh-status strong, .mc-node.is-active .mesh-status strong { color: var(--ink); }
 .mc-node + .mc-node { margin-top: 40px; }
+/* kontakt MeshCore: kod QR (zawsze na białym tle, żeby dał się zeskanować) i pełny klucz publiczny */
+.mc-contact { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 24px; margin-top: 22px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 20px 22px; }
+.mc-contact > div:last-child { flex: 1 1 260px; min-width: 0; }
+.mc-contact h3 { margin: 0 0 8px; font-size: 1.15rem; }
+.mc-contact p { margin: 0 0 12px; color: var(--ink-soft); }
+.mc-qr { flex: none; width: 220px; background: #fff; border-radius: 8px; overflow: hidden; }
+.mc-qr[hidden], .mc-contact p[hidden] { display: none; }
+.mc-qr svg { display: block; width: 100%; height: auto; }
+.mc-key { display: block; margin-bottom: 14px; font: .9rem/1.5 var(--mono); color: var(--ink); overflow-wrap: anywhere; }
 .station.mesh-strip { border-radius: 0 0 var(--r) var(--r); }
 .mesh-src { margin: 12px 0 0; color: var(--ink-soft); font-size: .85rem; }
 .mesh-scroll { overflow-x: auto; }

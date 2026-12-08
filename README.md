@@ -124,6 +124,8 @@ Błąd tego kroku nie blokuje zapisu danych Meshtastic.
 - Mapa zna node tylko wtedy, gdy ktoś go tam wyśle: companion – ręcznie z aplikacji („wyślij na mapę”), repeatery – także automatycznie przez obserwatorów.
   Nie ma tu raportów odbioru jak w lorastats.pl.
 - Noda, którego mapa jeszcze nie zna (404), strona pokazuje z wpisu w `data/meshcore.latest.js` (sama nazwa, reszta `null`); sync zostawia ten wpis, dopóki mapa nie poda danych.
+- Pod statusem jest pełny klucz i kod QR kontaktu: `meshcore://contact/add?name=…&public_key=…&type=…` ([format](https://github.com/meshcore-dev/MeshCore/blob/main/docs/qr_codes.md)).
+  Kod powstaje w przeglądarce z `data/meshcore.latest.js` (biblioteka `qrcode-generator` z jsDelivr), więc po zmianie typu noda, np. na repeater, aktualizuje się sam.
 - Czas aktywności to `updated_date` (zegar serwera mapy). `last_advert` bywa przesunięty o strefę czasową, więc go nie używamy.
 - Pozycji noda ani linku `meshcore://` (zawiera advert z pozycją) nie zapisujemy.
 - API mapy wysyła CORS tylko dla map.meshcore.dev, dlatego strona nie pyta go bezpośrednio z przeglądarki.
