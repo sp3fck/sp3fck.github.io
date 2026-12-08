@@ -39,13 +39,13 @@ jobs:
           MESH_AGENT: static-site-mesh-sync/1.0
         run: node scripts/mesh-sync.mjs
 
-      # Błąd mapy MeshCore nie blokuje zapisu danych Meshtastic.
-      - name: Fetch MeshCore nodes from map.meshcore.io
+      # Błąd analizatora lub mapy MeshCore nie blokuje zapisu danych Meshtastic.
+      - name: Fetch MeshCore nodes from analyzer.marwoj.net and map.meshcore.io
         continue-on-error: true
         env:
-          # Pełne klucze publiczne nodów MeshCore (64 znaki hex), po przecinku.
-          # SP3FCK_meshcore: dawna baza Meshtastic (SP3FCK_Base), od 8 grudnia 2026 w MeshCore.
-          MESHCORE_NODE_KEYS: ac6db2f412f16ef4d84c922e682abdb5a58fa155d46acd7eb642d567264c0c1e
+          # Pełne klucze publiczne nodów MeshCore (64 znaki hex), po przecinku, w kolejności na stronie:
+          # repeater RPT_SP3FCK_FSW (dawna baza Meshtastic), SP3FCK_companion.
+          MESHCORE_NODE_KEYS: ac6db2f412f16ef4d84c922e682abdb5a58fa155d46acd7eb642d567264c0c1e,fa4d070f6dd1626273ab92a1ee4bcd83546bab2403d4ee9723ba9a73989125ad
           MESH_AGENT: static-site-mesh-sync/1.0
         run: node scripts/meshcore-sync.mjs
 

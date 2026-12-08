@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MeshCore — SP3FCK</title>
   <meta name="title-pl" content="MeshCore — SP3FCK">
-  <meta name="description" content="My MeshCore nodes: when their advert last reached the MeshCore map, node type and radio settings, plus a few words about the hardware.">
+  <meta name="description" content="My MeshCore nodes: when they were last heard, who receives their adverts and through which relays, radio settings, contact QR codes, plus a few words about the hardware.">
   <meta name="theme-color" content="#0e1418">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/style.css">
@@ -20,8 +20,8 @@
       <div class="wrap">
         <span class="eyebrow">LoRa · Mesh</span>
         <h1>MeshCore</h1>
-        <p lang="en">My nodes in the MeshCore LoRa network – when they last showed up on the MeshCore map.</p>
-        <p lang="pl">Moje nody w sieci LoRa MeshCore – kiedy ostatnio pojawiły się na mapie MeshCore.</p>
+        <p lang="en">My nodes in the MeshCore LoRa network – are they on the air, and who can hear them.</p>
+        <p lang="pl">Moje nody w sieci LoRa MeshCore – czy są w eterze i kto je słyszy.</p>
       </div>
     </section>
 
@@ -42,15 +42,15 @@
             <div class="project-top">
               <div class="project-photos tall" data-lightbox>
                 <a href="assets/img/mesh/base-xiao-nrf52840.jpg">
-                  <img src="assets/img/mesh/base-xiao-nrf52840.jpg" width="900" height="1200" loading="lazy" alt="SP3FCK_meshcore node: a grey IP65 box with a small solar panel on top and a whip antenna, on a desk" data-pl-alt="Node SP3FCK_meshcore: szara skrzynka IP65 z małym panelem słonecznym na górze i anteną prętową, na biurku">
-                  <span class="cap" hidden><span lang="en">SP3FCK_meshcore in an IP65 box with a solar panel</span><span lang="pl">SP3FCK_meshcore w skrzynce IP65 z panelem słonecznym</span></span>
+                  <img src="assets/img/mesh/base-xiao-nrf52840.jpg" width="900" height="1200" loading="lazy" alt="RPT_SP3FCK_FSW repeater: a grey IP65 box with a small solar panel on top and a whip antenna, on a desk" data-pl-alt="Repeater RPT_SP3FCK_FSW: szara skrzynka IP65 z małym panelem słonecznym na górze i anteną prętową, na biurku">
+                  <span class="cap" hidden><span lang="en">RPT_SP3FCK_FSW in an IP65 box with a solar panel</span><span lang="pl">RPT_SP3FCK_FSW w skrzynce IP65 z panelem słonecznym</span></span>
                 </a>
               </div>
               <div class="project-body">
                 <span class="tag">XIAO nRF52840 · Wio-SX1262 · MeshCore</span>
                 <h3>XIAO nRF52840 + Wio-SX1262</h3>
-                <p lang="en">A solar-powered node: a Seeed Studio XIAO nRF52840 with a Wio-SX1262 LoRa module, charged by a small solar panel through an HW-373 module into a single 18650 cell, all in an IP65 enclosure. Until December 2026 it ran Meshtastic as SP3FCK_Base.</p>
-                <p lang="pl">Node zasilany słońcem: Seeed Studio XIAO nRF52840 z modułem LoRa Wio-SX1262, ładowany małym panelem fotowoltaicznym przez moduł HW-373 do jednego ogniwa 18650, całość w obudowie IP65. Do grudnia 2026 działał w Meshtastic jako SP3FCK_Base.</p>
+                <p lang="en">A solar-powered repeater: a Seeed Studio XIAO nRF52840 with a Wio-SX1262 LoRa module, charged by a small solar panel through an HW-373 module into a single 18650 cell, all in an IP65 enclosure. Until December 2026 it ran Meshtastic as SP3FCK_Base.</p>
+                <p lang="pl">Repeater zasilany słońcem: Seeed Studio XIAO nRF52840 z modułem LoRa Wio-SX1262, ładowany małym panelem fotowoltaicznym przez moduł HW-373 do jednego ogniwa 18650, całość w obudowie IP65. Do grudnia 2026 działał w Meshtastic jako SP3FCK_Base.</p>
                 <dl class="station">
                   <div><dt><span lang="en">Board</span><span lang="pl">Płytka</span></dt><dd>Seeed Studio XIAO nRF52840 + Wio-SX1262</dd></div>
                   <div><dt><span lang="en">Power</span><span lang="pl">Zasilanie</span></dt><dd><span lang="en">solar panel → HW-373 → 18650 cell</span><span lang="pl">panel fotowoltaiczny → HW-373 → ogniwo 18650</span></dd></div>
@@ -60,9 +60,19 @@
             </div>
           </article>
         </div>
+        <div class="mesh-about" data-about="fa4d070f6dd1626273ab92a1ee4bcd83546bab2403d4ee9723ba9a73989125ad" hidden>
+          <article class="project">
+            <div class="project-body">
+              <span class="tag">XIAO nRF52840 · Wio-SX1262 · MeshCore</span>
+              <h3>XIAO nRF52840 + Wio-SX1262</h3>
+              <p lang="en">My MeshCore companion: the same Seeed Studio XIAO nRF52840 + Wio-SX1262 kit as in the repeater, for now without a case.</p>
+              <p lang="pl">Mój companion w MeshCore: taki sam zestaw Seeed Studio XIAO nRF52840 + Wio-SX1262 jak w repeaterze, na razie bez obudowy.</p>
+            </div>
+          </article>
+        </div>
         <p class="mesh-src">
-          <span lang="en">Data from the official MeshCore map (map.meshcore.io), refreshed about every 30 minutes. A node shows up there only when its advert reaches the map, so “quiet” does not mean it is switched off.</span>
-          <span lang="pl">Dane z oficjalnej mapy MeshCore (map.meshcore.io), odświeżane co ok. 30 minut. Node pojawia się tam dopiero, gdy jego advert trafi na mapę, więc „cisza” nie znaczy, że jest wyłączony.</span>
+          <span lang="en">Data from the analyzer.marwoj.net analyzer and the official map (map.meshcore.io), refreshed about every 30 minutes. Observers are nodes that pass on to the internet what they receive over the air. Only adverts carry the sender’s full key, so the statistics cover adverts, not messages, and “quiet” does not mean the node is switched off.</span>
+          <span lang="pl">Dane z analizatora analyzer.marwoj.net i oficjalnej mapy (map.meshcore.io), odświeżane co ok. 30 minut. Obserwatorzy to nody, które przekazują do internetu to, co odbiorą w eterze. Pełny klucz nadawcy jest tylko w advertach, więc statystyki obejmują adverty, a nie wiadomości, a „cisza” nie znaczy, że node jest wyłączony.</span>
         </p>
       </div>
     </section>
