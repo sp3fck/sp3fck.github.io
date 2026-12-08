@@ -1,1 +1,1 @@
-window.MESHCORE_DATA = {"updated":"2026-12-08T11:34:29Z","nodes":{"ac6db2f412f16ef4d84c922e682abdb5a58fa155d46acd7eb642d567264c0c1e":{"name":"SP3FCK_meshcore","type":null,"lastSeen":null,"firstSeen":null,"source":null,"radio":{"freq":null,"bw":null,"sf":null,"cr":null}}}};
+window.MESHCORE_DATA = {"updated":"2026-12-08T11:47:55Z","nodes":{"ac6db2f412f16ef4d84c922e682abdb5a58fa155d46acd7eb642d567264c0c1e":{"name":"SP3FCK_meshcore","type":1,"lastSeen":"2026-12-08T11:42:49Z","firstSeen":"2026-12-08T11:42:49Z","source":"app","radio":{"freq":869.618,"bw":62.5,"sf":8,"cr":8}}}};
