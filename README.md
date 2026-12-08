@@ -53,19 +53,21 @@ pobiera log z QRZ Logbook API, zapisuje `data/qso.latest.json`, `data/qso.latest
 
 ## Meshtastic
 
-`meshtastic.html` (w menu: **LoRa → Meshtastic**) pokazuje moje nody: companion `9254eab8` (SP3FCK_companion), bazę `ae75d195` (SP3FCK_Base, lorastats.pl `/Node/436111`; wcześniej miała ID `0e0f16cf` i `e0a76739`, ich historia zostaje w `mesh.history.json`)
+`meshtastic.html` (w menu: **LoRa → Meshtastic**) pokazuje moje nody: companion `9254eab8` (SP3FCK_companion)
 i solarny node `c9fbdd4d` (SP3FCK_Ranch, lorastats.pl `/Node/437159`, od 3 grudnia 2026).
-Przełącznik na górze strony wybiera node, a status, telemetria (ostatnie odczyty i wykresy baterii, temperatury i ciśnienia – tylko gdy node ją wysyła, dziś baza), bramki, graf ścieżek w meshu, wykresy SNR i RSSI oraz ostatnie pakiety pokazują dane tylko dla niego
+Dawna baza SP3FCK_Base (`ae75d195`, wcześniej `0e0f16cf` i `e0a76739`) od 8 grudnia 2026 działa w MeshCore jako SP3FCK_meshcore. Jej historia zostaje w `mesh.history.json`,
+a nazwa trafia do `names` w `mesh.latest.js` przez 30 dni od ostatniej aktywności, bo baza przekazywała pakiety pozostałych nodów (graf ścieżek).
+Przełącznik na górze strony wybiera node, a status, telemetria (ostatnie odczyty i wykresy baterii, temperatury i ciśnienia – tylko gdy node ją wysyła, dziś Ranch), bramki, graf ścieżek w meshu, wykresy SNR i RSSI oraz ostatnie pakiety pokazują dane tylko dla niego
 (wybór trafia do adresu jako `?node=<id>`). Na początku sekcji Status jest opis sprzętu wybranego noda (karta z `data-about="<id>"`, zdjęcie w `assets/img/mesh/`);
 nowy node dostaje swoją kartę w `meshtastic.html`, a bez niej blok opisu po prostu się nie pokazuje.
 Ostatnie odczyty telemetrii są w statusie zawsze, a jej wykresy i tabela pomiarów – pod przyciskiem „Wykresy telemetrii”.
 Sekcje (status, wykresy telemetrii, kto mnie słyszy, ścieżki) są zwijane; domyślnie rozwinięty jest tylko status,
 a to, co ktoś rozwinął lub zwinął, przeglądarka pamięta w `localStorage` (`sp3fck-mesh-folds`).
-Czwarty przycisk przełącznika, **Porównanie** (`?node=compare`), pokazuje zamiast sekcji noda porównanie wybranych nodów
+Ostatni przycisk przełącznika, **Porównanie** (`?node=compare`), pokazuje zamiast sekcji noda porównanie wybranych nodów
 w okresie 24 h / 7 dni / 30 dni: tabelę parametrów obok siebie (◆ = najlepsza wartość), wykres SNR albo RSSI i tabelę bramek, które słyszą je bezpośrednio.
 Sygnał porównujemy tylko z odbioru bezpośredniego (`hops` = 0). Wybór nodów, okresu i parametru też trafia do `localStorage` (`sp3fck-mesh-compare`).
 Kolory nodów (niebieski, pomarańczowy, morski) przeszły walidator palety (daltonizm, kontrast z tłem); dla czwartego noda trzeba by dobrać inne rozróżnienie, np. kształt punktów.
-Listę nodów ustawia `MESH_NODE_IDS` w workflow. `MESH_NODE_SINCE` (`id=czas UTC`, po przecinku) czyści historię noda: raporty, ścieżki i telemetria sprzed tego czasu znikają z `mesh.history.json` i nie wracają z API. Baza `ae75d195` zbiera dane od nowa od 2 grudnia 2026, 09:40 czasu polskiego.
+Listę nodów ustawia `MESH_NODE_IDS` w workflow. `MESH_NODE_SINCE` (`id=czas UTC`, po przecinku) czyści historię noda: raporty, ścieżki i telemetria sprzed tego czasu znikają z `mesh.history.json` i nie wracają z API. Dziś jest puste.
 
 Graf ścieżek składa się z dwóch źródeł: pełnych ścieżek z pakietów traceroute (`routes`) i raportów odbioru – liczby skoków
 oraz ostatniego bajtu ID przekaźnika (`relay`), rozpoznawanego, gdy pasuje do dokładnie jednego znanego noda.
@@ -111,13 +113,9 @@ Po wygaśnięciu tokenu wystarczy wygenerować nowy i powtórzyć krok 4.
 
 ## MeshCore
 
-> **Ukryte.** Companion wrócił do Meshtastic (w MeshCore nie miał łączności), więc strona jest poza menu i ma `noindex`,
-> a `MESHCORE_NODE_KEYS` w workflow jest puste (sync niczego nie pobiera). Żeby wrócić, np. z repeaterem:
-> wpisz jego klucz w `MESHCORE_NODE_KEYS`, dopisz `['meshcore', 'meshcore.html', 'MeshCore']` do `LORA` w `assets/js/components.js`
-> i usuń `<meta name="robots" content="noindex">` z `meshcore.html`. Kod i ostatnie dane (`data/meshcore.latest.js`) zostają.
-
 `meshcore.html` (w menu: **LoRa → MeshCore**) pokazuje status moich nodów MeshCore: kiedy advert ostatnio trafił na mapę, typ noda i parametry radia,
 z linkiem do noda na [mapie MeshCore Polska](https://mapa.meshcorepolska.org) (`?node=<klucz publiczny>`).
+Dziś jest to SP3FCK_meshcore (`ac6db2f4…0c1e`), dawna baza Meshtastic. Opis sprzętu to blok `.mesh-about` z `data-about="<klucz>"` w `meshcore.html`.
 
 Ten sam workflow `mesh-sync.yml` uruchamia `scripts/meshcore-sync.mjs`: pobiera każdy node z `https://map.meshcore.io/api/v1/nodes/<klucz>`
 i zapisuje `data/meshcore.latest.js` (tylko gdy coś się zmieniło). Listę nodów ustawia `MESHCORE_NODE_KEYS` – pełne klucze publiczne (64 znaki hex).
@@ -125,6 +123,7 @@ Błąd tego kroku nie blokuje zapisu danych Meshtastic.
 
 - Mapa zna node tylko wtedy, gdy ktoś go tam wyśle: companion – ręcznie z aplikacji („wyślij na mapę”), repeatery – także automatycznie przez obserwatorów.
   Nie ma tu raportów odbioru jak w lorastats.pl.
+- Noda, którego mapa jeszcze nie zna (404), strona pokazuje z wpisu w `data/meshcore.latest.js` (sama nazwa, reszta `null`); sync zostawia ten wpis, dopóki mapa nie poda danych.
 - Czas aktywności to `updated_date` (zegar serwera mapy). `last_advert` bywa przesunięty o strefę czasową, więc go nie używamy.
 - Pozycji noda ani linku `meshcore://` (zawiera advert z pozycją) nie zapisujemy.
 - API mapy wysyła CORS tylko dla map.meshcore.dev, dlatego strona nie pyta go bezpośrednio z przeglądarki.

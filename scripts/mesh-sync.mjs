@@ -8,12 +8,12 @@ import fs from "node:fs/promises";
 import path from "node:path";
 
 const API = process.env.MESH_API || "https://lorastats.pl/API/Zach%C3%B3d";
-// Moje nody, w kolejności wyświetlania na stronie (companion, baza, Ranch).
-const NODE_IDS = (process.env.MESH_NODE_IDS || process.env.MESH_NODE_ID || "9254eab8,ae75d195,c9fbdd4d")
+// Moje nody, w kolejności wyświetlania na stronie (companion, Ranch).
+const NODE_IDS = (process.env.MESH_NODE_IDS || process.env.MESH_NODE_ID || "9254eab8,c9fbdd4d")
   .split(",").map(s => s.trim().toLowerCase()).filter(Boolean);
 // Próg czasowy dla noda ("id=czas UTC", po przecinku): starsze dane tego noda znikają z historii
 // i nie wracają z API (oddaje ono 24 h). Do czyszczenia historii po zmianie konfiguracji noda.
-const SINCE = Object.fromEntries((process.env.MESH_NODE_SINCE ?? "ae75d195=2026-12-02T08:40:00Z")
+const SINCE = Object.fromEntries((process.env.MESH_NODE_SINCE || "")
   .split(",").map(s => s.trim().split("=")).filter(([id, t]) => id && t)
   .map(([id, t]) => [id.toLowerCase(), new Date(t).toISOString().replace(/\.\d+Z$/, "Z")]));
 const AGENT = process.env.MESH_AGENT || "static-site-mesh-sync/1.0";
@@ -256,10 +256,14 @@ async function main() {
   history.updated = iso(Date.now());
   const since = new Date(Date.now() - LATEST_DAYS * 864e5).toISOString();
   const mine = new Set(NODE_IDS);
+  // Moje dawne nody (np. SP3FCK_Base) były przekaźnikami dla pozostałych: bez nazwy graf ścieżek by ich nie rozpoznał.
+  const former = Object.fromEntries(Object.entries(history.nodes)
+    .filter(([id, n]) => !mine.has(id) && n.lastSeen >= since)
+    .map(([id, { lastSeen, ...n }]) => [id, n]));
   const latest = {
     updated: history.updated,
     nodes: Object.fromEntries(NODE_IDS.filter(id => history.nodes[id]).map(id => [id, history.nodes[id]])),
-    names: history.names,
+    names: { ...history.names, ...former },
     reports: history.reports.filter(r => r.t >= since && mine.has(r.from)),
     routes: history.routes.filter(r => r.t >= since && mine.has(r.from)),
     // ID pakietu potrzebne jest tylko w historii (do pomijania duplikatów).
