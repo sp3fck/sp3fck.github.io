@@ -28,10 +28,10 @@
    "shortName": "Fck3",
    "longName": "SP3FCK_Ranch",
    "role": 0,
-   "lastSeen": "2026-12-09T16:38:20Z"
+   "lastSeen": "2026-12-09T16:58:52Z"
   }
  },
- "updated": "2026-12-09T16:41:40Z",
+ "updated": "2026-12-09T17:11:39Z",
  "names": {
   "ba6a7018": {
    "shortName": "FSW4",
@@ -139349,6 +139349,94 @@
    "hops": 3,
    "relay": "90",
    "type": "position"
+  },
+  {
+   "t": "2026-12-09T16:58:24Z",
+   "from": "c9fbdd4d",
+   "gw": "ba6a7018",
+   "id": "b02926dc",
+   "snr": 8.5,
+   "rssi": -100,
+   "hops": 1,
+   "relay": "60",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-09T16:58:51Z",
+   "from": "c9fbdd4d",
+   "gw": "7c5cbf28",
+   "id": "b02926dc",
+   "snr": 12,
+   "rssi": -84,
+   "hops": 3,
+   "relay": "28",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-09T16:58:51Z",
+   "from": "c9fbdd4d",
+   "gw": "da5ed84c",
+   "id": "b02926dc",
+   "snr": 5,
+   "rssi": -97,
+   "hops": 2,
+   "relay": "e6",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-09T16:58:51Z",
+   "from": "c9fbdd4d",
+   "gw": "169f990b",
+   "id": "b02926dc",
+   "snr": -10.25,
+   "rssi": -99,
+   "hops": 2,
+   "relay": "e6",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-09T16:58:52Z",
+   "from": "c9fbdd4d",
+   "gw": "4357eb1c",
+   "id": "b02926dc",
+   "snr": null,
+   "rssi": null,
+   "hops": 3,
+   "relay": "b8",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-09T16:58:52Z",
+   "from": "c9fbdd4d",
+   "gw": "db528cc4",
+   "id": "b02926dc",
+   "snr": 6.25,
+   "rssi": -104,
+   "hops": 2,
+   "relay": "e6",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-09T16:58:52Z",
+   "from": "c9fbdd4d",
+   "gw": "b2a7033c",
+   "id": "b02926dc",
+   "snr": -5.25,
+   "rssi": -103,
+   "hops": 3,
+   "relay": "b8",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-09T16:58:53Z",
+   "from": "c9fbdd4d",
+   "gw": "a35b7fe4",
+   "id": "b02926dc",
+   "snr": 9.5,
+   "rssi": -58,
+   "hops": 2,
+   "relay": "e6",
+   "type": "telemetry"
   }
  ],
  "routes": [
@@ -150033,6 +150121,13 @@
    "id": "2554feda",
    "temp": -0.1,
    "pres": 996
+  },
+  {
+   "t": "2026-12-09T16:58:52Z",
+   "from": "c9fbdd4d",
+   "id": "b02926dc",
+   "bat": 77,
+   "air": 0.15
   }
  ]
 }
