@@ -4,7 +4,7 @@
    "shortName": "sp3f",
    "longName": "SP3FCK_companion",
    "role": 0,
-   "lastSeen": "2026-12-09T06:06:40Z"
+   "lastSeen": "2026-12-09T06:32:07Z"
   },
   "0e0f16cf": {
    "shortName": "3fro",
@@ -28,10 +28,10 @@
    "shortName": "Fck3",
    "longName": "SP3FCK_Ranch",
    "role": 0,
-   "lastSeen": "2026-12-09T05:42:26Z"
+   "lastSeen": "2026-12-09T06:35:28Z"
   }
  },
- "updated": "2026-12-09T06:11:48Z",
+ "updated": "2026-12-09T06:41:38Z",
  "names": {
   "ba6a7018": {
    "shortName": "FSW4",
@@ -135928,6 +135928,50 @@
    "hops": 3,
    "relay": "d6",
    "type": "text"
+  },
+  {
+   "t": "2026-12-09T06:12:19Z",
+   "from": "9254eab8",
+   "gw": "ba6a7018",
+   "id": "c5594f6e",
+   "snr": 2,
+   "rssi": -108,
+   "hops": 1,
+   "relay": "4d",
+   "type": "traceroute"
+  },
+  {
+   "t": "2026-12-09T06:32:07Z",
+   "from": "9254eab8",
+   "gw": "ba6a7018",
+   "id": "275acf75",
+   "snr": -7,
+   "rssi": -117,
+   "hops": 0,
+   "relay": "b8",
+   "type": "nodeinfo"
+  },
+  {
+   "t": "2026-12-09T06:32:28Z",
+   "from": "c9fbdd4d",
+   "gw": "ba6a7018",
+   "id": "f225debd",
+   "snr": 1.75,
+   "rssi": -108,
+   "hops": 0,
+   "relay": "4d",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-09T06:35:28Z",
+   "from": "c9fbdd4d",
+   "gw": "ba6a7018",
+   "id": "895c22be",
+   "snr": 1.75,
+   "rssi": -108,
+   "hops": 0,
+   "relay": "4d",
+   "type": "telemetry"
   }
  ],
  "routes": [
@@ -139324,6 +139368,19 @@
     [
      "c9fbdd4d",
      "b2a7c360",
+     "ba6a7018"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-09T06:12:19Z",
+   "from": "9254eab8",
+   "id": "c5594f6e",
+   "to": "4a6e5c3b",
+   "paths": [
+    [
+     "9254eab8",
+     "c9fbdd4d",
      "ba6a7018"
     ]
    ]
@@ -146404,6 +146461,21 @@
    "id": "cbc866bc",
    "temp": -1.8,
    "pres": 1007
+  },
+  {
+   "t": "2026-12-09T06:32:28Z",
+   "from": "c9fbdd4d",
+   "id": "f225debd",
+   "bat": 78,
+   "ch": 1.65,
+   "air": 0.54
+  },
+  {
+   "t": "2026-12-09T06:35:28Z",
+   "from": "c9fbdd4d",
+   "id": "895c22be",
+   "temp": -1.8,
+   "pres": 1006
   }
  ]
 }
