@@ -142,8 +142,14 @@ async function main() {
       if (seen && !(node?.lastSeen > seen)) {
         node = { ...node, name: an.node.name || node?.name || "", type: ROLES[an.node.role] ?? node?.type ?? null, lastSeen: seen, firstSeen: node?.firstSeen || seen, source: "analyzer" };
       }
-      // Pakiety innych nodów przekazane przez mój repeater (bez advertów); "relayLast" tylko z jednoznacznie rozpoznanych.
-      if (node?.type === 2) node = { ...node, relay24: num(an.node.relay_count_24h), relayLast: isoOrNull(an.node.last_certain_relay) };
+      // "heard": ostatni pakiet, w którym analizator jednoznacznie rozpoznał mój node — advert albo cudzy pakiet, który przekazał.
+      // Repeater wysyła advert rzadko, więc bez tego strona pokazywałaby go jako dawno niesłyszany.
+      if (node) {
+        const { relayLast, ...rest } = node; // stare pole, zastąpione przez "heard"
+        node = { ...rest, heard: isoOrNull(an.node.last_heard) || node.heard || null };
+        // Pakiety innych nodów przekazane przez mój repeater w ciągu doby (bez advertów).
+        if (node.type === 2) node.relay24 = num(an.node.relay_count_24h);
+      }
     }
 
     const map = await attempt(`${tag} map`, () => getJson(`${API}/${key}`));

@@ -58,6 +58,34 @@
     lazyFrames.forEach(loadFrame);
   }
 
+  // Ostatnia synchronizacja danych mesh: przebieg workflow mesh-sync.yml w GitHub Actions. <span data-last-sync>
+  // Dane zapisują się tylko po zmianie, więc ich data nie mówi, czy synchronizacja działa — to mówi czas przebiegu.
+  // API GitHuba bez logowania: 60 zapytań na godzinę z jednego adresu IP; gdy odmówi, napisu po prostu nie ma.
+  const syncEls = document.querySelectorAll('[data-last-sync]');
+  if (syncEls.length && window.fetch) {
+    const t2 = (en, pl) => `<span lang="en">${en}</span><span lang="pl">${pl}</span>`;
+    fetch('https://api.github.com/repos/sp3fck/sp3fck.github.io/actions/workflows/mesh-sync.yml/runs?per_page=1&status=completed')
+      .then(r => r.ok ? r.json() : null)
+      .then(j => {
+        const run = j && j.workflow_runs && j.workflow_runs[0], ms = run && Date.parse(run.updated_at);
+        if (!ms) return;
+        const failed = run.conclusion !== 'success';
+        const show = () => {
+          const m = Math.max(0, Math.round((Date.now() - ms) / 60e3)), h = Math.floor(m / 60);
+          const ago = m < 60 ? t2(`${m} min ago`, `${m} min temu`) : t2(`${h} h ${m % 60} min ago`, `${h} h ${m % 60} min temu`);
+          syncEls.forEach(el => {
+            const first = !(el.previousElementSibling && el.previousElementSibling.textContent.trim());
+            el.innerHTML = `${first ? t2('Last sync', 'Ostatnia synchronizacja') : ` · ${t2('last sync', 'ostatnia synchronizacja')}`}: <a href="${run.html_url}" target="_blank" rel="noopener">${ago}</a>` +
+              (failed ? ` (${t2('failed', 'nieudana')})` : '');
+          });
+        };
+        // Napis stoi za datą aktualizacji, którą wpisuje skrypt strony — czekamy, aż wszystkie skrypty się wykonają.
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show); else show();
+        setInterval(show, 60e3);
+      })
+      .catch(() => {});
+  }
+
   // Menu mobilne
   const btn = document.querySelector('.nav-toggle');
   const nav = document.getElementById('nav');

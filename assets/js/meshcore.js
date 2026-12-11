@@ -19,7 +19,7 @@
   const DAY = 864e5;
   for (const n of NODES) n.adverts = (D.adverts || []).filter(a => a.from === n.key).map(a => ({ ...a, ms: Date.parse(a.t) }));
 
-  // Companion wysyła advert ręcznie, repeater sam (domyślnie co 47 h). Repeater jest też aktywny, gdy przekazał czyjś pakiet.
+  // Companion wysyła advert ręcznie, repeater sam (domyślnie co 47 h). "heard" obejmuje też cudze pakiety, które repeater przekazał.
   const activeMs = n => (n.type === 2 ? 50 : 24) * 3600e3;
   const TYPES = { 1: 'Companion', 2: 'Repeater', 3: ['Room server', 'Room serwer'], 4: ['Sensor', 'Sensor'] };
   const type = v => { const x = TYPES[v]; return !x ? '—' : Array.isArray(x) ? t(...x) : x; };
@@ -165,15 +165,14 @@
         `<p class="mesh-src">${t('SNR and RSSI describe the last leg, from the last relay to the observer, unless the observer hears the node directly.',
           'SNR i RSSI opisują ostatni odcinek, od ostatniego przekaźnika do obserwatora, chyba że obserwator słyszy node bezpośrednio.')}</p>`)}
       ${details(['Recent adverts', 'Ostatnie adverty'], table([['Time', 'Czas'], ['Observers', 'Obserwatorzy'], ['Fewest relays', 'Najmniej przekaźników'], ['Heard directly by', 'Bezpośrednio słyszał']],
-        n.adverts.slice(-20).reverse().map(a => [stamp(a.ms, false), a.rx.length, hops(a.rx[0].path.length), a.first.map(h => esc(hopName(h))).join(', ') || '—'])))}
-      <p class="mesh-src"><a href="${ANALYZER}/#/nodes/${encodeURIComponent(n.key)}" target="_blank" rel="noopener">${t('This node in the analyzer →', 'Ten node w analizatorze →')}</a></p>`;
+        n.adverts.slice(-20).reverse().map(a => [stamp(a.ms, false), a.rx.length, hops(a.rx[0].path.length), a.first.map(h => esc(hopName(h))).join(', ') || '—'])))}`;
   }
 
   box.innerHTML = NODES.map(n => `
     <div class="mc-node" data-key="${esc(n.key)}">
       <div class="section-head">
         <div><span class="eyebrow">Status</span><h2>${esc(n.name || shortKey(n.key))}</h2></div>
-        <a href="https://mapa.meshcorepolska.org/?node=${encodeURIComponent(n.key)}" target="_blank" rel="noopener">${t('MeshCore Polska map →', 'Mapa MeshCore Polska →')}</a>
+        <a href="${ANALYZER}/#/nodes/${encodeURIComponent(n.key)}" target="_blank" rel="noopener">${t('Source: analyzer.marwoj.net →', 'Źródło: analyzer.marwoj.net →')}</a>
       </div>
       <div class="mesh-status" role="status">
         <span class="mesh-led" aria-hidden="true"></span>
@@ -186,6 +185,7 @@
         <div><dt>${t('Locator', 'Lokator')}</dt><dd>JO72SG</dd></div>
       </dl>
       ${stats(n)}
+      <p class="mesh-src"><a href="https://mapa.meshcorepolska.org/?node=${encodeURIComponent(n.key)}" target="_blank" rel="noopener">${t('MeshCore Polska map →', 'Mapa MeshCore Polska →')}</a></p>
       <div class="mc-contact">
         <div class="mc-qr" aria-hidden="true" hidden></div>
         <div>
@@ -256,13 +256,17 @@
   function renderStatus() {
     for (const n of NODES) {
       const el = box.querySelector(`[data-key="${n.key}"]`);
-      const seen = Date.parse(n.lastSeen) || 0, sign = Math.max(seen, Date.parse(n.relayLast) || 0), active = !!sign && Date.now() - sign < activeMs(n);
+      const advert = Date.parse(n.lastSeen) || 0, heard = Math.max(advert, Date.parse(n.heard) || 0), active = !!heard && Date.now() - heard < activeMs(n);
       el.classList.toggle('is-active', active);
-      el.querySelector('.mc-state').innerHTML = active ? t('Active', 'Aktywny') : seen ? t('Quiet', 'Cisza') : t('No data yet', 'Brak danych');
-      el.querySelector('.mc-seen').innerHTML = seen ? `${t('Last advert', 'Ostatni advert')} ${ago(seen)}` : t('No advert reported yet', 'Nikt jeszcze nie zgłosił advertu');
-      el.querySelector('.mc-seen-at').innerHTML = seen ? stamp(seen) : '';
+      el.querySelector('.mc-state').innerHTML = active ? t('Active', 'Aktywny') : heard ? t('Quiet', 'Cisza') : t('No data yet', 'Brak danych');
+      el.querySelector('.mc-seen').innerHTML = heard ? `${t('Last heard', 'Ostatnio słyszany')} ${ago(heard)}` : t('No advert reported yet', 'Nikt jeszcze nie zgłosił advertu');
+      el.querySelector('.mc-seen-at').innerHTML = !heard ? '' : advert && advert < heard
+        ? `${stamp(heard)} · ${t('last advert', 'ostatni advert')} ${stamp(advert)}` : stamp(heard);
     }
   }
   renderStatus();
   setInterval(renderStatus, 60e3);
+
+  const upd = document.getElementById('mc-updated');
+  if (upd && Date.parse(D.updated)) upd.innerHTML = `${t('Data last changed', 'Ostatnia zmiana danych')}: ${stamp(Date.parse(D.updated), false)}`;
 })();
