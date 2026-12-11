@@ -290,10 +290,21 @@ figcaption { font-size: .85rem; color: var(--ink-soft); margin-top: 8px; }
 .mc-qr[hidden], .mc-contact p[hidden] { display: none; }
 .mc-qr svg { display: block; width: 100%; height: auto; }
 .station.station-strip.mc-stats { margin-top: 22px; }
+/* Ostatni wiersz paska statystyk wypełnia całą szerokość, gdy kafelków nie starcza na pełny rząd (4 kolumny, na wąskim ekranie 2). */
+.mc-stats > div:last-child:nth-child(4n+1) { grid-column: span 4; }
+.mc-stats > div:last-child:nth-child(4n+2) { grid-column: span 3; }
+.mc-stats > div:last-child:nth-child(4n+3) { grid-column: span 2; }
+@media (max-width: 860px) {
+  .mc-stats > div:last-child:nth-child(n) { grid-column: auto; }
+  .mc-stats > div:last-child:nth-child(odd) { grid-column: span 2; }
+}
+.mc-maybe { opacity: .35; }
+.mc-nodata { fill: var(--line); opacity: .45; }
+.mg-legend .mc-nodata { stroke: var(--ink-soft); stroke-width: 1; }
+.mc-types { display: flex; flex-wrap: wrap; gap: 6px 18px; list-style: none; margin: 12px 0 0; padding: 0; font: .78rem/1.4 var(--mono); color: var(--ink-soft); }
+.mc-types b { color: var(--ink); }
 .mc-bar { fill: var(--accent); }
 .mc-direct .mesh-scroll .pins { min-width: 0; }
-.mc-tree { display: block; width: 100%; height: auto; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); }
-.mc-tree .mg-node { cursor: default; }
 .mc-node .mesh-details small { color: var(--ink-soft); }
 .mc-key { display: block; margin-bottom: 14px; font: .9rem/1.5 var(--mono); color: var(--ink); overflow-wrap: anywhere; }
 .station.mesh-strip { border-radius: 0 0 var(--r) var(--r); }

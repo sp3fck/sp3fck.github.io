@@ -1,7 +1,8 @@
 // MeshCore: dane moich nodów -> data/meshcore.latest.js. Dwa źródła:
-// 1. analizator CoreScope (analyzer.marwoj.net): ostatnie 20 advertów noda z odbiorami obserwatorów (SNR, RSSI, ścieżka) i aktywność repeatera,
+// 1. analizator CoreScope (analyzer.marwoj.net): ostatnie 20 advertów noda z odbiorami obserwatorów (SNR, RSSI, ścieżka), aktywność repeatera,
+//    a z 7 dni: pakiety na godzinę, ich rodzaje, obserwatorzy wszystkich pakietów i sąsiedzi na ścieżkach,
 // 2. oficjalna mapa (map.meshcore.io): parametry radia i czas ostatniego advertu na mapie.
-// Analizator to prywatny serwer, więc pytamy go oszczędnie: raz na node, a o nazwy przekaźników tylko po nowym adwercie.
+// Analizator to prywatny serwer, więc pytamy go oszczędnie: trzy zapytania na node, a o nazwy przekaźników tylko po nowym adwercie.
 // Adverty z ostatnich 30 dni zbieramy w tym samym pliku. Plik jest zapisywany tylko wtedy, gdy coś się zmieniło.
 // Pozycji nodów ani linku meshcore:// celowo nie zapisujemy.
 import fs from "node:fs/promises";
@@ -19,11 +20,13 @@ const HOP_RE = /^([0-9A-F]{2}){1,3}$/;
 const PREFIX = "window.MESHCORE_DATA = ";
 const KEEP_DAYS = 30;
 const ADVERT = 4; // typ pakietu MeshCore
+const WEEK = 7; // dni: okno analityki i sąsiadów w analizatorze
 const ROLES = { companion: 1, repeater: 2, room: 3, sensor: 4 };
 
 const iso = ms => new Date(ms).toISOString().replace(/\.\d+Z$/, "Z");
 const isoOrNull = s => { const ms = Date.parse(s); return Number.isNaN(ms) ? null : iso(ms); };
 const num = v => Number.isFinite(v) ? v : null;
+const round = (v, digits) => Number.isFinite(v) ? +v.toFixed(digits) : null;
 
 async function readLatest() {
   try {
@@ -39,7 +42,7 @@ async function readLatest() {
 async function getJson(url) {
   const res = await fetch(url, { headers: { "User-Agent": AGENT, Accept: "application/json" }, signal: AbortSignal.timeout(30e3) });
   if (res.status === 404) return null;
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status}`), { status: res.status });
   return res.json();
 }
 
@@ -98,6 +101,41 @@ export function hopName(r) {
   return r && r.name && !r.ambiguous && (r.candidates || []).length === 1 ? r.name : null;
 }
 
+// Analityka z 7 dni. "hours": [godzina, pakiety, w tym na pewno od tego noda] — reszta pasuje tylko prefiksem, który node dzieli z innymi.
+// "obs": obserwatorzy wszystkich pakietów noda (także przekazanych przez repeater), nie tylko advertów.
+// "since": analizator trzyma dane w pamięci, więc po jego restarcie historia bywa krótsza niż 7 dni.
+export function parseWeek(a, observers = {}) {
+  const hours = [], types = {}, obs = [];
+  for (const b of a.activityTimeline || []) {
+    const at = isoOrNull(b.bucket), c = num(b.count) || 0;
+    if (at && c > 0) hours.push([at, c, Math.min(num(b.certain) ?? c, c)]);
+  }
+  for (const x of a.packetTypeBreakdown || []) if (Number.isInteger(x.payload_type) && num(x.count) > 0) types[x.payload_type] = x.count;
+  for (const o of a.observerCoverage || []) {
+    if (!o.observer_id || !(num(o.packetCount) > 0)) continue;
+    const id = String(o.observer_id).slice(0, 12).toLowerCase();
+    if (o.observer_name) observers[id] = o.observer_name;
+    obs.push({ o: id, n: o.packetCount, snr: round(o.avgSnr, 1), rssi: round(o.avgRssi, 0), last: isoOrNull(o.lastSeen) });
+  }
+  const range = a.timeRange || {};
+  return {
+    since: range.partial ? isoOrNull(range.dataFrom) : null,
+    hours: hours.sort((x, y) => x[0].localeCompare(y[0])),
+    types,
+    obs: obs.sort((x, y) => y.n - x.n || x.o.localeCompare(y.o))
+  };
+}
+
+// Sąsiedzi z 7 dni: nody, które stały na ścieżkach pakietów tuż obok mojego. "we" = mój node słyszy ich, "they" = oni słyszą mój node
+// (w odbiorach obserwatorów). Odległość liczy analizator z pozycji nodów; samych pozycji nie zapisujemy.
+export function parseLinks(r) {
+  const two = l => (l.we > 0 && l.they > 0 ? 1 : 0);
+  return (r.links || [])
+    .map(l => ({ key: String(l.pubkey || "").toLowerCase(), name: l.name || "", type: ROLES[l.role] ?? null, we: num(l.we_hear) || 0, they: num(l.they_hear) || 0, km: round(l.distance_km, 1) }))
+    .filter(l => KEY_RE.test(l.key) && (l.we || l.they))
+    .sort((a, b) => two(b) - two(a) || Math.min(b.we, b.they) - Math.min(a.we, a.they) || b.we + b.they - a.we - a.they || a.name.localeCompare(b.name));
+}
+
 async function resolveHops(adverts) {
   const ids = [...new Set(adverts.flatMap(a => [...a.first, ...a.rx.flatMap(r => r.path)]))].sort();
   const out = {};
@@ -122,6 +160,13 @@ async function main() {
   const attempt = async (what, fn) => {
     try { return await fn(); } catch (e) { console.warn(`${what}: ${e.message}`); process.exitCode = 1; return undefined; }
   };
+  // Analitykę i sąsiadów analizator liczy na żądanie; zajęty odpowiada 429. Wtedy zostają poprzednie dane, bez błędu kroku.
+  const extra = async (what, url) => {
+    try { return await getJson(url); } catch (e) {
+      if (e.status === 429) { console.log(`${what}: analyzer busy, keeping previous data`); return undefined; }
+      console.warn(`${what}: ${e.message}`); process.exitCode = 1; return undefined;
+    }
+  };
 
   const nodes = {}, observers = { ...old.observers };
   const adverts = new Map((old.adverts || []).map(a => [`${a.from}|${a.id}`, a]));
@@ -142,14 +187,23 @@ async function main() {
       if (seen && !(node?.lastSeen > seen)) {
         node = { ...node, name: an.node.name || node?.name || "", type: ROLES[an.node.role] ?? node?.type ?? null, lastSeen: seen, firstSeen: node?.firstSeen || seen, source: "analyzer" };
       }
+      // Node znany analizatorowi, ale bez advertu w jego pamięci: nazwa i typ z analizatora, czas advertu poda mapa.
+      if (!node) node = { name: an.node.name || "", type: ROLES[an.node.role] ?? null, lastSeen: null, firstSeen: null, source: "analyzer" };
       // "heard": ostatni pakiet, w którym analizator jednoznacznie rozpoznał mój node — advert albo cudzy pakiet, który przekazał.
       // Repeater wysyła advert rzadko, więc bez tego strona pokazywałaby go jako dawno niesłyszany.
-      if (node) {
-        const { relayLast, ...rest } = node; // stare pole, zastąpione przez "heard"
-        node = { ...rest, heard: isoOrNull(an.node.last_heard) || node.heard || null };
+      // "hash": ile bajtów klucza node wpisuje do ścieżek (path.hash.mode).
+      const { relayLast, ...rest } = node; // stare pole, zastąpione przez "heard"
+      node = { ...rest, heard: isoOrNull(an.node.last_heard) || node.heard || null, hash: num(an.node.hash_size) ?? node.hash ?? null };
+      if (node.type === 2) {
         // Pakiety innych nodów przekazane przez mój repeater w ciągu doby (bez advertów).
-        if (node.type === 2) node.relay24 = num(an.node.relay_count_24h);
+        node.relay24 = num(an.node.relay_count_24h);
+        // Ostatnie pewne przekazanie. "last_relayed" liczy też ścieżki z 1-bajtowym prefiksem, który może należeć do innego noda.
+        node.relayed = isoOrNull(an.node.last_certain_relay) || node.relayed || null;
       }
+      const week = await extra(`${tag} analytics`, `${ANALYZER}/api/nodes/${key}/analytics?days=${WEEK}`);
+      if (week) node.week = parseWeek(week, observers);
+      const reach = await extra(`${tag} reach`, `${ANALYZER}/api/nodes/${key}/reach?days=${WEEK}`);
+      if (reach) node.links = parseLinks(reach);
     }
 
     const map = await attempt(`${tag} map`, () => getJson(`${API}/${key}`));
@@ -162,7 +216,7 @@ async function main() {
   const kept = [...adverts.values()].filter(a => a.t >= since && NODE_KEYS.includes(a.from)).sort((a, b) => a.t.localeCompare(b.t));
   let hops = old.hops || {};
   if (JSON.stringify(kept) !== JSON.stringify(old.adverts || [])) hops = await attempt("hop names", () => resolveHops(kept)) || hops;
-  const used = new Set(kept.flatMap(a => a.rx.map(r => r.o)));
+  const used = new Set([...kept.flatMap(a => a.rx.map(r => r.o)), ...Object.values(nodes).flatMap(n => (n.week?.obs || []).map(o => o.o))]);
   const names = Object.fromEntries(Object.entries(observers).filter(([id]) => used.has(id)).sort(([a], [b]) => a.localeCompare(b)));
 
   const data = { nodes, adverts: kept, observers: names, hops };
@@ -176,7 +230,7 @@ async function main() {
   await fs.writeFile(LATEST, `${PREFIX}${JSON.stringify({ updated: iso(Date.now()), ...data })};\n`);
   for (const [key, n] of Object.entries(nodes)) {
     const mine = kept.filter(a => a.from === key);
-    console.log(`${key.slice(0, 8)} ${n.name}: last advert ${n.lastSeen}, ${mine.length} adverts heard by ${new Set(mine.flatMap(a => a.rx.map(r => r.o))).size} observers in the last ${KEEP_DAYS} days`);
+    console.log(`${key.slice(0, 8)} ${n.name}: last advert ${n.lastSeen}, ${mine.length} adverts heard by ${new Set(mine.flatMap(a => a.rx.map(r => r.o))).size} observers in the last ${KEEP_DAYS} days; ${n.week?.obs.length ?? 0} observers and ${n.links?.length ?? 0} neighbours in ${WEEK} days`);
   }
 }
 
