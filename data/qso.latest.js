@@ -1,5 +1,5 @@
 window.__HAM_MAP_QSO_DATA__ = {
-  "updatedAt": "2026-12-10T13:59:57.125Z",
+  "updatedAt": "2026-12-11T14:35:44.594Z",
   "source": "qrz-logbook-api",
   "homeLocator": "JO72SG",
   "qsos": [
