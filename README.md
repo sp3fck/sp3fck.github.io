@@ -77,7 +77,7 @@ Workflow `.github/workflows/mesh-sync.yml` (co 30 minut przez Cloudflare Worker,
 pobiera z API [lorastats.pl](https://lorastats.pl/API) status nodów, raporty odbioru (każdy raport ma pole `from` – ID mojego noda) i pomiary z pakietów telemetrii (`telemetry`),
 dopisuje je do `data/mesh.history.json` (pełna historia – API oddaje tylko ostatnie 24 h)
 i zapisuje `data/mesh.latest.js` (ostatnie 30 dni, czyta to strona). Commit powstaje tylko wtedy, gdy przybył raport lub pomiar albo zmienił się czas ostatniej aktywności;
-czas tego zapisu (`updated`) strona pokazuje jako „ostatnia aktualizacja”.
+czas tego zapisu (`updated`) strona pokazuje jako „ostatnia aktualizacja”. Obok jest czas ostatniego przebiegu workflow z API GitHuba (jak na stronie MeshCore).
 
 - API nie wysyła nagłówków CORS, dlatego strona nie pyta go bezpośrednio z przeglądarki.
 - Pozycji nodów ani treści wiadomości nie zapisujemy – na stronie jest tylko lokator. Ze ścieżek traceroute zapisujemy same ID nodów,
@@ -114,7 +114,7 @@ Po wygaśnięciu tokenu wystarczy wygenerować nowy i powtórzyć krok 4.
 ## MeshCore
 
 `meshcore.html` (w menu: **LoRa → MeshCore**) pokazuje moje nody MeshCore: repeater RPT_SP3FCK_FSW (`ac6db2f4…0c1e`, dawna baza Meshtastic) i SP3FCK_companion (`fa4d070f…25ad`).
-Każdy ma status, typ i parametry radia, statystyki advertów, pełny klucz z kodem QR kontaktu i link do [mapy MeshCore Polska](https://mapa.meshcorepolska.org).
+Każdy ma status, typ i parametry radia, statystyki advertów, pełny klucz z kodem QR kontaktu. Link „Źródło” w nagłówku noda prowadzi do analizatora, a pod statystykami jest link do [mapy MeshCore Polska](https://mapa.meshcorepolska.org).
 Opis sprzętu to blok `.mesh-about` z `data-about="<klucz>"` w `meshcore.html`.
 
 Ten sam workflow `mesh-sync.yml` uruchamia `scripts/meshcore-sync.mjs`, który zapisuje `data/meshcore.latest.js` (tylko gdy coś się zmieniło). Listę nodów ustawia `MESHCORE_NODE_KEYS` – pełne klucze publiczne (64 znaki hex).
@@ -129,7 +129,10 @@ Błąd tego kroku nie blokuje zapisu danych Meshtastic, a awaria jednego źród�
 - Statystyki obejmują tylko adverty, bo tylko one mają pełny klucz nadawcy. SNR i RSSI opisują ostatni odcinek, od ostatniego przekaźnika do obserwatora.
 - Pierwszy przekaźnik ścieżki (`first`) to repeater, który usłyszał node bezpośrednio. Ścieżka zawiera tylko początki kluczy: 1 bajt pasuje zwykle do kilkunastu nodów, więc nazwy pokazujemy tylko przy jednoznacznym trafieniu.
   Dlatego warto ustawić na repeaterze ścieżki 2-bajtowe: `set path.hash.mode 1` (firmware 1.14+; starsze repeatery takich advertów nie przekażą).
-- „Aktywny” znaczy advert w ciągu 24 h, a dla repeatera advert lub przekazany pakiet w ciągu 50 h (domyślnie wysyła advert co 47 h).
+- „Ostatnio słyszany” to `heard` z analizatora (`last_heard`): ostatni pakiet, w którym jednoznacznie rozpoznał mój node – advert albo cudzy pakiet, który repeater przekazał.
+  Pod spodem jest czas ostatniego advertu. „Aktywny” znaczy, że node był słyszany w ciągu 24 h, a repeater w ciągu 50 h (domyślnie wysyła advert co 47 h).
+- Pod opisem źródeł jest czas ostatniej zmiany danych i ostatniej synchronizacji. Drugi pochodzi z API GitHuba (ostatni zakończony przebieg `mesh-sync.yml`, pobierany przez `main.js`),
+  bo dane zapisują się tylko po zmianie i ich data nie mówi, czy synchronizacja działa. API bez logowania pozwala na 60 zapytań na godzinę z jednego adresu IP; gdy odmówi, tego napisu po prostu nie ma.
 - Kod QR kontaktu: `meshcore://contact/add?name=…&public_key=…&type=…` ([format](https://github.com/meshcore-dev/MeshCore/blob/main/docs/qr_codes.md)).
   Powstaje w przeglądarce z `data/meshcore.latest.js` (biblioteka `qrcode-generator` z jsDelivr), więc po zmianie typu noda aktualizuje się sam.
 - Pozycji nodów ani linku `meshcore://` z advertu (zawiera pozycję) nie zapisujemy.
