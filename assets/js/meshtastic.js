@@ -36,8 +36,8 @@
   const hops = h => h == null ? '—' : h === 0 ? t('direct', 'bezpośrednio') : String(h);
   const TYPES = { position: ['position', 'pozycja'], nodeinfo: ['node info', 'dane noda'], text: ['message', 'wiadomość'], telemetry: ['telemetry', 'telemetria'], traceroute: ['traceroute', 'traceroute'] };
   const type = k => TYPES[k] ? t(...TYPES[k]) : esc(k || '—');
-  const stamp = ms => {
-    const d = new Date(ms), o = { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' };
+  const stamp = (ms, year = false) => {
+    const d = new Date(ms), o = { day: 'numeric', month: 'short', ...(year && { year: 'numeric' }), hour: '2-digit', minute: '2-digit' };
     return t(d.toLocaleString('en-GB', o), d.toLocaleString('pl-PL', o));
   };
   function ago(ms) {
@@ -806,7 +806,7 @@
 
   // czas ostatniego zapisu danych przez synchronizację (wspólny dla wszystkich nodów)
   if ($('mesh-updated') && Date.parse(D.updated)) {
-    $('mesh-updated').innerHTML = ` (${t('last update', 'ostatnia aktualizacja')}: ${stamp(Date.parse(D.updated))})`;
+    $('mesh-updated').innerHTML = ` (${t('last update', 'ostatnia aktualizacja')}: ${stamp(Date.parse(D.updated), true)})`;
   }
 
   // ---- wybór noda albo porównania: ?node=<id|compare> w adresie, potem ostatni wybór, potem pierwszy node

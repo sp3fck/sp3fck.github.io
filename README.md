@@ -114,19 +114,23 @@ Po wygaśnięciu tokenu wystarczy wygenerować nowy i powtórzyć krok 4.
 ## MeshCore
 
 `meshcore.html` (w menu: **LoRa → MeshCore**) pokazuje moje nody MeshCore: repeater RPT_SP3FCK_FSW (`ac6db2f4…0c1e`, dawna baza Meshtastic) i SP3FCK_companion (`fa4d070f…25ad`).
-Każdy ma status, typ i parametry radia, statystyki advertów, pełny klucz z kodem QR kontaktu. Link „Źródło” w nagłówku noda prowadzi do analizatora, a pod statystykami jest link do [mapy MeshCore Polska](https://mapa.meshcorepolska.org).
+Każdy ma status, typ i parametry radia, aktywność z 7 dni, sąsiadów, obserwatorów i statystyki advertów oraz pełny klucz z kodem QR kontaktu. Link „Źródło” w nagłówku noda prowadzi do analizatora, a pod statystykami jest link do [mapy MeshCore Polska](https://mapa.meshcorepolska.org).
 Opis sprzętu to blok `.mesh-about` z `data-about="<klucz>"` w `meshcore.html`.
 
 Ten sam workflow `mesh-sync.yml` uruchamia `scripts/meshcore-sync.mjs`, który zapisuje `data/meshcore.latest.js` (tylko gdy coś się zmieniło). Listę nodów ustawia `MESHCORE_NODE_KEYS` – pełne klucze publiczne (64 znaki hex).
 Błąd tego kroku nie blokuje zapisu danych Meshtastic, a awaria jednego źródła – danych z drugiego.
 
 - **[analyzer.marwoj.net](https://analyzer.marwoj.net)** ([CoreScope](https://github.com/Kpa-clawbot/CoreScope), `MESHCORE_ANALYZER`): `/api/nodes/<klucz>` oddaje 20 ostatnich advertów z odbiorami obserwatorów (SNR, RSSI, ścieżka).
-  Zbieramy je przez 30 dni, po jednym odbiorze na obserwatora (najkrótszą drogą). To prywatny serwer: jedno zapytanie na node, a o nazwy przekaźników (`/api/resolve-hops`) pytamy tylko po nowym adwercie.
+  Zbieramy je przez 30 dni, po jednym odbiorze na obserwatora (najkrótszą drogą). `/analytics?days=7` daje pakiety na godzinę, ich rodzaje i obserwatorów wszystkich pakietów, a `/reach?days=7` sąsiadów.
+  To prywatny serwer: trzy zapytania na node, a o nazwy przekaźników (`/api/resolve-hops`) pytamy tylko po nowym adwercie. Gdy liczy inne raporty, odpowiada 429 – wtedy zostają poprzednie dane.
   Zapasowo to samo API ma `https://mapa.routemeshcore.com`. Analizator meshcore-analyzer.eu zabrania automatom dostępu do `/api/`, więc go nie używamy.
 - **map.meshcore.io** (`/api/v1/nodes/<klucz>`): parametry radia i czas ostatniego advertu na mapie. Node trafia tam z aplikacji („wyślij na mapę”), a repeater także przez obserwatorów.
   Czas to `updated_date` (zegar serwera mapy); `last_advert` bywa przesunięty o strefę czasową, więc go nie używamy.
 - Nazwa i typ noda pochodzą z nowszego źródła. Po ich zmianie można poprawić wpis w `data/meshcore.latest.js` ręcznie: zostanie, dopóki nie przyjdzie nowszy advert.
-- Statystyki obejmują tylko adverty, bo tylko one mają pełny klucz nadawcy. SNR i RSSI opisują ostatni odcinek, od ostatniego przekaźnika do obserwatora.
+- Pełny klucz nadawcy mają tylko adverty, więc odbiory, przekaźniki i drogi znamy z advertów. SNR i RSSI opisują ostatni odcinek, od ostatniego przekaźnika do obserwatora.
+- Pozostałe pakiety analizator przypisuje nodowi po prefiksie klucza w ścieżce. Jeśli prefiks pasuje też do innego noda, pakiet jest „niepewny” (na wykresie aktywności jaśniejszy).
+  „Ostatnio przekazał” to `last_certain_relay`, bo `last_relayed` liczy też takie niepewne pakiety. Analityka pomija część obserwatorów advertu, więc strona łączy obie listy.
+- Sąsiedzi to nody, które stały na ścieżce tuż obok mojego: „słyszy ich” i „słyszą go” to liczba odbiorów w każdą stronę. Odległość liczy analizator; pozycji nie zapisujemy.
 - Pierwszy przekaźnik ścieżki (`first`) to repeater, który usłyszał node bezpośrednio. Ścieżka zawiera tylko początki kluczy: 1 bajt pasuje zwykle do kilkunastu nodów, więc nazwy pokazujemy tylko przy jednoznacznym trafieniu.
   Dlatego warto ustawić na repeaterze ścieżki 2-bajtowe: `set path.hash.mode 1` (firmware 1.14+; starsze repeatery takich advertów nie przekażą).
 - „Ostatnio słyszany” to `heard` z analizatora (`last_heard`): ostatni pakiet, w którym jednoznacznie rozpoznał mój node – advert albo cudzy pakiet, który repeater przekazał.
