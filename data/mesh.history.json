@@ -28,10 +28,10 @@
    "shortName": "Fck3",
    "longName": "SP3FCK_Ranch",
    "role": 0,
-   "lastSeen": "2026-12-12T00:17:10Z"
+   "lastSeen": "2026-12-12T01:07:11Z"
   }
  },
- "updated": "2026-12-12T00:41:39Z",
+ "updated": "2026-12-12T01:11:39Z",
  "names": {
   "62537543": {
    "shortName": "FKoz",
@@ -154369,6 +154369,28 @@
    "hops": 0,
    "relay": "4d",
    "type": "telemetry"
+  },
+  {
+   "t": "2026-12-12T01:07:11Z",
+   "from": "c9fbdd4d",
+   "gw": "ba6a7018",
+   "id": "c629f38b",
+   "snr": 4.25,
+   "rssi": -106,
+   "hops": 0,
+   "relay": "4d",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-12T01:08:11Z",
+   "from": "c9fbdd4d",
+   "gw": "ba6a7018",
+   "id": "e1cfd78c",
+   "snr": 3.75,
+   "rssi": -107,
+   "hops": 0,
+   "relay": "4d",
+   "type": "telemetry"
   }
  ],
  "routes": [
@@ -166199,6 +166221,21 @@
    "id": "29efd38a",
    "temp": 0.9,
    "pres": 994
+  },
+  {
+   "t": "2026-12-12T01:07:11Z",
+   "from": "c9fbdd4d",
+   "id": "c629f38b",
+   "bat": 78,
+   "ch": 1.81,
+   "air": 0.4
+  },
+  {
+   "t": "2026-12-12T01:08:11Z",
+   "from": "c9fbdd4d",
+   "id": "e1cfd78c",
+   "temp": 0.5,
+   "pres": 995
   }
  ]
 }
