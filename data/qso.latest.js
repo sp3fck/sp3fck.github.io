@@ -1,5 +1,5 @@
 window.__HAM_MAP_QSO_DATA__ = {
-  "updatedAt": "2026-12-11T14:35:44.594Z",
+  "updatedAt": "2026-12-12T14:25:14.764Z",
   "source": "qrz-logbook-api",
   "homeLocator": "JO72SG",
   "qsos": [
@@ -783,7 +783,7 @@ window.__HAM_MAP_QSO_DATA__ = {
       "ituz": 17,
       "cont": "EU",
       "confirmed": false,
-      "lotw": false
+      "lotw": true
     },
     {
       "id": "2026-10-25T12:13:00.000Z-HK1T-15m-USB",
@@ -6399,7 +6399,7 @@ window.__HAM_MAP_QSO_DATA__ = {
       "ituz": 28,
       "cont": "EU",
       "confirmed": true,
-      "lotw": false
+      "lotw": true
     },
     {
       "id": "2026-09-06T08:42:00.000Z-SP5XTY-40m-SSB",
@@ -13941,7 +13941,7 @@ window.__HAM_MAP_QSO_DATA__ = {
       "ituz": 28,
       "cont": "EU",
       "confirmed": true,
-      "lotw": false
+      "lotw": true
     },
     {
       "id": "2026-05-01T07:54:00.000Z-SP8BQL-40m-SSB",
@@ -17298,7 +17298,7 @@ window.__HAM_MAP_QSO_DATA__ = {
       "ituz": 1,
       "cont": "EU",
       "confirmed": true,
-      "lotw": false
+      "lotw": true
     },
     {
       "id": "2026-04-01T17:22:00.000Z-SP9OKQ-80m-SSB",
@@ -18286,7 +18286,7 @@ window.__HAM_MAP_QSO_DATA__ = {
       "ituz": 1,
       "cont": "EU",
       "confirmed": true,
-      "lotw": false
+      "lotw": true
     },
     {
       "id": "2026-04-01T15:32:00.000Z-SQ2HCN-40m-SSB",
