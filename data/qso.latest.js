@@ -1,5 +1,5 @@
 window.__HAM_MAP_QSO_DATA__ = {
-  "updatedAt": "2026-12-12T14:25:14.764Z",
+  "updatedAt": "2026-12-13T12:52:42.734Z",
   "source": "qrz-logbook-api",
   "homeLocator": "JO72SG",
   "qsos": [
@@ -238,7 +238,7 @@ window.__HAM_MAP_QSO_DATA__ = {
       "cqz": 15,
       "ituz": 28,
       "cont": "EU",
-      "confirmed": false,
+      "confirmed": true,
       "lotw": false
     },
     {
@@ -1276,7 +1276,7 @@ window.__HAM_MAP_QSO_DATA__ = {
       "ituz": 36,
       "cont": "AF",
       "confirmed": false,
-      "lotw": false
+      "lotw": true
     },
     {
       "id": "2026-10-25T09:57:00.000Z-TC0F-15m-USB",
