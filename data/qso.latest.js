@@ -1,5 +1,5 @@
 window.__HAM_MAP_QSO_DATA__ = {
-  "updatedAt": "2026-12-14T13:31:15.642Z",
+  "updatedAt": "2026-12-16T11:31:49.476Z",
   "source": "qrz-logbook-api",
   "homeLocator": "JO72SG",
   "qsos": [
@@ -4660,7 +4660,7 @@ window.__HAM_MAP_QSO_DATA__ = {
       "ituz": 28,
       "cont": "EU",
       "confirmed": false,
-      "lotw": false
+      "lotw": true
     },
     {
       "id": "2026-10-24T00:19:00.000Z-E77EA-80m-USB",
