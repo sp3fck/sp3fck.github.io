@@ -4,7 +4,7 @@
    "shortName": "sp3f",
    "longName": "SP3FCK_companion",
    "role": 0,
-   "lastSeen": "2026-12-16T04:50:46Z"
+   "lastSeen": "2026-12-16T09:50:52Z"
   },
   "0e0f16cf": {
    "shortName": "3fro",
@@ -31,7 +31,7 @@
    "lastSeen": "2026-12-16T09:33:26Z"
   }
  },
- "updated": "2026-12-16T09:41:38Z",
+ "updated": "2026-12-16T10:11:48Z",
  "names": {
   "62537543": {
    "shortName": "FKoz",
@@ -172728,6 +172728,17 @@
    "hops": 3,
    "relay": "90",
    "type": "telemetry"
+  },
+  {
+   "t": "2026-12-16T09:50:52Z",
+   "from": "9254eab8",
+   "gw": "ba6a7018",
+   "id": "d0478c7a",
+   "snr": -4.75,
+   "rssi": -116,
+   "hops": 0,
+   "relay": "b8",
+   "type": "position"
   }
  ],
  "routes": [
