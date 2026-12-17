@@ -28,10 +28,10 @@
    "shortName": "Fck3",
    "longName": "SP3FCK_Ranch",
    "role": 0,
-   "lastSeen": "2026-12-17T19:31:16Z"
+   "lastSeen": "2026-12-17T19:51:27Z"
   }
  },
- "updated": "2026-12-17T19:41:44Z",
+ "updated": "2026-12-17T20:12:02Z",
  "names": {
   "62537543": {
    "shortName": "FKoz",
@@ -181660,6 +181660,105 @@
    "hops": 3,
    "relay": "a6",
    "type": "telemetry"
+  },
+  {
+   "t": "2026-12-17T19:51:26Z",
+   "from": "c9fbdd4d",
+   "gw": "7c5cbf28",
+   "id": "c3504553",
+   "snr": 12.75,
+   "rssi": -85,
+   "hops": 3,
+   "relay": "28",
+   "type": "position"
+  },
+  {
+   "t": "2026-12-17T19:51:27Z",
+   "from": "c9fbdd4d",
+   "gw": "4357eb1c",
+   "id": "c3504553",
+   "snr": null,
+   "rssi": null,
+   "hops": 3,
+   "relay": "b8",
+   "type": "position"
+  },
+  {
+   "t": "2026-12-17T19:51:27Z",
+   "from": "c9fbdd4d",
+   "gw": "7c5b1420",
+   "id": "c3504553",
+   "snr": -3.75,
+   "rssi": -113,
+   "hops": 2,
+   "relay": "5b",
+   "type": "position"
+  },
+  {
+   "t": "2026-12-17T19:51:27Z",
+   "from": "c9fbdd4d",
+   "gw": "db528cc4",
+   "id": "c3504553",
+   "snr": 9.25,
+   "rssi": -97,
+   "hops": 2,
+   "relay": "5b",
+   "type": "position"
+  },
+  {
+   "t": "2026-12-17T19:51:27Z",
+   "from": "c9fbdd4d",
+   "gw": "a35b7fe4",
+   "id": "c3504553",
+   "snr": 9.75,
+   "rssi": -57,
+   "hops": 2,
+   "relay": "5b",
+   "type": "position"
+  },
+  {
+   "t": "2026-12-17T19:51:27Z",
+   "from": "c9fbdd4d",
+   "gw": "6984d3bc",
+   "id": "c3504553",
+   "snr": -8.5,
+   "rssi": -99,
+   "hops": 3,
+   "relay": "63",
+   "type": "position"
+  },
+  {
+   "t": "2026-12-17T19:51:27Z",
+   "from": "c9fbdd4d",
+   "gw": "b2a796a8",
+   "id": "c3504553",
+   "snr": -0.5,
+   "rssi": -63,
+   "hops": 3,
+   "relay": "20",
+   "type": "position"
+  },
+  {
+   "t": "2026-12-17T19:51:28Z",
+   "from": "c9fbdd4d",
+   "gw": "b2a7033c",
+   "id": "c3504553",
+   "snr": -1.5,
+   "rssi": -100,
+   "hops": 3,
+   "relay": "b8",
+   "type": "position"
+  },
+  {
+   "t": "2026-12-17T19:51:28Z",
+   "from": "c9fbdd4d",
+   "gw": "1ba62558",
+   "id": "c3504553",
+   "snr": -10.5,
+   "rssi": -100,
+   "hops": 3,
+   "relay": "b8",
+   "type": "position"
   }
  ],
  "routes": [
