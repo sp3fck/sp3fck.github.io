@@ -28,10 +28,10 @@
    "shortName": "Fck3",
    "longName": "SP3FCK_Ranch",
    "role": 0,
-   "lastSeen": "2026-12-19T10:01:23Z"
+   "lastSeen": "2026-12-19T10:40:23Z"
   }
  },
- "updated": "2026-12-19T10:11:58Z",
+ "updated": "2026-12-19T10:41:43Z",
  "names": {
   "62537543": {
    "shortName": "FKoz",
@@ -190388,6 +190388,83 @@
    "hops": 0,
    "relay": "4d",
    "type": "telemetry"
+  },
+  {
+   "t": "2026-12-19T10:35:10Z",
+   "from": "c9fbdd4d",
+   "gw": "7c5b1420",
+   "id": "0ac171cd",
+   "snr": -1.75,
+   "rssi": -111,
+   "hops": 3,
+   "relay": "5b",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-19T10:38:23Z",
+   "from": "c9fbdd4d",
+   "gw": "ba6a7018",
+   "id": "b98aedcc",
+   "snr": 2.25,
+   "rssi": -108,
+   "hops": 0,
+   "relay": "4d",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-19T10:40:23Z",
+   "from": "c9fbdd4d",
+   "gw": "ba6a7018",
+   "id": "0ac171cd",
+   "snr": 2,
+   "rssi": -109,
+   "hops": 0,
+   "relay": "4d",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-19T10:40:25Z",
+   "from": "c9fbdd4d",
+   "gw": "7c5cbf28",
+   "id": "0ac171cd",
+   "snr": 12.25,
+   "rssi": -85,
+   "hops": 3,
+   "relay": "5b",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-19T10:40:25Z",
+   "from": "c9fbdd4d",
+   "gw": "da5ed84c",
+   "id": "0ac171cd",
+   "snr": -3.25,
+   "rssi": -105,
+   "hops": 3,
+   "relay": "5b",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-19T10:40:25Z",
+   "from": "c9fbdd4d",
+   "gw": "169f990b",
+   "id": "0ac171cd",
+   "snr": -6.25,
+   "rssi": -96,
+   "hops": 3,
+   "relay": "5b",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-19T10:40:26Z",
+   "from": "c9fbdd4d",
+   "gw": "db528cc4",
+   "id": "0ac171cd",
+   "snr": 6.5,
+   "rssi": -101,
+   "hops": 3,
+   "relay": "5b",
+   "type": "telemetry"
   }
  ],
  "routes": [
@@ -205781,6 +205858,21 @@
    "from": "c9fbdd4d",
    "id": "21fa75cb",
    "temp": 2.9,
+   "pres": 988
+  },
+  {
+   "t": "2026-12-19T10:38:23Z",
+   "from": "c9fbdd4d",
+   "id": "b98aedcc",
+   "bat": 95,
+   "ch": 1.08,
+   "air": 0.23
+  },
+  {
+   "t": "2026-12-19T10:40:23Z",
+   "from": "c9fbdd4d",
+   "id": "0ac171cd",
+   "temp": 3.6,
    "pres": 988
   }
  ]
