@@ -4,7 +4,7 @@
    "shortName": "sp3f",
    "longName": "SP3FCK_companion",
    "role": 0,
-   "lastSeen": "2026-12-20T09:22:49Z"
+   "lastSeen": "2026-12-20T13:19:22Z"
   },
   "0e0f16cf": {
    "shortName": "3fro",
@@ -28,10 +28,10 @@
    "shortName": "Fck3",
    "longName": "SP3FCK_Ranch",
    "role": 0,
-   "lastSeen": "2026-12-20T12:29:04Z"
+   "lastSeen": "2026-12-20T13:14:06Z"
   }
  },
- "updated": "2026-12-20T13:11:41Z",
+ "updated": "2026-12-20T13:41:42Z",
  "names": {
   "62537543": {
    "shortName": "FKoz",
@@ -196146,6 +196146,83 @@
    "hops": 2,
    "relay": "ff",
    "type": "telemetry"
+  },
+  {
+   "t": "2026-12-20T13:14:06Z",
+   "from": "c9fbdd4d",
+   "gw": "ba6a7018",
+   "id": "1dfba224",
+   "snr": -0.5,
+   "rssi": -111,
+   "hops": 0,
+   "relay": "4d",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-20T13:14:08Z",
+   "from": "c9fbdd4d",
+   "gw": "7c5cbf28",
+   "id": "1dfba224",
+   "snr": 11.75,
+   "rssi": -85,
+   "hops": 3,
+   "relay": "5b",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-20T13:14:09Z",
+   "from": "c9fbdd4d",
+   "gw": "f01326e4",
+   "id": "1dfba224",
+   "snr": 11.25,
+   "rssi": -90,
+   "hops": 3,
+   "relay": "5b",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-20T13:14:09Z",
+   "from": "c9fbdd4d",
+   "gw": "db528cc4",
+   "id": "1dfba224",
+   "snr": 3.75,
+   "rssi": -104,
+   "hops": 3,
+   "relay": "5b",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-20T13:14:09Z",
+   "from": "c9fbdd4d",
+   "gw": "7c5b1420",
+   "id": "1dfba224",
+   "snr": -2.5,
+   "rssi": -111,
+   "hops": 3,
+   "relay": "5b",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-20T13:15:06Z",
+   "from": "c9fbdd4d",
+   "gw": "ba6a7018",
+   "id": "33fec625",
+   "snr": -1.25,
+   "rssi": -112,
+   "hops": 0,
+   "relay": "4d",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-20T13:19:22Z",
+   "from": "9254eab8",
+   "gw": "ba6a7018",
+   "id": "379aa990",
+   "snr": -12.75,
+   "rssi": -123,
+   "hops": 0,
+   "relay": "b8",
+   "type": "nodeinfo"
   }
  ],
  "routes": [
@@ -212092,6 +212169,21 @@
    "from": "c9fbdd4d",
    "id": "4dc68e23",
    "temp": 5.1,
+   "pres": 985
+  },
+  {
+   "t": "2026-12-20T13:14:06Z",
+   "from": "c9fbdd4d",
+   "id": "1dfba224",
+   "bat": 89,
+   "ch": 0.28,
+   "air": 0.25
+  },
+  {
+   "t": "2026-12-20T13:15:06Z",
+   "from": "c9fbdd4d",
+   "id": "33fec625",
+   "temp": 4.7,
    "pres": 985
   }
  ]
