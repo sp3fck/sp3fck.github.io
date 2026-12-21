@@ -28,10 +28,10 @@
    "shortName": "Fck3",
    "longName": "SP3FCK_Ranch",
    "role": 0,
-   "lastSeen": "2026-12-21T08:47:46Z"
+   "lastSeen": "2026-12-21T09:22:45Z"
   }
  },
- "updated": "2026-12-21T09:11:48Z",
+ "updated": "2026-12-21T09:41:45Z",
  "names": {
   "62537543": {
    "shortName": "FKoz",
@@ -201140,6 +201140,83 @@
    "hops": 3,
    "relay": "90",
    "type": "telemetry"
+  },
+  {
+   "t": "2026-12-21T09:22:44Z",
+   "from": "c9fbdd4d",
+   "gw": "7c5cbf28",
+   "id": "148bf267",
+   "snr": 13.25,
+   "rssi": -85,
+   "hops": 3,
+   "relay": "28",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-21T09:22:44Z",
+   "from": "c9fbdd4d",
+   "gw": "db528cc4",
+   "id": "148bf267",
+   "snr": 1.25,
+   "rssi": -109,
+   "hops": 2,
+   "relay": "5b",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-21T09:22:44Z",
+   "from": "c9fbdd4d",
+   "gw": "7c5b1420",
+   "id": "148bf267",
+   "snr": -1.5,
+   "rssi": -112,
+   "hops": 2,
+   "relay": "5b",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-21T09:22:45Z",
+   "from": "c9fbdd4d",
+   "gw": "f01326e4",
+   "id": "148bf267",
+   "snr": 13.25,
+   "rssi": -89,
+   "hops": 2,
+   "relay": "5b",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-21T09:22:45Z",
+   "from": "c9fbdd4d",
+   "gw": "6984d3bc",
+   "id": "148bf267",
+   "snr": -11.5,
+   "rssi": -102,
+   "hops": 3,
+   "relay": "63",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-21T09:22:45Z",
+   "from": "c9fbdd4d",
+   "gw": "3351d598",
+   "id": "148bf267",
+   "snr": 12.5,
+   "rssi": -67,
+   "hops": 3,
+   "relay": "08",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-21T09:22:46Z",
+   "from": "c9fbdd4d",
+   "gw": "b2a796a8",
+   "id": "148bf267",
+   "snr": 2,
+   "rssi": -64,
+   "hops": 3,
+   "relay": "20",
+   "type": "telemetry"
   }
  ],
  "routes": [
@@ -217449,6 +217526,14 @@
    "id": "f1023265",
    "temp": 4.2,
    "pres": 993
+  },
+  {
+   "t": "2026-12-21T09:22:45Z",
+   "from": "c9fbdd4d",
+   "id": "148bf267",
+   "bat": 82,
+   "ch": 1.21,
+   "air": 0.08
   }
  ]
 }
