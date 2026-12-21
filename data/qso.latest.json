@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T04:31:28.174Z",
+  "updatedAt": "2026-12-21T04:57:49.578Z",
   "source": "qrz-logbook-api",
   "homeLocator": "JO72SG",
   "qsos": [
@@ -9121,7 +9121,7 @@
       "cqz": 15,
       "ituz": 28,
       "cont": "EU",
-      "confirmed": false,
+      "confirmed": true,
       "lotw": false
     },
     {
@@ -18068,7 +18068,7 @@
       "cqz": 15,
       "ituz": 28,
       "cont": "EU",
-      "confirmed": false,
+      "confirmed": true,
       "lotw": false
     },
     {
@@ -24812,7 +24812,7 @@
       "ituz": 46,
       "cont": "AF",
       "confirmed": false,
-      "lotw": false
+      "lotw": true
     },
     {
       "id": "2026-03-12T18:40:00.000Z-LZ148GO-40m-LSB",
