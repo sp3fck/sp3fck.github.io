@@ -31,7 +31,7 @@
    "lastSeen": "2026-12-21T04:41:35Z"
   }
  },
- "updated": "2026-12-21T04:41:42Z",
+ "updated": "2026-12-21T05:11:44Z",
  "names": {
   "62537543": {
    "shortName": "FKoz",
@@ -200424,6 +200424,28 @@
    "rssi": -64,
    "hops": 3,
    "relay": "20",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-21T04:41:41Z",
+   "from": "c9fbdd4d",
+   "gw": "a2ff0000",
+   "id": "9cbf9659",
+   "snr": -8,
+   "rssi": -101,
+   "hops": 3,
+   "relay": "90",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-21T04:41:41Z",
+   "from": "c9fbdd4d",
+   "gw": "f115c8b0",
+   "id": "9cbf9659",
+   "snr": 10.5,
+   "rssi": -73,
+   "hops": 3,
+   "relay": "90",
    "type": "telemetry"
   }
  ],
