@@ -28,10 +28,10 @@
    "shortName": "Fck3",
    "longName": "SP3FCK_Ranch",
    "role": 0,
-   "lastSeen": "2026-12-21T02:04:28Z"
+   "lastSeen": "2026-12-21T02:31:18Z"
   }
  },
- "updated": "2026-12-21T02:11:42Z",
+ "updated": "2026-12-21T02:41:44Z",
  "names": {
   "62537543": {
    "shortName": "FKoz",
@@ -199721,6 +199721,105 @@
    "hops": 3,
    "relay": "90",
    "type": "telemetry"
+  },
+  {
+   "t": "2026-12-21T02:31:18Z",
+   "from": "c9fbdd4d",
+   "gw": "ba6a7018",
+   "id": "aa7a2e52",
+   "snr": 9.25,
+   "rssi": -99,
+   "hops": 1,
+   "relay": "60",
+   "type": "nodeinfo"
+  },
+  {
+   "t": "2026-12-21T02:31:18Z",
+   "from": "c9fbdd4d",
+   "gw": "f01326e4",
+   "id": "aa7a2e52",
+   "snr": 10.75,
+   "rssi": -87,
+   "hops": 2,
+   "relay": "5b",
+   "type": "nodeinfo"
+  },
+  {
+   "t": "2026-12-21T02:31:19Z",
+   "from": "c9fbdd4d",
+   "gw": "7c5cbf28",
+   "id": "aa7a2e52",
+   "snr": 12.5,
+   "rssi": -85,
+   "hops": 3,
+   "relay": "28",
+   "type": "nodeinfo"
+  },
+  {
+   "t": "2026-12-21T02:31:19Z",
+   "from": "c9fbdd4d",
+   "gw": "169f990b",
+   "id": "aa7a2e52",
+   "snr": -9,
+   "rssi": -100,
+   "hops": 2,
+   "relay": "5b",
+   "type": "nodeinfo"
+  },
+  {
+   "t": "2026-12-21T02:31:19Z",
+   "from": "c9fbdd4d",
+   "gw": "7c5b1420",
+   "id": "aa7a2e52",
+   "snr": -2.25,
+   "rssi": -113,
+   "hops": 2,
+   "relay": "5b",
+   "type": "nodeinfo"
+  },
+  {
+   "t": "2026-12-21T02:31:19Z",
+   "from": "c9fbdd4d",
+   "gw": "b2a796a8",
+   "id": "aa7a2e52",
+   "snr": 6.5,
+   "rssi": -64,
+   "hops": 3,
+   "relay": "20",
+   "type": "nodeinfo"
+  },
+  {
+   "t": "2026-12-21T02:31:19Z",
+   "from": "c9fbdd4d",
+   "gw": "3351d598",
+   "id": "aa7a2e52",
+   "snr": 12.5,
+   "rssi": -62,
+   "hops": 3,
+   "relay": "08",
+   "type": "nodeinfo"
+  },
+  {
+   "t": "2026-12-21T02:31:20Z",
+   "from": "c9fbdd4d",
+   "gw": "a2ff0000",
+   "id": "aa7a2e52",
+   "snr": -7.75,
+   "rssi": -101,
+   "hops": 3,
+   "relay": "90",
+   "type": "nodeinfo"
+  },
+  {
+   "t": "2026-12-21T02:31:20Z",
+   "from": "c9fbdd4d",
+   "gw": "f115c8b0",
+   "id": "aa7a2e52",
+   "snr": 9.75,
+   "rssi": -75,
+   "hops": 3,
+   "relay": "90",
+   "type": "nodeinfo"
   }
  ],
  "routes": [
