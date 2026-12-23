@@ -28,10 +28,10 @@
    "shortName": "Fck3",
    "longName": "SP3FCK_Ranch",
    "role": 0,
-   "lastSeen": "2026-12-23T13:30:02Z"
+   "lastSeen": "2026-12-23T14:31:23Z"
   }
  },
- "updated": "2026-12-23T13:41:42Z",
+ "updated": "2026-12-23T14:41:49Z",
  "names": {
   "62537543": {
    "shortName": "FKoz",
@@ -208730,6 +208730,61 @@
    "hops": 0,
    "relay": "4d",
    "type": "telemetry"
+  },
+  {
+   "t": "2026-12-23T14:00:03Z",
+   "from": "c9fbdd4d",
+   "gw": "ba6a7018",
+   "id": "374ce720",
+   "snr": -0.25,
+   "rssi": -111,
+   "hops": 0,
+   "relay": "4d",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-23T14:00:03Z",
+   "from": "c9fbdd4d",
+   "gw": "ba6a7018",
+   "id": "49f0c721",
+   "snr": -0.25,
+   "rssi": -111,
+   "hops": 0,
+   "relay": "4d",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-23T14:30:03Z",
+   "from": "c9fbdd4d",
+   "gw": "ba6a7018",
+   "id": "dd9cfb22",
+   "snr": 0.5,
+   "rssi": -110,
+   "hops": 0,
+   "relay": "4d",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-23T14:30:05Z",
+   "from": "c9fbdd4d",
+   "gw": "ba6a7018",
+   "id": "d7782f23",
+   "snr": 8.75,
+   "rssi": -100,
+   "hops": 1,
+   "relay": "60",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-23T14:31:23Z",
+   "from": "c9fbdd4d",
+   "gw": "ba6a7018",
+   "id": "cbe55324",
+   "snr": -2.5,
+   "rssi": -113,
+   "hops": 0,
+   "relay": "4d",
+   "type": "nodeinfo"
   }
  ],
  "routes": [
@@ -226189,6 +226244,36 @@
    "id": "27a9c71f",
    "temp": 2.4,
    "pres": 1007
+  },
+  {
+   "t": "2026-12-23T14:00:03Z",
+   "from": "c9fbdd4d",
+   "id": "374ce720",
+   "bat": 75,
+   "ch": 0.44,
+   "air": 0.02
+  },
+  {
+   "t": "2026-12-23T14:00:03Z",
+   "from": "c9fbdd4d",
+   "id": "49f0c721",
+   "temp": 2.5,
+   "pres": 1007
+  },
+  {
+   "t": "2026-12-23T14:30:03Z",
+   "from": "c9fbdd4d",
+   "id": "dd9cfb22",
+   "bat": 75,
+   "ch": 0.17,
+   "air": 0.01
+  },
+  {
+   "t": "2026-12-23T14:30:05Z",
+   "from": "c9fbdd4d",
+   "id": "d7782f23",
+   "temp": 2.4,
+   "pres": 1006
   }
  ]
 }
