@@ -4,7 +4,7 @@
    "shortName": "sp3f",
    "longName": "SP3FCK_companion",
    "role": 0,
-   "lastSeen": "2026-12-26T16:33:59Z"
+   "lastSeen": "2026-12-26T19:36:22Z"
   },
   "0e0f16cf": {
    "shortName": "3fro",
@@ -28,10 +28,10 @@
    "shortName": "Fck3",
    "longName": "SP3FCK_Ranch",
    "role": 0,
-   "lastSeen": "2026-12-26T18:41:33Z"
+   "lastSeen": "2026-12-26T19:41:34Z"
   }
  },
- "updated": "2026-12-26T18:41:44Z",
+ "updated": "2026-12-26T19:41:45Z",
  "names": {
   "62537543": {
    "shortName": "FKoz",
@@ -212283,6 +212283,61 @@
    "hops": 1,
    "relay": "60",
    "type": "telemetry"
+  },
+  {
+   "t": "2026-12-26T19:11:32Z",
+   "from": "c9fbdd4d",
+   "gw": "ba6a7018",
+   "id": "18c68851",
+   "snr": 1.5,
+   "rssi": -108,
+   "hops": 0,
+   "relay": "4d",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-26T19:11:33Z",
+   "from": "c9fbdd4d",
+   "gw": "ba6a7018",
+   "id": "fc38ec52",
+   "snr": 1.75,
+   "rssi": -108,
+   "hops": 0,
+   "relay": "4d",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-26T19:36:22Z",
+   "from": "9254eab8",
+   "gw": "ba6a7018",
+   "id": "7faf871d",
+   "snr": 4,
+   "rssi": -106,
+   "hops": 1,
+   "relay": "4d",
+   "type": "nodeinfo"
+  },
+  {
+   "t": "2026-12-26T19:41:34Z",
+   "from": "c9fbdd4d",
+   "gw": "ba6a7018",
+   "id": "2257dc53",
+   "snr": 3.25,
+   "rssi": -106,
+   "hops": 0,
+   "relay": "4d",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-26T19:41:34Z",
+   "from": "c9fbdd4d",
+   "gw": "ba6a7018",
+   "id": "bdf31054",
+   "snr": 3.25,
+   "rssi": -106,
+   "hops": 0,
+   "relay": "4d",
+   "type": "telemetry"
   }
  ],
  "routes": [
@@ -231633,6 +231688,35 @@
    "id": "0ce40450",
    "temp": 8,
    "pres": 1010
+  },
+  {
+   "t": "2026-12-26T19:11:32Z",
+   "from": "c9fbdd4d",
+   "id": "18c68851",
+   "bat": 70,
+   "ch": 0.66,
+   "air": 0.01
+  },
+  {
+   "t": "2026-12-26T19:11:33Z",
+   "from": "c9fbdd4d",
+   "id": "fc38ec52",
+   "temp": 8.1,
+   "pres": 1010
+  },
+  {
+   "t": "2026-12-26T19:41:34Z",
+   "from": "c9fbdd4d",
+   "id": "2257dc53",
+   "bat": 69,
+   "air": 0.02
+  },
+  {
+   "t": "2026-12-26T19:41:34Z",
+   "from": "c9fbdd4d",
+   "id": "bdf31054",
+   "temp": 8.2,
+   "pres": 1009
   }
  ]
 }
