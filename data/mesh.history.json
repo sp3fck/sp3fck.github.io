@@ -28,10 +28,10 @@
    "shortName": "A7r3",
    "longName": "A7 relay 3",
    "role": 2,
-   "lastSeen": "2026-12-27T12:37:10Z"
+   "lastSeen": "2026-12-27T13:09:27Z"
   }
  },
- "updated": "2026-12-27T12:41:56Z",
+ "updated": "2026-12-27T13:12:00Z",
  "names": {
   "62537543": {
    "shortName": "FKoz",
@@ -213009,6 +213009,28 @@
    "hops": 0,
    "relay": "4d",
    "type": "telemetry"
+  },
+  {
+   "t": "2026-12-27T13:07:11Z",
+   "from": "c9fbdd4d",
+   "gw": "ba6a7018",
+   "id": "b44cf490",
+   "snr": 0.25,
+   "rssi": -110,
+   "hops": 0,
+   "relay": "4d",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-27T13:07:12Z",
+   "from": "c9fbdd4d",
+   "gw": "ba6a7018",
+   "id": "e47a6891",
+   "snr": -0.25,
+   "rssi": -110,
+   "hops": 0,
+   "relay": "4d",
+   "type": "telemetry"
   }
  ],
  "routes": [
@@ -232750,6 +232772,21 @@
    "from": "c9fbdd4d",
    "id": "e0619c8f",
    "temp": 7.5,
+   "pres": 1004
+  },
+  {
+   "t": "2026-12-27T13:07:11Z",
+   "from": "c9fbdd4d",
+   "id": "b44cf490",
+   "bat": 73,
+   "ch": 0.17,
+   "air": 0.01
+  },
+  {
+   "t": "2026-12-27T13:07:12Z",
+   "from": "c9fbdd4d",
+   "id": "e47a6891",
+   "temp": 7.3,
    "pres": 1004
   }
  ]
