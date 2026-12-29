@@ -28,10 +28,10 @@
    "shortName": "Fck3",
    "longName": "SP3FCK_Ranch",
    "role": 0,
-   "lastSeen": "2026-12-29T10:09:33Z"
+   "lastSeen": "2026-12-29T10:45:34Z"
   }
  },
- "updated": "2026-12-29T10:11:43Z",
+ "updated": "2026-12-29T11:11:42Z",
  "names": {
   "62537543": {
    "shortName": "FKoz",
@@ -472,6 +472,11 @@
    "shortName": "3ZGG",
    "longName": "ZG serwisowy",
    "role": 1
+  },
+  "2652faae": {
+   "shortName": "faae",
+   "longName": "ABSTl1tracker",
+   "role": 0
   }
  },
  "reports": [
@@ -220489,6 +220494,72 @@
    "hops": 3,
    "relay": "5b",
    "type": "telemetry"
+  },
+  {
+   "t": "2026-12-29T10:45:34Z",
+   "from": "c9fbdd4d",
+   "gw": "f01326e4",
+   "id": "72059534",
+   "snr": 12,
+   "rssi": -88,
+   "hops": 2,
+   "relay": "5b",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-29T10:45:34Z",
+   "from": "c9fbdd4d",
+   "gw": "7c5cbf28",
+   "id": "72059534",
+   "snr": 11.25,
+   "rssi": -84,
+   "hops": 3,
+   "relay": "28",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-29T10:45:35Z",
+   "from": "c9fbdd4d",
+   "gw": "db528cc4",
+   "id": "72059534",
+   "snr": 9,
+   "rssi": -98,
+   "hops": 2,
+   "relay": "5b",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-29T10:45:35Z",
+   "from": "c9fbdd4d",
+   "gw": "3351d598",
+   "id": "72059534",
+   "snr": 13,
+   "rssi": -60,
+   "hops": 3,
+   "relay": "08",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-29T10:45:36Z",
+   "from": "c9fbdd4d",
+   "gw": "b2a796a8",
+   "id": "72059534",
+   "snr": 3.25,
+   "rssi": -63,
+   "hops": 3,
+   "relay": "20",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-29T10:45:36Z",
+   "from": "c9fbdd4d",
+   "gw": "2652faae",
+   "id": "72059534",
+   "snr": -11,
+   "rssi": -123,
+   "hops": 3,
+   "relay": "63",
+   "type": "telemetry"
   }
  ],
  "routes": [
@@ -240964,6 +241035,13 @@
    "bat": 65,
    "ch": 1.42,
    "air": 0.33
+  },
+  {
+   "t": "2026-12-29T10:45:34Z",
+   "from": "c9fbdd4d",
+   "id": "72059534",
+   "bat": 66,
+   "air": 0.17
   }
  ]
 }
