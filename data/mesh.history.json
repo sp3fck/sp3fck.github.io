@@ -28,10 +28,10 @@
    "shortName": "Fck3",
    "longName": "SP3FCK_Ranch",
    "role": 0,
-   "lastSeen": "2026-12-30T00:40:57Z"
+   "lastSeen": "2026-12-30T01:24:54Z"
   }
  },
- "updated": "2026-12-30T00:41:41Z",
+ "updated": "2026-12-30T01:41:42Z",
  "names": {
   "62537543": {
    "shortName": "FKoz",
@@ -223365,6 +223365,105 @@
    "hops": 3,
    "relay": "58",
    "type": "telemetry"
+  },
+  {
+   "t": "2026-12-30T01:21:55Z",
+   "from": "c9fbdd4d",
+   "gw": "4357eb1c",
+   "id": "e7b71d6e",
+   "snr": null,
+   "rssi": null,
+   "hops": 3,
+   "relay": "b8",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-30T01:21:55Z",
+   "from": "c9fbdd4d",
+   "gw": "f01326e4",
+   "id": "e7b71d6e",
+   "snr": 11.75,
+   "rssi": -91,
+   "hops": 2,
+   "relay": "5b",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-30T01:21:55Z",
+   "from": "c9fbdd4d",
+   "gw": "7c5cbf28",
+   "id": "e7b71d6e",
+   "snr": 11.75,
+   "rssi": -83,
+   "hops": 3,
+   "relay": "28",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-30T01:21:55Z",
+   "from": "c9fbdd4d",
+   "gw": "b2a7033c",
+   "id": "e7b71d6e",
+   "snr": -3.25,
+   "rssi": -101,
+   "hops": 3,
+   "relay": "b8",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-30T01:21:55Z",
+   "from": "c9fbdd4d",
+   "gw": "169f990b",
+   "id": "e7b71d6e",
+   "snr": -11.5,
+   "rssi": -102,
+   "hops": 3,
+   "relay": "63",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-30T01:21:56Z",
+   "from": "c9fbdd4d",
+   "gw": "1ba62558",
+   "id": "e7b71d6e",
+   "snr": -5.5,
+   "rssi": -95,
+   "hops": 3,
+   "relay": "b8",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-30T01:21:56Z",
+   "from": "c9fbdd4d",
+   "gw": "db528cc4",
+   "id": "e7b71d6e",
+   "snr": 5,
+   "rssi": -104,
+   "hops": 2,
+   "relay": "5b",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-30T01:21:56Z",
+   "from": "c9fbdd4d",
+   "gw": "b2a796a8",
+   "id": "e7b71d6e",
+   "snr": 7.25,
+   "rssi": -63,
+   "hops": 3,
+   "relay": "20",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-30T01:21:57Z",
+   "from": "c9fbdd4d",
+   "gw": "3351d598",
+   "id": "e7b71d6e",
+   "snr": 11.75,
+   "rssi": -56,
+   "hops": 3,
+   "relay": "58",
+   "type": "telemetry"
   }
  ],
  "routes": [
@@ -244036,6 +244135,14 @@
    "bat": 64,
    "ch": 2.44,
    "air": 0.35
+  },
+  {
+   "t": "2026-12-30T01:21:55Z",
+   "from": "c9fbdd4d",
+   "id": "e7b71d6e",
+   "bat": 63,
+   "ch": 1.96,
+   "air": 0.51
   }
  ]
 }
