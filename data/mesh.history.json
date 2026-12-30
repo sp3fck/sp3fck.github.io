@@ -28,10 +28,10 @@
    "shortName": "Fck3",
    "longName": "SP3FCK_Ranch",
    "role": 0,
-   "lastSeen": "2026-12-30T07:25:04Z"
+   "lastSeen": "2026-12-30T08:31:38Z"
   }
  },
- "updated": "2026-12-30T07:41:55Z",
+ "updated": "2026-12-30T08:37:32Z",
  "names": {
   "62537543": {
    "shortName": "FKoz",
@@ -224828,6 +224828,94 @@
    "hops": 3,
    "relay": "58",
    "type": "telemetry"
+  },
+  {
+   "t": "2026-12-30T08:14:05Z",
+   "from": "c9fbdd4d",
+   "gw": "ba6a7018",
+   "id": "7ca82581",
+   "snr": 1.5,
+   "rssi": -110,
+   "hops": 0,
+   "relay": "4d",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-30T08:14:06Z",
+   "from": "c9fbdd4d",
+   "gw": "f01326e4",
+   "id": "7ca82581",
+   "snr": 11.25,
+   "rssi": -94,
+   "hops": 2,
+   "relay": "5b",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-30T08:14:06Z",
+   "from": "c9fbdd4d",
+   "gw": "7c5cbf28",
+   "id": "7ca82581",
+   "snr": 12.25,
+   "rssi": -83,
+   "hops": 3,
+   "relay": "28",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-30T08:14:06Z",
+   "from": "c9fbdd4d",
+   "gw": "db528cc4",
+   "id": "7ca82581",
+   "snr": 5.25,
+   "rssi": -104,
+   "hops": 2,
+   "relay": "5b",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-30T08:14:07Z",
+   "from": "c9fbdd4d",
+   "gw": "b2a796a8",
+   "id": "7ca82581",
+   "snr": 6,
+   "rssi": -63,
+   "hops": 3,
+   "relay": "20",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-30T08:14:08Z",
+   "from": "c9fbdd4d",
+   "gw": "3351d598",
+   "id": "7ca82581",
+   "snr": 12,
+   "rssi": -55,
+   "hops": 3,
+   "relay": "58",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-30T08:16:05Z",
+   "from": "c9fbdd4d",
+   "gw": "ba6a7018",
+   "id": "2ef0c982",
+   "snr": 2,
+   "rssi": -110,
+   "hops": 0,
+   "relay": "4d",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-30T08:31:38Z",
+   "from": "c9fbdd4d",
+   "gw": "ba6a7018",
+   "id": "5143c583",
+   "snr": 0.5,
+   "rssi": -110,
+   "hops": 0,
+   "relay": "4d",
+   "type": "nodeinfo"
   }
  ],
  "routes": [
@@ -245603,6 +245691,21 @@
    "from": "c9fbdd4d",
    "id": "75516980",
    "temp": 5.2,
+   "pres": 996
+  },
+  {
+   "t": "2026-12-30T08:14:05Z",
+   "from": "c9fbdd4d",
+   "id": "7ca82581",
+   "bat": 62,
+   "ch": 0.33,
+   "air": 0.33
+  },
+  {
+   "t": "2026-12-30T08:16:05Z",
+   "from": "c9fbdd4d",
+   "id": "2ef0c982",
+   "temp": 5.5,
    "pres": 996
   }
  ]
