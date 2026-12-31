@@ -28,10 +28,10 @@
    "shortName": "Fck3",
    "longName": "SP3FCK_Ranch",
    "role": 0,
-   "lastSeen": "2026-12-31T21:00:18Z"
+   "lastSeen": "2026-12-31T21:49:19Z"
   }
  },
- "updated": "2026-12-31T21:11:44Z",
+ "updated": "2026-12-31T22:11:39Z",
  "names": {
   "62537543": {
    "shortName": "FKoz",
@@ -234155,6 +234155,138 @@
    "hops": 2,
    "relay": "90",
    "type": "telemetry"
+  },
+  {
+   "t": "2026-12-31T21:49:19Z",
+   "from": "c9fbdd4d",
+   "gw": "f01326e4",
+   "id": "b226b5fe",
+   "snr": 11.75,
+   "rssi": -93,
+   "hops": 2,
+   "relay": "5b",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-31T21:49:19Z",
+   "from": "c9fbdd4d",
+   "gw": "7c5cbf28",
+   "id": "b226b5fe",
+   "snr": 12.25,
+   "rssi": -84,
+   "hops": 3,
+   "relay": "28",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-31T21:49:19Z",
+   "from": "c9fbdd4d",
+   "gw": "a35b7fe4",
+   "id": "b226b5fe",
+   "snr": 10.5,
+   "rssi": -55,
+   "hops": 2,
+   "relay": "5b",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-31T21:49:20Z",
+   "from": "c9fbdd4d",
+   "gw": "b2a796a8",
+   "id": "b226b5fe",
+   "snr": -10.25,
+   "rssi": -75,
+   "hops": 3,
+   "relay": "63",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-31T21:49:20Z",
+   "from": "c9fbdd4d",
+   "gw": "169f990b",
+   "id": "b226b5fe",
+   "snr": -2.5,
+   "rssi": -89,
+   "hops": 3,
+   "relay": "63",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-31T21:49:20Z",
+   "from": "c9fbdd4d",
+   "gw": "f01326e4",
+   "id": "140831fd",
+   "snr": 11.75,
+   "rssi": -93,
+   "hops": 3,
+   "relay": "5b",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-31T21:49:20Z",
+   "from": "c9fbdd4d",
+   "gw": "7c5cbf28",
+   "id": "140831fd",
+   "snr": 12.5,
+   "rssi": -84,
+   "hops": 3,
+   "relay": "5b",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-31T21:49:20Z",
+   "from": "c9fbdd4d",
+   "gw": "a35b7fe4",
+   "id": "140831fd",
+   "snr": 11.25,
+   "rssi": -56,
+   "hops": 3,
+   "relay": "5b",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-31T21:49:21Z",
+   "from": "c9fbdd4d",
+   "gw": "a2ff0000",
+   "id": "b226b5fe",
+   "snr": -8.25,
+   "rssi": -98,
+   "hops": 3,
+   "relay": "90",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-31T21:49:21Z",
+   "from": "c9fbdd4d",
+   "gw": "f115c8b0",
+   "id": "b226b5fe",
+   "snr": 9,
+   "rssi": -77,
+   "hops": 3,
+   "relay": "90",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-31T21:49:21Z",
+   "from": "c9fbdd4d",
+   "gw": "db528cc4",
+   "id": "140831fd",
+   "snr": -0.75,
+   "rssi": -109,
+   "hops": 3,
+   "relay": "5b",
+   "type": "telemetry"
+  },
+  {
+   "t": "2026-12-31T21:49:22Z",
+   "from": "c9fbdd4d",
+   "gw": "d4bd25d8",
+   "id": "b226b5fe",
+   "snr": -7.25,
+   "rssi": -116,
+   "hops": 3,
+   "relay": "63",
+   "type": "telemetry"
   }
  ],
  "routes": [
@@ -255665,6 +255797,21 @@
    "id": "d0df2dfc",
    "temp": 3.5,
    "pres": 985
+  },
+  {
+   "t": "2026-12-31T21:49:19Z",
+   "from": "c9fbdd4d",
+   "id": "b226b5fe",
+   "temp": 2.9,
+   "pres": 985
+  },
+  {
+   "t": "2026-12-31T21:49:20Z",
+   "from": "c9fbdd4d",
+   "id": "140831fd",
+   "bat": 62,
+   "ch": 0.16,
+   "air": 0.36
   }
  ]
 }
