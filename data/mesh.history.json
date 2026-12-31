@@ -28,10 +28,10 @@
    "shortName": "Fck3",
    "longName": "SP3FCK_Ranch",
    "role": 0,
-   "lastSeen": "2026-12-31T18:40:17Z"
+   "lastSeen": "2026-12-31T19:26:18Z"
   }
  },
- "updated": "2026-12-31T18:41:40Z",
+ "updated": "2026-12-31T19:41:57Z",
  "names": {
   "62537543": {
    "shortName": "FKoz",
@@ -233781,6 +233781,116 @@
    "hops": 3,
    "relay": "58",
    "type": "telemetry"
+  },
+  {
+   "t": "2026-12-31T19:23:13Z",
+   "from": "c9fbdd4d",
+   "gw": "a35b7fe4",
+   "id": "1d53f5f5",
+   "snr": 9.25,
+   "rssi": -58,
+   "hops": 2,
+   "relay": "5b",
+   "type": "position"
+  },
+  {
+   "t": "2026-12-31T19:23:14Z",
+   "from": "c9fbdd4d",
+   "gw": "f01326e4",
+   "id": "1d53f5f5",
+   "snr": 11.75,
+   "rssi": -91,
+   "hops": 2,
+   "relay": "5b",
+   "type": "position"
+  },
+  {
+   "t": "2026-12-31T19:23:14Z",
+   "from": "c9fbdd4d",
+   "gw": "7c5cbf28",
+   "id": "1d53f5f5",
+   "snr": 12.25,
+   "rssi": -85,
+   "hops": 3,
+   "relay": "28",
+   "type": "position"
+  },
+  {
+   "t": "2026-12-31T19:23:14Z",
+   "from": "c9fbdd4d",
+   "gw": "169f990b",
+   "id": "1d53f5f5",
+   "snr": -11,
+   "rssi": -101,
+   "hops": 2,
+   "relay": "5b",
+   "type": "position"
+  },
+  {
+   "t": "2026-12-31T19:23:15Z",
+   "from": "c9fbdd4d",
+   "gw": "db528cc4",
+   "id": "1d53f5f5",
+   "snr": 1,
+   "rssi": -106,
+   "hops": 2,
+   "relay": "5b",
+   "type": "position"
+  },
+  {
+   "t": "2026-12-31T19:23:15Z",
+   "from": "c9fbdd4d",
+   "gw": "2fa8f53c",
+   "id": "1d53f5f5",
+   "snr": -8,
+   "rssi": -98,
+   "hops": 2,
+   "relay": "0b",
+   "type": "position"
+  },
+  {
+   "t": "2026-12-31T19:23:16Z",
+   "from": "c9fbdd4d",
+   "gw": "b2a796a8",
+   "id": "1d53f5f5",
+   "snr": 2.5,
+   "rssi": -64,
+   "hops": 3,
+   "relay": "20",
+   "type": "position"
+  },
+  {
+   "t": "2026-12-31T19:23:16Z",
+   "from": "c9fbdd4d",
+   "gw": "d4bd25d8",
+   "id": "1d53f5f5",
+   "snr": -8.25,
+   "rssi": -117,
+   "hops": 3,
+   "relay": "63",
+   "type": "position"
+  },
+  {
+   "t": "2026-12-31T19:23:16Z",
+   "from": "c9fbdd4d",
+   "gw": "a2ff0000",
+   "id": "1d53f5f5",
+   "snr": -7,
+   "rssi": -99,
+   "hops": 3,
+   "relay": "90",
+   "type": "position"
+  },
+  {
+   "t": "2026-12-31T19:23:17Z",
+   "from": "c9fbdd4d",
+   "gw": "f115c8b0",
+   "id": "1d53f5f5",
+   "snr": 9,
+   "rssi": -77,
+   "hops": 3,
+   "relay": "90",
+   "type": "position"
   }
  ],
  "routes": [
