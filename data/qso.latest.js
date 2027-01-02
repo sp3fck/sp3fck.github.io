@@ -1,5 +1,5 @@
 window.__HAM_MAP_QSO_DATA__ = {
-  "updatedAt": "2027-01-01T06:12:40.376Z",
+  "updatedAt": "2027-01-02T05:40:07.858Z",
   "source": "qrz-logbook-api",
   "homeLocator": "JO72SG",
   "qsos": [
@@ -4523,7 +4523,7 @@ window.__HAM_MAP_QSO_DATA__ = {
       "cqz": 16,
       "ituz": 29,
       "cont": "EU",
-      "confirmed": false,
+      "confirmed": true,
       "lotw": false
     },
     {
