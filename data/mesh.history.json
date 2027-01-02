@@ -28,10 +28,10 @@
    "shortName": "Fck3",
    "longName": "SP3FCK_Ranch",
    "role": 0,
-   "lastSeen": "2027-01-02T08:55:33Z"
+   "lastSeen": "2027-01-02T09:41:31Z"
   }
  },
- "updated": "2027-01-02T09:11:39Z",
+ "updated": "2027-01-02T09:41:38Z",
  "names": {
   "62537543": {
    "shortName": "FKoz",
@@ -245369,6 +245369,94 @@
    "hops": 3,
    "relay": "63",
    "type": "telemetry"
+  },
+  {
+   "t": "2027-01-02T09:41:31Z",
+   "from": "c9fbdd4d",
+   "gw": "f01326e4",
+   "id": "85106a65",
+   "snr": 6,
+   "rssi": -104,
+   "hops": 2,
+   "relay": "5b",
+   "type": "telemetry"
+  },
+  {
+   "t": "2027-01-02T09:41:31Z",
+   "from": "c9fbdd4d",
+   "gw": "7c5cbf28",
+   "id": "85106a65",
+   "snr": 13.25,
+   "rssi": -85,
+   "hops": 3,
+   "relay": "28",
+   "type": "telemetry"
+  },
+  {
+   "t": "2027-01-02T09:41:32Z",
+   "from": "c9fbdd4d",
+   "gw": "db528cc4",
+   "id": "85106a65",
+   "snr": 1.75,
+   "rssi": -107,
+   "hops": 2,
+   "relay": "5b",
+   "type": "telemetry"
+  },
+  {
+   "t": "2027-01-02T09:41:32Z",
+   "from": "c9fbdd4d",
+   "gw": "7c5b1420",
+   "id": "85106a65",
+   "snr": -3.25,
+   "rssi": -114,
+   "hops": 2,
+   "relay": "5b",
+   "type": "telemetry"
+  },
+  {
+   "t": "2027-01-02T09:41:32Z",
+   "from": "c9fbdd4d",
+   "gw": "db2f7c18",
+   "id": "85106a65",
+   "snr": 6,
+   "rssi": -88,
+   "hops": 3,
+   "relay": "40",
+   "type": "telemetry"
+  },
+  {
+   "t": "2027-01-02T09:41:33Z",
+   "from": "c9fbdd4d",
+   "gw": "a35b7fe4",
+   "id": "85106a65",
+   "snr": 8.5,
+   "rssi": -55,
+   "hops": 2,
+   "relay": "5b",
+   "type": "telemetry"
+  },
+  {
+   "t": "2027-01-02T09:41:33Z",
+   "from": "c9fbdd4d",
+   "gw": "169f990b",
+   "id": "85106a65",
+   "snr": -6.25,
+   "rssi": -90,
+   "hops": 3,
+   "relay": "63",
+   "type": "telemetry"
+  },
+  {
+   "t": "2027-01-02T09:41:33Z",
+   "from": "c9fbdd4d",
+   "gw": "b2a796a8",
+   "id": "85106a65",
+   "snr": -1,
+   "rssi": -65,
+   "hops": 3,
+   "relay": "20",
+   "type": "telemetry"
   }
  ],
  "routes": [
@@ -267441,6 +267529,14 @@
    "id": "3ff0ea64",
    "temp": 2.4,
    "pres": 971
+  },
+  {
+   "t": "2027-01-02T09:41:31Z",
+   "from": "c9fbdd4d",
+   "id": "85106a65",
+   "bat": 66,
+   "ch": 3.17,
+   "air": 0.4
   }
  ]
 }
